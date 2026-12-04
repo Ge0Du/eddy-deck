@@ -20,14 +20,30 @@ export class Stage {
     const r = this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
     r.setPixelRatio(Math.min(devicePixelRatio, 2));
     r.toneMapping = THREE.ACESFilmicToneMapping;
-    r.toneMappingExposure = 1.05;
+    r.toneMappingExposure = 0.95;
+    r.shadowMap.enabled = true;
+    r.shadowMap.type = THREE.PCFSoftShadowMap;
 
     this.scene = new THREE.Scene();
     const pmrem = new THREE.PMREMGenerator(r);
     this.scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+    this.scene.environmentIntensity = 0.35;
 
-    const key = new THREE.DirectionalLight(0xffffff, 1.6); key.position.set(600, 1200, 800); this.scene.add(key);
-    const rim = new THREE.DirectionalLight(0xa78bfa, 1.2); rim.position.set(-900, 400, -900); this.scene.add(rim);
+    // key light from upper left casts the shadows; fill and rim keep the dark side readable
+    const key = this.key = new THREE.DirectionalLight(0xfff4e8, 3.2);
+    key.position.set(-500, 1100, 700);
+    key.castShadow = true;
+    key.shadow.mapSize.set(2048, 2048);
+    Object.assign(key.shadow.camera, { left: -900, right: 900, top: 600, bottom: -600, near: 10, far: 4000 });
+    key.shadow.bias = -0.0004; key.shadow.normalBias = 1.5; key.shadow.radius = 4;
+    this.scene.add(key, key.target);
+    const fill = new THREE.DirectionalLight(0x9fb4ff, 0.6); fill.position.set(900, 300, 400); this.scene.add(fill);
+    const rim = new THREE.DirectionalLight(0xa78bfa, 1.4); rim.position.set(-200, 500, -1000); this.scene.add(rim);
+
+    // invisible floor that only shows the shadows
+    this.floor = new THREE.Mesh(new THREE.PlaneGeometry(4000, 4000), new THREE.ShadowMaterial({ opacity: 0, transparent: true }));
+    this.floor.rotation.x = -Math.PI / 2; this.floor.receiveShadow = true; this.floor.position.y = 0.5;
+    this.scene.add(this.floor);
 
     this.camera = new THREE.PerspectiveCamera(30, 1, 5, 40000);
     this.cam = { pos: new THREE.Vector3(0, 400, 1400), look: new THREE.Vector3(0, 60, 0) };
@@ -104,7 +120,7 @@ export class Stage {
     cfg.dims = cfg.dims || [Math.round(s.x), Math.round(s.z), Math.round(s.y)];
 
     const tint = new THREE.Color(cfg.color);
-    const base = new THREE.Color(0xd6dae3).lerp(tint, 0.22);
+    const base = new THREE.Color(0xa9afba).lerp(tint, 0.28);
     const mats = [];
     root.traverse((o) => {
       if (!o.isMesh) return;
@@ -112,10 +128,11 @@ export class Stage {
       const keep = orig && orig.color && (orig.color.r + orig.color.g + orig.color.b < 1.2); // keep darker CAD colours (PCB parts etc.)
       const mat = new THREE.MeshStandardMaterial({
         color: keep ? orig.color.clone().lerp(tint, 0.15) : base,
-        metalness: keep ? 0.2 : 0.65, roughness: keep ? 0.6 : 0.32,
+        metalness: keep ? 0.15 : 0.45, roughness: keep ? 0.65 : 0.5,
         emissive: tint, emissiveIntensity: 0, transparent: true, opacity: 0, side: THREE.DoubleSide, flatShading: true,
       });
       o.material = mat; mats.push(mat);
+      o.castShadow = true; o.receiveShadow = true;
     });
 
     // outline box used to highlight the unit inside the car
@@ -199,7 +216,7 @@ export class Stage {
       this.gens.forEach((g, i) => {
         const vis = i < shown;
         g.tgt.pos.copy(g.lineup); if (!vis) g.tgt.pos.y = -60;
-        g.tgt.scale = 1; g.tgt.op = vis ? 1 : 0; g.tgt.glow = i === shown - 1 && step < n ? 0.12 : 0; g.tgt.line = 0;
+        g.tgt.scale = 1; g.tgt.rotY = 0; g.tgt.op = vis ? 1 : 0; g.tgt.glow = i === shown - 1 && step < n ? 0.12 : 0; g.tgt.line = 0;
         g.spinOn = true;
       });
       const wide = this.lineupWidth;
@@ -263,13 +280,15 @@ export class Stage {
       const R = 4600;
       this.cam.pos.set(Math.cos(a) * R * 0.8, 2300, Math.sin(a) * R);
     }
-    this.carOpacity = damp(this.carOpacity, this.carTarget || 0, 3, dt);
+    this.carOpacity = damp(this.carOpacity, this.carTarget || 0, this.carTarget ? 3 : 7, dt);
     if (this.carMats) {
       this.carMats.faceMat.opacity = this.carOpacity * 0.018;
       this.carMats.lineMat.opacity = this.carOpacity * 0.4;
     }
-    this.car.visible = this.carOpacity > 0.005;
+    this.car.visible = this.carOpacity > 0.02;
     this.grid.material.opacity = damp(this.grid.material.opacity, this.gridTarget || 0, 3, dt);
+    this.floor.material.opacity = this.grid.material.opacity * 1.1;
+    this.renderer.shadowMap.enabled = this.state !== 'car';
 
     for (const g of this.gens) {
       const c = g.cur, t = g.tgt;
@@ -294,14 +313,18 @@ export class Stage {
       const pulse = this.state === 'car' ? 0.75 + 0.25 * Math.sin(this.t * 3) : 1;
       for (const m of g.mats) { m.opacity = c.op; m.depthWrite = c.op > 0.95; m.emissiveIntensity = c.glow * pulse; }
       g.outline.material.opacity = c.line * pulse;
+      g.outline.visible = c.line > 0.01;
+      for (const u of g.units) u.holder.children[1].visible = g.outline.visible;
     }
 
-    this.camNow.pos.lerp(this.cam.pos, 1 - Math.exp(-2.4 * dt));
-    this.camNow.look.lerp(this.cam.look, 1 - Math.exp(-2.4 * dt));
+    // faster when changing between the lineup and the car, gentle while orbiting
+    const kCam = this.state === 'car' ? 2.6 : 4;
+    this.camNow.pos.lerp(this.cam.pos, 1 - Math.exp(-kCam * dt));
+    this.camNow.look.lerp(this.cam.look, 1 - Math.exp(-kCam * dt));
     this.camera.position.copy(this.camNow.pos);
     this.camera.lookAt(this.camNow.look);
     // shift the car to the right of the title/legend
-    this.offX = damp(this.offX || 0, this.state === 'car' ? -this.w * 0.13 : 0, 3, dt);
+    this.offX = damp(this.offX || 0, this.state === 'car' ? -this.w * 0.13 : 0, 4, dt);
     if (Math.abs(this.offX) > 0.5) this.camera.setViewOffset(this.w, this.h, this.offX, 0, this.w, this.h);
     else this.camera.clearViewOffset();
     this.updateLabels();
