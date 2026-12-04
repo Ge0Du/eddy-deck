@@ -247,3 +247,19 @@ body.show-notes #notes { display: block; }
   border: 1px solid rgba(167,139,250,.4); border-radius: 99px; padding: 7px 14px; margin-bottom: 34px; }
 .cover h1 { font-size: clamp(44px, 6.4vw, 104px); }
 .cover::before { background: radial-gradient(50vw 50vh at 85% 80%, rgba(167,139,250,.10), transparent 70%); }
+
+/* ─── intro ─── */
+.intro { justify-content: center; }
+.intro h2 { font-size: clamp(40px, 5vw, 76px); }
+.intro-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 6vw; margin-top: 6vh; align-items: start; }
+.about .who { font: 500 14px var(--mono); color: var(--accent); margin-bottom: 26px; }
+.about ul { list-style: none; display: flex; flex-direction: column; gap: 22px; }
+.about li { border-left: 2px solid var(--line); padding-left: 16px; }
+.about li b { display: block; font-size: 20px; margin-bottom: 4px; }
+.about li span { font-size: 15px; color: #b9becb; }
+.agenda { border: 1px solid var(--line); border-radius: 14px; padding: 22px 24px; }
+.agenda h4 { font: 500 11px var(--mono); text-transform: uppercase; letter-spacing: .12em; color: var(--mute); margin-bottom: 14px; }
+.agenda ol { list-style: none; display: flex; flex-direction: column; gap: 12px; font-size: 16px; }
+.agenda li { display: flex; gap: 14px; align-items: baseline; }
+.agenda li i { font: 500 12px var(--mono); font-style: normal; color: var(--accent); width: 22px; }
+.agenda li.hot i { color: var(--heat); }
