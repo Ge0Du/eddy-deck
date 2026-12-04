@@ -47,6 +47,8 @@ function layoutTimeline() {
   tl.appendChild(now);
 }
 layoutTimeline();
+// models sit above their column on the context slide
+stage.anchors = () => [...document.querySelectorAll('#cols .col')].map((el) => { const r = el.getBoundingClientRect(); return { id: el.dataset.gen, x: r.left + r.width / 2, w: r.width, top: r.top }; });
 
 function render(prevIndex) {
   slides.forEach((s, i) => {

@@ -65,42 +65,37 @@
 
     <!-- the 3D lineup renders in the space between the title and the timeline -->
 
-    <div class="tl in" id="tl" data-from="2024-08" data-to="2027-03" data-now="2026-12">
-      <div class="tl-axis"></div>
-
-      <div class="tl-row">
-        <div class="tl-h">Inverter</div>
-        <div class="tl-track">
-          <div class="tl-lbl" style="--c:#7fb2e5" data-at="2024-09"><b>Gen 1 IGBT</b><span>2024 – 25 · NFR25</span></div>
-          <div class="tl-lbl" style="--c:#4c8fe0" data-at="2025-09"><b>Gen 2 IGBT</b><span>design Sep–Nov · test Jan</span></div>
-          <div class="tl-lbl" style="--c:#b89cff" data-at="2026-02"><b>Gen 1 SiC Dual</b><span>design Feb–Mar · bring-up Mar–Jun</span></div>
-          <div class="tl-lbl" style="--c:#8b5cf6" data-at="2026-09"><b>Gen 2 SiC Dual</b><span>Fall 2026 →</span></div>
-
-          <i class="tl-seg" style="--c:#7fb2e5" data-from="2024-09" data-to="2025-07"></i>
-          <i class="tl-seg" style="--c:#4c8fe0" data-from="2025-09" data-to="2025-12"></i>
-          <i class="tl-seg test" style="--c:#4c8fe0" data-from="2026-01" data-to="2026-02"></i>
-          <i class="tl-seg" style="--c:#b89cff" data-from="2026-02" data-to="2026-04"></i>
-          <i class="tl-seg test" style="--c:#b89cff" data-from="2026-04" data-to="2026-07"></i>
-          <i class="tl-seg open" style="--c:#8b5cf6" data-from="2026-09" data-to="2027-03"></i>
-        </div>
+    <div class="cols in" id="cols">
+      <div class="col" data-gen="g1i" style="--c:#7fb2e5">
+        <div class="when"><i></i>2024 – 25</div>
+        <div class="car">NFR25</div>
+        <div class="role shadow">BMS lead · shadowing</div>
+        <p>Learned the inverter while leading the BMS.</p>
       </div>
-
-      <div class="tl-row">
-        <div class="tl-h">My role</div>
-        <div class="tl-track">
-          <div class="tl-lbl" style="--c:#4fd1a0" data-at="2024-09"><b>BMS lead</b><span>shadowing Gen 1 IGBT</span></div>
-          <div class="tl-lbl" style="--c:#4c8fe0" data-at="2025-09"><b>Lead designer</b><span>Gen 2 IGBT</span></div>
-          <div class="tl-lbl" style="--c:#b89cff" data-at="2026-02"><b>Lead designer + mentor</b><span>oversight: former lead / chief</span></div>
-          <div class="tl-lbl" style="--c:#8b5cf6" data-at="2026-09"><b>Architecture · review</b><span>built by mentee + HV lead</span></div>
-
-          <i class="tl-seg role" style="--c:#4fd1a0" data-from="2024-09" data-to="2025-07"></i>
-          <i class="tl-seg role" style="--c:#4c8fe0" data-from="2025-09" data-to="2026-02"></i>
-          <i class="tl-seg role" style="--c:#b89cff" data-from="2026-02" data-to="2026-07"></i>
-          <i class="tl-seg role open" style="--c:#8b5cf6" data-from="2026-09" data-to="2027-03"></i>
-        </div>
+      <div class="col" data-gen="g2i" style="--c:#4c8fe0">
+        <div class="when"><i></i>Fall 2025</div>
+        <div class="car">Design Sep–Nov · test Jan 2026</div>
+        <div class="role lead">Lead designer</div>
+        <p>My first inverter, from schematic through test.</p>
       </div>
-
-      <div class="tl-key"><span><i class="k"></i>design</span><span><i class="k test"></i>test / bring-up</span></div>
+      <div class="col" data-gen="g1s" style="--c:#b89cff">
+        <div class="when"><i></i>Spring 2026</div>
+        <div class="car">Design Feb–Mar · bring-up Mar–Jun</div>
+        <div class="role lead">Lead designer + mentor</div>
+        <p>Mentored a first-year. Former lead, then team chief, oversaw the design.</p>
+      </div>
+      <div class="col" data-gen="g2s" style="--c:#8b5cf6">
+        <div class="when now"><i></i>Fall 2026 → now</div>
+        <div class="car">In design</div>
+        <div class="role arch">Architecture · guidance · review</div>
+        <p>Designed by my mentee and the HV lead.</p>
+      </div>
+      <div class="col ref" data-gen="ref" style="--c:#8d929c">
+        <div class="when"><i></i>Benchmark</div>
+        <div class="car">Commercial unit</div>
+        <div class="role shadow">Same spec, dual SiC</div>
+        <p>Packaged reference for size.</p>
+      </div>
     </div>
 
     <aside class="notes">

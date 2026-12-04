@@ -263,3 +263,20 @@ body.show-notes #notes { display: block; }
 .agenda li { display: flex; gap: 14px; align-items: baseline; }
 .agenda li i { font: 500 12px var(--mono); font-style: normal; color: var(--accent); width: 22px; }
 .agenda li.hot i { color: var(--heat); }
+
+/* ─── columns under the 3D lineup ─── */
+.cols { margin-top: auto; display: grid; grid-template-columns: repeat(4, 1fr) 0.8fr; gap: 18px; position: relative; padding-top: 20px; }
+.cols::before { content: ''; position: absolute; top: 25px; left: 0; right: calc(0.8 / 4.8 * 100% + 9px); height: 2px;
+  background: linear-gradient(90deg, #7fb2e5, #4c8fe0 33%, #b89cff 66%, #8b5cf6); border-radius: 1px; opacity: .8; }
+.col { position: relative; padding-top: 20px; }
+.col .when { position: absolute; top: -2px; left: 0; display: flex; align-items: center; gap: 10px; font: 600 13px var(--mono); color: var(--c); }
+.col .when i { width: 12px; height: 12px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 4px var(--bg), 0 0 14px var(--c); }
+.col .when.now i { animation: pulse 2s ease-in-out infinite; }
+@keyframes pulse { 50% { box-shadow: 0 0 0 4px var(--bg), 0 0 24px 4px var(--c); } }
+.col .car { font: 12px var(--mono); color: var(--mute); margin: 14px 0 12px; }
+.col p { font-size: 14px; color: #b9becb; line-height: 1.45; margin-top: 10px; }
+.col.ref { border-left: 1px dashed var(--line); padding-left: 18px; }
+.col.ref .when { left: 18px; color: var(--mute); }
+.col.ref .when i { background: transparent; border: 2px solid var(--dim); box-shadow: 0 0 0 4px var(--bg); }
+.col .role { font-size: 13px; }
+.col .when { background: var(--bg); padding-right: 10px; z-index: 1; }

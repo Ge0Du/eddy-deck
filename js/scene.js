@@ -69,6 +69,7 @@ export class Stage {
     this.camera.aspect = w / h;
     this.camera.updateProjectionMatrix();
     this.w = w; this.h = h;
+    if (this.ready && this.state === 'lineup') this.apply();
   }
 
   async load(onProgress) {
@@ -201,6 +202,38 @@ export class Stage {
     }
   }
 
+  // Put each model above its HTML column: choose a camera distance so the widest model fits its
+  // column, then unproject each column centre onto the vertical plane z = 0.
+  placeOnColumns() {
+    const cols = (this.anchors && this.anchors()) || [];
+    const byId = Object.fromEntries(cols.map((c) => [c.id, c]));
+    const dir = new THREE.Vector3(0, 0.5, 1).normalize();
+    const look = new THREE.Vector3(0, 75, 0);
+    if (!cols.length || !cols[0].w) { // fallback: plain row
+      const fit = this.lineupWidth / (2 * Math.tan((this.camera.fov * DEG) / 2) * this.camera.aspect) * 1.25;
+      this.cam.pos.copy(dir).multiplyScalar(fit * 1.12); this.cam.look.copy(look);
+      this.gens.forEach((g) => g.tgt.pos.copy(g.lineup));
+      return;
+    }
+    // mm per pixel needed so every model fills at most 80% of its column
+    let mmPerPx = 0;
+    for (const g of this.gens) { const c = byId[g.cfg.id]; if (c) mmPerPx = Math.max(mmPerPx, g.size.x / (c.w * 0.8)); }
+    const viewW = mmPerPx * this.w;
+    const d = viewW / (2 * Math.tan((this.camera.fov * DEG) / 2) * this.camera.aspect);
+    this.cam.pos.copy(dir).multiplyScalar(d).add(look); this.cam.look.copy(look);
+    // a camera at the target pose, to unproject with
+    const cam = this.camera.clone(); cam.clearViewOffset();
+    cam.position.copy(this.cam.pos); cam.lookAt(look); cam.updateMatrixWorld(); cam.updateProjectionMatrix();
+    const origin = new THREE.Vector3(0, 0, 0).project(cam);
+    const plane = new THREE.Plane(new THREE.Vector3(0, 0, 1), 0), ray = new THREE.Raycaster(), hit = new THREE.Vector3();
+    for (const g of this.gens) {
+      const c = byId[g.cfg.id]; if (!c) { g.tgt.pos.copy(g.lineup); continue; }
+      ray.setFromCamera(new THREE.Vector2((c.x / this.w) * 2 - 1, origin.y), cam);
+      ray.ray.intersectPlane(plane, hit);
+      g.tgt.pos.set(hit.x, 0, 0);
+    }
+  }
+
   set(state, step) {
     this.state = state; this.step = step;
     if (this.ready) this.apply();
@@ -221,12 +254,9 @@ export class Stage {
         g.tgt.scale = 1; g.tgt.rotY = 0; g.tgt.op = 1; g.tgt.glow = 0; g.tgt.line = 0;
         g.spinOn = true;
         // models rise in one after another
-        if (g.cur.op < 0.05) { g.showAt = t0 + 0.25 + i * 0.18; g.cur.pos.copy(g.lineup); g.cur.pos.y = -80; }
+        if (g.cur.op < 0.05) g.showAt = t0 + 0.25 + i * 0.18;
       });
-      const wide = this.lineupWidth;
-      const fit = wide / (2 * Math.tan((this.camera.fov * DEG) / 2) * this.camera.aspect) * 1.25;
-      this.cam.pos.set(0, fit * 0.5, fit * 1.0);
-      this.cam.look.set(0, 25, 0); // models sit in the band between the title and the timeline
+      this.placeOnColumns();
     } else if (state === 'car') {
       this.car.visible = true;
       this.carTarget = 1;
@@ -256,6 +286,7 @@ export class Stage {
       this.carTarget = 0; this.gridTarget = 0;
       this.gens.forEach((g) => { g.tgt.op = 0; g.tgt.glow = 0; g.tgt.line = 0; });
     }
+    if (state === 'lineup') for (const g of this.gens) if (g.cur.op < 0.05) { g.cur.pos.copy(g.tgt.pos); g.cur.pos.y = -80; }
     this.updateLabels(true);
   }
 
