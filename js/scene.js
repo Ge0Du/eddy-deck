@@ -58,13 +58,12 @@ export class Stage {
     this.car = new THREE.Group(); this.car.visible = false; this.scene.add(this.car);
     this.carOpacity = 0;
 
-    addEventListener('resize', () => this.resize());
-    this.resize();
+    this.resize(innerWidth, innerHeight);
     this.loop();
   }
 
-  resize() {
-    const w = innerWidth, h = innerHeight;
+  // w, h: size of the stage rectangle the canvas is fitted to (see fitStage in main.js)
+  resize(w, h) {
     this.renderer.setSize(w, h, false);
     this.camera.aspect = w / h;
     this.camera.updateProjectionMatrix();
@@ -297,7 +296,7 @@ export class Stage {
       const vis = showLabels;
       g.label.classList.toggle('show', vis && g.cur.op > 0.6);
       if (!vis) continue;
-      const p = new THREE.Vector3(0, g.size.y * g.cur.scale + 30, 0).add(g.cur.pos).project(this.camera);
+      const p = new THREE.Vector3(0, (g.size.y + Math.max(g.size.x, g.size.z) * 0.32 + 15) * g.cur.scale, 0).add(g.cur.pos).project(this.camera); // clear of the model as it turns
       g.label.style.left = ((p.x + 1) / 2) * this.w + 'px';
       g.label.style.top = ((1 - p.y) / 2) * this.h + 'px';
     }

@@ -11,6 +11,22 @@ const maxStep = (s) => Math.max(0, ...[...s.querySelectorAll('[data-step]')].map
 let cur = 0, step = 0;
 const stage = new Stage(document.getElementById('gl'), document.getElementById('labels'));
 
+// The deck is laid out on a fixed 1600 × 900 stage, scaled to fit the window (letterboxed).
+// The 3D canvas and its labels are fitted to the same rectangle so everything lines up.
+const W = 1600, H = 900;
+function fitStage() {
+  const s = Math.min(innerWidth / W, innerHeight / H);
+  const w = Math.round(W * s), h = Math.round(H * s);
+  const left = Math.round((innerWidth - w) / 2), top = Math.round((innerHeight - h) / 2);
+  document.documentElement.style.setProperty('--s', s);
+  for (const el of [document.getElementById('gl'), document.getElementById('labels')]) {
+    Object.assign(el.style, { left: left + 'px', top: top + 'px', width: w + 'px', height: h + 'px' });
+  }
+  stage.resize(w, h);
+}
+addEventListener('resize', fitStage);
+fitStage();
+
 // legend + volume strip, built from config
 const legend = document.getElementById('carlegend');
 const genById = Object.fromEntries(GENERATIONS.map((g) => [g.id, g]));
@@ -48,7 +64,13 @@ function layoutTimeline() {
 }
 layoutTimeline();
 // models sit above their column on the context slide
-stage.anchors = () => [...document.querySelectorAll('#cols .col')].map((el) => { const r = el.getBoundingClientRect(); return { id: el.dataset.gen, x: r.left + r.width / 2, w: r.width, top: r.top }; });
+stage.anchors = () => {
+  const g = document.getElementById('gl').getBoundingClientRect();
+  return [...document.querySelectorAll('#cols .col')].map((el) => {
+    const r = el.getBoundingClientRect();
+    return { id: el.dataset.gen, x: r.left - g.left + r.width / 2, w: r.width, top: r.top - g.top };
+  });
+};
 
 function render(prevIndex) {
   slides.forEach((s, i) => {
@@ -56,7 +78,7 @@ function render(prevIndex) {
     s.classList.toggle('leaving', i === prevIndex && prevIndex !== cur);
     s.querySelectorAll('[data-step]').forEach((e) => e.classList.toggle('shown', i === cur && +e.dataset.step <= step));
   });
-  if (prevIndex !== undefined && prevIndex !== cur) setTimeout(() => slides[prevIndex].classList.remove('leaving'), 400);
+  if (slides[prevIndex] && prevIndex !== cur) setTimeout(() => slides[prevIndex].classList.remove('leaving'), 400);
 
   const s = slides[cur];
   stage.set(s.dataset.scene || 'none', step);
@@ -101,9 +123,14 @@ addEventListener('touchend', (e) => {
   if (Math.abs(dx) > 50) (dx < 0 ? next : prev)();
 });
 
-// start from hash (#4 or #4.2)
-const m = location.hash.match(/^#(\d+)(?:\.(\d+))?/);
-go(m ? +m[1] - 1 : 0, m && m[2] ? +m[2] : 0);
+// start from hash (#4 or #4.2), and follow later hash changes
+function fromHash() {
+  const m = location.hash.match(/^#(\d+)(?:\.(\d+))?/);
+  const i = m ? +m[1] - 1 : 0, st = m && m[2] ? +m[2] : 0;
+  if (i !== cur || st !== step) go(i, st);
+}
+addEventListener('hashchange', fromHash);
+cur = -1; fromHash();
 initViz();
 
 const loader = document.getElementById('loader');
