@@ -13,7 +13,7 @@ const stage = new Stage(document.getElementById('gl'), document.getElementById('
 
 // legend + volume strip, built from config
 const legend = document.getElementById('carlegend');
-legend.innerHTML = GENERATIONS.map((g) => `<div class="row" style="--c:${g.color}"><span class="sw"></span><span class="nm">${g.name}</span><span class="cr">${g.car}</span></div>`).join('');
+legend.innerHTML = GENERATIONS.map((g) => `<div class="row" style="--c:${g.color}"><span class="sw"></span><span class="nm">${g.name}${g.note && g.note.startsWith('×') ? ' <small>×2</small>' : ''}</span><span class="cr">${g.car}</span></div>`).join('');
 function buildVolumes() {
   const vols = GENERATIONS.map((g) => (g.dims ? g.dims.reduce((a, b) => a * b, 1) / 1e6 : 0));
   const max = Math.max(...vols);

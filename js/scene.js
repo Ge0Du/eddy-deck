@@ -126,8 +126,13 @@ export class Stage {
     holder.add(outline);
 
     this.scene.add(holder);
+    // extra physical units (e.g. front + rear SiC Dual): clones share geometry and materials
+    const units = (PLACEMENT[cfg.id] || []).slice(1).map(() => {
+      const h = holder.clone(true); h.visible = false; this.scene.add(h);
+      return { holder: h, pos: new THREE.Vector3(), rotY: 0 };
+    });
     return {
-      cfg, holder, spinner, orient, mats, outline, size: s,
+      cfg, holder, spinner, orient, mats, outline, size: s, units,
       cur: { pos: new THREE.Vector3(), rotY: 0, scale: 1, op: 0, glow: 0, line: 0 },
       tgt: { pos: new THREE.Vector3(), rotY: 0, scale: 1, op: 0, glow: 0, line: 0 },
       spin: 0,
@@ -208,19 +213,21 @@ export class Stage {
       this.gridTarget = 0;
       const active = Math.min(step, n - 1);
       this.gens.forEach((g, i) => {
-        const p = PLACEMENT[g.cfg.id] || { pos: [0, 300, -500], yaw: 0 };
+        const list = PLACEMENT[g.cfg.id] || [{ pos: [0, 300, -500], yaw: 0 }];
+        const p = list[0];
         g.tgt.pos.set(...p.pos); g.tgt.rotY = (p.yaw || 0) * DEG;
+        g.units.forEach((u, k) => { u.tpos = new THREE.Vector3(...list[k + 1].pos); u.trot = (list[k + 1].yaw || 0) * DEG; });
         g.tgt.scale = 1;
         const on = i === active;
-        // the other inverter on the same car stays visible, faded
-        const sameCar = !on && this.gens[active] && g.cfg.car === this.gens[active].cfg.car;
-        g.tgt.op = on ? 1 : sameCar ? 0.3 : 0; g.tgt.glow = on ? 0.55 : 0; g.tgt.line = on ? 1 : sameCar ? 0.25 : 0;
+        g.tgt.op = on ? 1 : 0; g.tgt.glow = on ? 0.55 : 0; g.tgt.line = on ? 1 : 0;
         g.spinOn = false;
       });
-      const focus = this.gens[active] ? this.gens[active].tgt.pos : new THREE.Vector3(0, 300, -500);
+      const ag = this.gens[active];
+      const focus = ag ? ag.tgt.pos.clone() : new THREE.Vector3(0, 300, -500);
+      if (ag && ag.units.length) { for (const u of ag.units) focus.add(u.tpos); focus.divideScalar(ag.units.length + 1); }
       // three-quarter rear view, slowly orbiting
       this.cam.look.copy(focus).lerp(new THREE.Vector3(0, 380, 0), 0.35);
-      this.carOrbitBase = focus.z > 0 ? 0.75 : -2.35; // look from the side the unit is on
+      this.carOrbitBase = focus.z > 100 ? 0.75 : focus.z < -100 ? -2.35 : -0.6; // look from the side the units are on
     } else {
       this.carTarget = 0; this.gridTarget = 0;
       this.gens.forEach((g) => { g.tgt.op = 0; g.tgt.glow = 0; g.tgt.line = 0; });
@@ -275,6 +282,15 @@ export class Stage {
       g.spinner.rotation.y = g.spin;
       g.holder.scale.setScalar(c.scale);
       g.holder.visible = c.op > 0.003;
+      for (const u of g.units) {
+        const inCar = this.state === 'car' && u.tpos;
+        const tp = inCar ? u.tpos : c.pos;
+        u.pos.lerp(tp, 1 - Math.exp(-3.2 * dt));
+        u.rotY = damp(u.rotY, inCar ? u.trot : g.holder.rotation.y, 3, dt);
+        u.holder.position.copy(u.pos); u.holder.rotation.y = u.rotY;
+        u.holder.children[0].rotation.y = g.spin;
+        u.holder.visible = inCar && c.op > 0.003;
+      }
       const pulse = this.state === 'car' ? 0.75 + 0.25 * Math.sin(this.t * 3) : 1;
       for (const m of g.mats) { m.opacity = c.op; m.depthWrite = c.op > 0.95; m.emissiveIntensity = c.glow * pulse; }
       g.outline.material.opacity = c.line * pulse;

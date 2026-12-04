@@ -202,3 +202,4 @@ body.show-notes #notes { display: block; }
 .lane.inv i { position: absolute; left: var(--a); right: calc(100% - var(--b)); height: 8px; border-radius: 4px; background: var(--c); box-shadow: 0 0 14px color-mix(in srgb, var(--c) 60%, transparent); }
 .history .sub { max-width: 70ch; }
 .carnote { margin-top: 14px; font: 11px var(--mono); color: var(--dim); max-width: 320px; line-height: 1.5; }
+.carlegend .nm small { font: 11px var(--mono); color: var(--c); margin-left: 4px; }

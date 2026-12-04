@@ -36,6 +36,7 @@ export const GENERATIONS = [
     car: 'NFR26',
     color: '#b89cff',
     model: 'models/gen1_sic_dual.glb',
+    note: '×2 per car',
     dims: [215, 113, 62],
   },
   {
@@ -46,6 +47,7 @@ export const GENERATIONS = [
     car: 'NFR27',
     color: '#8b5cf6',
     model: 'models/gen2_sic_dual.glb',
+    note: '×2 per car',
     dims: null, // filled in automatically from the model's bounding box
   },
 ];
@@ -62,13 +64,16 @@ export const FREQ_PRESETS = [
 export const CAR_MODEL = 'models/car_nfr25_block.glb';
 
 // Where each inverter sits in the car (mm, car frame above), yaw in degrees.
-// The ghost car is the NFR25 block model for every generation. Positions are approximate:
-//   rear units (both IGBTs): behind the main hoop, where Gen 1 IGBT sat on NFR25
-//   front units (both SiC Duals): low between the front wheels, under the driver's legs / steering wheel
+// The ghost car is the NFR25 block model for every generation. Positions are approximate.
+//   IGBTs (single rear motor): behind the main hoop, where Gen 1 IGBT sat on NFR25
+//   SiC Duals (four hub motors): two units per car —
+//     front unit low between the front wheels, under the driver's legs / steering wheel
+//     rear unit where the IGBTs sat
 // Front axle is at z ≈ +765, rear axle at z ≈ -765, floor at y ≈ 52.
+// Each entry is a list: one item per physical unit on the car.
 export const PLACEMENT = {
-  g1i: { pos: [0, 330, -560], yaw: 90 },
-  g2i: { pos: [0, 330, -560], yaw: 90 },
-  g1s: { pos: [0, 95, 620], yaw: 0 },
-  g2s: { pos: [0, 95, 620], yaw: 0 },
+  g1i: [{ pos: [0, 330, -560], yaw: 90 }],
+  g2i: [{ pos: [0, 330, -560], yaw: 90 }],
+  g1s: [{ pos: [0, 95, 620], yaw: 0 }, { pos: [0, 330, -560], yaw: 0 }],
+  g2s: [{ pos: [0, 95, 620], yaw: 0 }, { pos: [0, 330, -560], yaw: 0 }],
 };
