@@ -61,12 +61,14 @@ export const FREQ_PRESETS = [
 // Car frame: +Y up, +Z toward the nose, origin on the centreline at ground level. Units: mm.
 export const CAR_MODEL = 'models/car_nfr25_block.glb';
 
-// Where each inverter sits in the car (mm, car frame above) and its yaw in degrees.
-// PLACEHOLDER POSITIONS — the NFR26/NFR27 assemblies were not accessible when this
-// was built. Replace with the real coordinates from each car's top-level assembly.
+// Where each inverter sits in the car (mm, car frame above), yaw in degrees.
+// The ghost car is the NFR25 block model for every generation. Positions are approximate:
+//   rear units (both IGBTs): behind the main hoop, where Gen 1 IGBT sat on NFR25
+//   front units (both SiC Duals): low between the front wheels, under the driver's legs / steering wheel
+// Front axle is at z ≈ +765, rear axle at z ≈ -765, floor at y ≈ 52.
 export const PLACEMENT = {
   g1i: { pos: [0, 330, -560], yaw: 90 },
   g2i: { pos: [0, 330, -560], yaw: 90 },
-  g1s: { pos: [0, 300, -480], yaw: 90 },
-  g2s: { pos: [0, 300, -480], yaw: 90 },
+  g1s: { pos: [0, 95, 620], yaw: 0 },
+  g2s: { pos: [0, 95, 620], yaw: 0 },
 };

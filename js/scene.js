@@ -212,13 +212,15 @@ export class Stage {
         g.tgt.pos.set(...p.pos); g.tgt.rotY = (p.yaw || 0) * DEG;
         g.tgt.scale = 1;
         const on = i === active;
-        g.tgt.op = on ? 1 : 0; g.tgt.glow = on ? 0.55 : 0; g.tgt.line = on ? 1 : 0;
+        // the other inverter on the same car stays visible, faded
+        const sameCar = !on && this.gens[active] && g.cfg.car === this.gens[active].cfg.car;
+        g.tgt.op = on ? 1 : sameCar ? 0.3 : 0; g.tgt.glow = on ? 0.55 : 0; g.tgt.line = on ? 1 : sameCar ? 0.25 : 0;
         g.spinOn = false;
       });
       const focus = this.gens[active] ? this.gens[active].tgt.pos : new THREE.Vector3(0, 300, -500);
       // three-quarter rear view, slowly orbiting
       this.cam.look.copy(focus).lerp(new THREE.Vector3(0, 380, 0), 0.35);
-      this.carOrbitBase = -2.35 + active * 0.12;
+      this.carOrbitBase = focus.z > 0 ? 0.75 : -2.35; // look from the side the unit is on
     } else {
       this.carTarget = 0; this.gridTarget = 0;
       this.gens.forEach((g) => { g.tgt.op = 0; g.tgt.glow = 0; g.tgt.line = 0; });
