@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { GLTFLoader } from '../vendor/addons/GLTFLoader.js';
 import { MeshoptDecoder } from '../vendor/addons/meshopt_decoder.module.js';
 import { RoomEnvironment } from '../vendor/addons/RoomEnvironment.js';
-import { GENERATIONS, CAR_MODEL, PLACEMENT } from './config.js';
+import { GENERATIONS, CAR_MODEL, CARS } from './config.js';
 
 const DEG = Math.PI / 180;
 const damp = (a, b, k, dt) => a + (b - a) * (1 - Math.exp(-k * dt));
@@ -120,7 +120,7 @@ export class Stage {
     cfg.dims = cfg.dims || [Math.round(s.x), Math.round(s.z), Math.round(s.y)];
 
     const tint = new THREE.Color(cfg.color);
-    const base = new THREE.Color(0xa9afba).lerp(tint, 0.28);
+    const base = cfg.ref ? new THREE.Color(0x8d929c) : new THREE.Color(0xa9afba).lerp(tint, 0.28);
     const mats = [];
     root.traverse((o) => {
       if (!o.isMesh) return;
@@ -144,7 +144,8 @@ export class Stage {
 
     this.scene.add(holder);
     // extra physical units (e.g. front + rear SiC Dual): clones share geometry and materials
-    const units = (PLACEMENT[cfg.id] || []).slice(1).map(() => {
+    const most = Math.max(0, ...CARS.map((c) => c.units.filter((u) => u.gen === cfg.id).length));
+    const units = Array.from({ length: Math.max(0, most - 1) }, () => {
       const h = holder.clone(true); h.visible = false; this.scene.add(h);
       return { holder: h, pos: new THREE.Vector3(), rotY: 0 };
     });
@@ -174,11 +175,12 @@ export class Stage {
   }
 
   layoutLineup() {
-    const gap = 110;
+    const gap = 150;
     const widths = this.gens.map((g) => g.size.x);
-    const total = widths.reduce((a, b) => a + b, 0) + gap * (this.gens.length - 1);
+    const total = widths.reduce((a, b) => a + b, 0) + gap * (this.gens.length - 1) + (this.gens.some((g) => g.cfg.ref) ? gap * 1.6 : 0);
     let x = -total / 2;
     this.gens.forEach((g, i) => {
+      if (g.cfg.ref) x += gap * 1.6; // set the reference apart from our four
       g.lineup = new THREE.Vector3(x + widths[i] / 2, 0, 0);
       x += widths[i] + gap;
     });
@@ -189,7 +191,7 @@ export class Stage {
     this.labelsEl.innerHTML = '';
     for (const g of this.gens) {
       const el = document.createElement('div');
-      el.className = 'lbl';
+      el.className = 'lbl' + (g.cfg.ref ? ' ref' : '');
       el.style.setProperty('--c', g.cfg.color);
       const [L, W, H] = g.cfg.dims;
       const vol = (L * W * H) / 1e6;
@@ -229,23 +231,27 @@ export class Stage {
       this.car.visible = true;
       this.carTarget = 1;
       this.gridTarget = 0;
-      const active = Math.min(step, n - 1);
-      this.gens.forEach((g, i) => {
-        const list = PLACEMENT[g.cfg.id] || [{ pos: [0, 300, -500], yaw: 0 }];
-        const p = list[0];
-        g.tgt.pos.set(...p.pos); g.tgt.rotY = (p.yaw || 0) * DEG;
-        g.units.forEach((u, k) => { u.tpos = new THREE.Vector3(...list[k + 1].pos); u.trot = (list[k + 1].yaw || 0) * DEG; });
+      const car = CARS[Math.min(step, CARS.length - 1)];
+      const focus = new THREE.Vector3(); let count = 0;
+      this.gens.forEach((g) => {
+        const list = car.units.filter((u) => u.gen === g.cfg.id);
+        const on = list.length > 0;
+        if (on) { g.tgt.pos.set(...list[0].pos); g.tgt.rotY = (list[0].yaw || 0) * DEG; }
+        g.units.forEach((u, k) => {
+          const p = list[k + 1];
+          u.tpos = p ? new THREE.Vector3(...p.pos) : null; u.trot = p ? (p.yaw || 0) * DEG : 0;
+        });
+        for (const p of list) { focus.add(new THREE.Vector3(...p.pos)); count++; }
         g.tgt.scale = 1;
-        const on = i === active;
         g.tgt.op = on ? 1 : 0; g.tgt.glow = on ? 0.55 : 0; g.tgt.line = on ? 1 : 0;
         g.spinOn = false;
       });
-      const ag = this.gens[active];
-      const focus = ag ? ag.tgt.pos.clone() : new THREE.Vector3(0, 300, -500);
-      if (ag && ag.units.length) { for (const u of ag.units) focus.add(u.tpos); focus.divideScalar(ag.units.length + 1); }
-      // three-quarter rear view, slowly orbiting
+      if (count) focus.divideScalar(count); else focus.set(0, 300, 0);
       this.cam.look.copy(focus).lerp(new THREE.Vector3(0, 380, 0), 0.35);
-      this.carOrbitBase = focus.z > 100 ? 0.75 : focus.z < -100 ? -2.35 : -0.6; // look from the side the units are on
+      // look from the end the inverters are on; from the side when they span the car
+      const zs = car.units.map((u) => u.pos[2]);
+      const spans = Math.max(...zs) - Math.min(...zs) > 400;
+      this.carOrbitBase = spans ? -0.6 : focus.z > 100 ? 0.75 : -2.35;
     } else {
       this.carTarget = 0; this.gridTarget = 0;
       this.gens.forEach((g) => { g.tgt.op = 0; g.tgt.glow = 0; g.tgt.line = 0; });

@@ -1,6 +1,6 @@
 import { Stage } from './scene.js';
 import { initViz } from './viz.js';
-import { GENERATIONS } from './config.js';
+import { GENERATIONS, CARS } from './config.js';
 
 const slides = [...document.querySelectorAll('.slide')];
 const notesEl = document.getElementById('notes');
@@ -13,7 +13,12 @@ const stage = new Stage(document.getElementById('gl'), document.getElementById('
 
 // legend + volume strip, built from config
 const legend = document.getElementById('carlegend');
-legend.innerHTML = GENERATIONS.map((g) => `<div class="row" style="--c:${g.color}"><span class="sw"></span><span class="nm">${g.name}${g.note && g.note.startsWith('×') ? ' <small>×2</small>' : ''}</span><span class="cr">${g.car}</span></div>`).join('');
+const genById = Object.fromEntries(GENERATIONS.map((g) => [g.id, g]));
+legend.innerHTML = CARS.map((c) => {
+  const where = (u) => (u.pos[2] > 0 ? 'front' : 'rear');
+  const chips = c.units.map((u) => `<span class="chip" style="--c:${genById[u.gen].color}"><i></i>${genById[u.gen].name}<em>${where(u)}</em></span>`).join('');
+  return `<div class="row car"><div class="top"><span class="nm">${c.name}</span><span class="cr">${c.years} · ${c.desc}</span></div><div class="chips">${chips}</div></div>`;
+}).join('');
 
 // position timeline bars from their data-from / data-to months
 function layoutTimeline() {
