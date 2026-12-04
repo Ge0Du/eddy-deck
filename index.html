@@ -46,10 +46,11 @@
         <ol>
           <li><i>01</i>Team and four inverter generations</li>
           <li><i>02</i>Where they sit in the car</li>
-          <li class="hot"><i>03</i>The problem: a shield that heated at high voltage</li>
-          <li class="hot"><i>04</i>Troubleshooting</li>
-          <li class="hot"><i>05</i>Root cause: eddy currents</li>
-          <li><i>06</i>Solution space</li>
+          <li><i>03</i>Gen 1 SiC Dual: architecture and boards</li>
+          <li class="hot"><i>04</i>The problem: a shield that heated at high voltage</li>
+          <li class="hot"><i>05</i>Troubleshooting</li>
+          <li class="hot"><i>06</i>Root cause: eddy currents</li>
+          <li><i>07</i>Solution space</li>
         </ol>
       </div>
     </div>
@@ -119,9 +120,94 @@
     </aside>
   </section>
 
+  <!-- ═════════════ GEN 1 SiC DUAL · SYSTEM ARCHITECTURE ═════════════ -->
+  <section class="slide arch" data-scene="stack" data-title="Architecture">
+    <div class="eyebrow in">03 · Gen 1 SiC Dual</div>
+    <h2 class="in">System architecture</h2>
+    <p class="sub in">Two independent motor channels on one power board.</p>
+
+    <div class="flow in">
+      <div class="lane-h"><span>GLV · 12–24 V</span><span>Tractive system · HV</span></div>
+
+      <div class="card ctl">
+        <header><b>Control board</b><em>×2 · one per motor</em></header>
+        <div class="chips"><span>STM32F405</span><span>AD2S1205 resolver</span><span>CAN · USB</span><span>7-ch analog front end</span><span>12 V boost for drivers</span></div>
+      </div>
+
+      <div class="link"><i></i><span>3 × Samtec 20-pin · 6 PWM, fault / shutdown, differential analog</span></div>
+
+      <div class="card drv">
+        <header><b>Gate driver board</b><em>×2</em></header>
+        <div class="split-card">
+          <div class="chips"><span>Fault AND · SD</span><span>MCU-side I/O</span></div>
+          <div class="barrier"><i></i><small>isolation</small></div>
+          <div class="chips hv"><span>6 × 1ED3491 drivers</span><span>+15 / −5 V isolated</span><span>3 × AMC1302 current</span><span>5 × AMC1311 V / temp</span></div>
+        </div>
+      </div>
+
+      <div class="link hv"><i></i><span>gate, Kelvin source, DESAT, shunt and divider taps</span></div>
+
+      <div class="card pwr">
+        <header><b>Power board</b><em>shared</em></header>
+        <div class="chips hv"><span>2 × 3-phase bridge</span><span>12 × SCT011HU75G3AG (750 V SiC)</span><span>Kelvin shunts</span><span>DC link</span></div>
+      </div>
+
+      <div class="out"><span>→ front-left hub motor</span><span>→ front-right hub motor</span></div>
+    </div>
+
+    <aside class="notes">
+      The Gen 1 SiC Dual is two complete inverters sharing one power board and DC link. Each motor channel has its own control board (STM32F405, resolver-to-digital converter, CAN, analog front end) and its own gate driver board. The isolation barrier sits on the driver board: gate drivers, current and voltage sensing all cross it. The power board carries both three-phase SiC bridges, the phase shunts, sense dividers and the DC link.
+    </aside>
+  </section>
+
+  <!-- ═════════════ POWER BOARD DEEP DIVE ═════════════ -->
+  <section class="slide dive" data-scene="power-board" data-title="Power board">
+    <div class="eyebrow in">03a · Power board</div>
+    <h2 class="in">Two SiC bridges, one DC link</h2>
+    <p class="sub in">215 × 113 mm · both motor channels · click through each block</p>
+    <ol class="blks in">
+      <li class="blk" data-step="1"><b>SiC half-bridges</b><span>12 × ST SCT011HU75G3AG (750 V), six per motor. Separate Kelvin source pin keeps load current out of the gate loop. Mounted on the underside.</span></li>
+      <li class="blk" data-step="2"><b>Phase current shunts</b><span>4-terminal Kelvin shunt in each phase output (U, V, W), read by an isolated AMC1302 on the driver board.</span></li>
+      <li class="blk" data-step="3"><b>Voltage sense dividers</b><span>3 × 1 MΩ + 10 kΩ (≈ 301 : 1) on the DC bus and each phase, into an isolated AMC1311.</span></li>
+      <li class="blk" data-step="4"><b>Desaturation and gate pull-downs</b><span>S1M diode + 11 kΩ from each drain to the driver’s DESAT pin for short-circuit detection; 10 kΩ gate pull-down holds each FET off unpowered.</span></li>
+      <li class="blk" data-step="5"><b>DC link and terminals</b><span>Film capacitors and M5 TS+ / TS− studs shared by both bridges; each motor’s U/V/W leave on M5 lugs at opposite edges.</span></li>
+    </ol>
+    <aside class="notes">Walk the power board block by block: the SiC FETs, phase shunts, sense dividers, desat network, DC link and terminals. The two bridges are rotated 180° from each other so each motor's phase outputs come out at its own edge.</aside>
+  </section>
+
+  <!-- ═════════════ DRIVER BOARD DEEP DIVE ═════════════ -->
+  <section class="slide dive" data-scene="driver-board" data-title="Driver board">
+    <div class="eyebrow in">03b · Gate driver board</div>
+    <h2 class="in">Where the isolation barrier lives</h2>
+    <p class="sub in">70 × 92 mm · one per motor · click through each block</p>
+    <ol class="blks in">
+      <li class="blk" data-step="1"><b>High-side gate drivers</b><span>3 × Infineon 1ED3491 with DESAT and an external Miller-clamp FET. Each has its own isolated Murata MGJ2 supply: 12 V → +15 / −5 V, floating on its phase node.</span></li>
+      <li class="blk" data-step="2"><b>Low-side gate drivers</b><span>3 × 1ED3491 sharing one MGJ2 supply, since all three low-side sources sit at TS−.</span></li>
+      <li class="blk" data-step="3"><b>Isolated current sense</b><span>3 × AMC1302 across the phase shunts, powered from each high-side driver’s floating supply through a 5 V LDO. Bottom side.</span></li>
+      <li class="blk" data-step="4"><b>Isolated voltage and temperature</b><span>4 × AMC1311 for the DC bus and U/V/W, plus one for the power-stage NTC. Differential outputs run to the control board.</span></li>
+      <li class="blk" data-step="5"><b>Fault combining</b><span>SN74HCS11 ANDs the six driver fault lines into one FLT to the MCU; one shared SD line shuts all six drivers down.</span></li>
+    </ol>
+    <aside class="notes">The driver board is where GLV meets the tractive system. Every gate drive and every measurement crosses the barrier here: 1ED3491 drivers with their own isolated +15/−5 V supplies, AMC1302 for phase current, AMC1311 for voltage and temperature, and a single combined fault line back to the MCU.</aside>
+  </section>
+
+  <!-- ═════════════ CONTROL BOARD DEEP DIVE ═════════════ -->
+  <section class="slide dive" data-scene="control-board" data-title="Control board">
+    <div class="eyebrow in">03c · Control board</div>
+    <h2 class="in">Motor control on a Cortex-M4</h2>
+    <p class="sub in">70 × 64 mm · one per motor · click through each block</p>
+    <ol class="blks in">
+      <li class="blk" data-step="1"><b>MCU</b><span>STM32F405RGT6: six PWM outputs to the drivers, ADC for the sensed currents and voltages, 8 MHz crystal, SWD for debug.</span></li>
+      <li class="blk" data-step="2"><b>Resolver interface</b><span>AD2S1205 resolver-to-digital converter for rotor angle and speed, with an AD8397 driving the excitation from 12 V.</span></li>
+      <li class="blk" data-step="3"><b>Analog front end</b><span>7 × OPA320 differential amps (3 phase currents, 3 phase voltages, DC bus), biased to a 1.65 V REF2033 mid-rail. ADG701 switches add or remove RC filtering.</span></li>
+      <li class="blk" data-step="4"><b>Power</b><span>LM74700 ideal-diode reverse protection and an SMBJ18A TVS on GLV in; LM3488 boost to 12 V for the gate drivers; TSR 1-2450 buck module to 5 V and a 3.3 V LDO.</span></li>
+      <li class="blk" data-step="5"><b>Comms</b><span>TJA1051 CAN with ESD and common-mode choke; USB with ESD protection.</span></li>
+    </ol>
+    <aside class="notes">The control board runs the motor control loop. STM32F405, resolver-to-digital converter for rotor position, a seven-channel analog front end conditioning the isolated measurements, its own power tree including the 12 V rail for the gate drivers, and CAN to the vehicle.</aside>
+  </section>
+
   <!-- ═════════════ 4 · THE SYMPTOM ═════════════ -->
   <section class="slide symptom" data-scene="none" data-title="Symptom">
-    <div class="eyebrow heat in">03 · The problem</div>
+    <div class="eyebrow heat in">04 · The problem</div>
     <h2 class="in">Same speed. Different voltage.<br>Only one got hot.</h2>
 
     <div class="split">
@@ -158,7 +244,7 @@
 
   <!-- ═════════════ 5 · ANALYSIS ═════════════ -->
   <section class="slide analysis" data-scene="none" data-title="Analysis">
-    <div class="eyebrow heat in">04 · Troubleshooting</div>
+    <div class="eyebrow heat in">05 · Troubleshooting</div>
     <h2 class="in">Same rpm rules out anything<br>that only depends on speed</h2>
 
     <div class="logic in">
@@ -198,7 +284,7 @@
 
   <!-- ═════════════ 6 · ROOT CAUSE ═════════════ -->
   <section class="slide rootcause" data-scene="none" data-title="Root cause">
-    <div class="eyebrow heat in">05 · Root cause</div>
+    <div class="eyebrow heat in">06 · Root cause</div>
     <h2 class="in">Eddy currents in the scatter shield</h2>
 
     <div class="rc-grid">
@@ -251,7 +337,7 @@
 
   <!-- ═════════════ 7 · NEXT ═════════════ -->
   <section class="slide next" data-scene="none" data-title="Next">
-    <div class="eyebrow in">06 · Next</div>
+    <div class="eyebrow in">07 · Next</div>
     <h2 class="in">Solution space</h2>
     <p class="sub in">Options and trade-offs — to be added.</p>
     <aside class="notes">Placeholder for the solutions discussion.</aside>

@@ -3,6 +3,7 @@ import { GLTFLoader } from '../vendor/addons/GLTFLoader.js';
 import { MeshoptDecoder } from '../vendor/addons/meshopt_decoder.module.js';
 import { RoomEnvironment } from '../vendor/addons/RoomEnvironment.js';
 import { GENERATIONS, CAR_MODEL, CARS } from './config.js';
+import { Boards, BOARD_STEPS } from './boards.js';
 
 const DEG = Math.PI / 180;
 const damp = (a, b, k, dt) => a + (b - a) * (1 - Math.exp(-k * dt));
@@ -56,6 +57,7 @@ export class Stage {
     this.scene.add(grid);
 
     this.car = new THREE.Group(); this.car.visible = false; this.scene.add(this.car);
+    this.boards = new Boards(this);
     this.carOpacity = 0;
 
     this.resize(innerWidth, innerHeight);
@@ -87,6 +89,7 @@ export class Stage {
     const carJob = get(CAR_MODEL).then((gl) => { this.buildCar(gl.scene); tick(); })
       .catch((e) => { console.warn('car failed', e); tick(); });
 
+    this.boards.load().catch((e) => console.warn('boards failed', e));
     this.gens = (await Promise.all(genJobs)).filter(Boolean);
     await carJob;
     this.layoutLineup();
@@ -243,6 +246,8 @@ export class Stage {
     document.body.classList.toggle('scene-on', state !== 'none');
     const n = this.gens.length;
 
+    const boardState = state === 'stack' || state in BOARD_STEPS;
+    if (boardState) this.boards.apply(state, step); else this.boards.hide();
     if (state === 'lineup') {
       this.car.visible = this.carOpacity > 0.01;
       this.carTarget = 0;
@@ -308,7 +313,7 @@ export class Stage {
     const dt = Math.min(this.clock.getDelta(), 0.05);
     this.t += dt;
     if (!this.ready) return;
-    const idle = this.state === 'none' && this.gens.every((g) => g.cur.op < 0.005) && this.carOpacity < 0.005;
+    const idle = this.state === 'none' && this.gens.every((g) => g.cur.op < 0.005) && this.carOpacity < 0.005 && this.boards.op < 0.01;
     if (idle) return;
 
     // car ghost
@@ -325,7 +330,8 @@ export class Stage {
     this.car.visible = this.carOpacity > 0.02;
     this.grid.material.opacity = damp(this.grid.material.opacity, this.gridTarget || 0, 3, dt);
     this.floor.material.opacity = this.grid.material.opacity * 1.1;
-    this.renderer.shadowMap.enabled = this.state !== 'car';
+    this.renderer.shadowMap.enabled = this.state === 'lineup';
+    this.boards.frame(dt, this.t);
 
     for (const g of this.gens) {
       const c = g.cur, t = { ...g.tgt };
@@ -362,7 +368,7 @@ export class Stage {
     this.camera.position.copy(this.camNow.pos);
     this.camera.lookAt(this.camNow.look);
     // shift the car to the right of the title/legend
-    this.offX = damp(this.offX || 0, this.state === 'car' ? -this.w * 0.13 : 0, 4, dt);
+    this.offX = damp(this.offX || 0, this.state === 'car' ? -this.w * 0.13 : (this.boards.shift || 0) * this.w, 4, dt);
     if (Math.abs(this.offX) > 0.5) this.camera.setViewOffset(this.w, this.h, this.offX, 0, this.w, this.h);
     else this.camera.clearViewOffset();
     this.updateLabels();

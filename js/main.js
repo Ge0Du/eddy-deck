@@ -78,7 +78,7 @@ function render(prevIndex) {
   slides.forEach((s, i) => {
     s.classList.toggle('active', i === cur);
     s.classList.toggle('leaving', i === prevIndex && prevIndex !== cur);
-    s.querySelectorAll('[data-step]').forEach((e) => e.classList.toggle('shown', i === cur && +e.dataset.step <= step));
+    s.querySelectorAll('[data-step]').forEach((e) => { e.classList.toggle('shown', i === cur && +e.dataset.step <= step); e.classList.toggle('current', i === cur && +e.dataset.step === step); });
   });
   if (slides[prevIndex] && prevIndex !== cur) setTimeout(() => slides[prevIndex].classList.remove('leaving'), 400);
 
