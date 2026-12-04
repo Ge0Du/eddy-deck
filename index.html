@@ -30,88 +30,60 @@
     </aside>
   </section>
 
-  <!-- ═════════════ 1 · TEAM HISTORY / MY ROLE ═════════════ -->
-  <section class="slide history" data-scene="none" data-title="Team history">
+  <!-- ═════════════ 1 · TEAM + HARDWARE (one slide, no steps) ═════════════ -->
+  <section class="slide ctx" data-scene="lineup" data-title="Context">
     <div class="eyebrow in">01 · Context</div>
     <h2 class="in">Four inverters in two years</h2>
-    <p class="sub in">Two IGBT generations, two SiC generations — and how my role changed across them.</p>
+    <p class="sub in">Two IGBT generations, then two SiC — shown to scale, with when each was built and what I did on it.</p>
 
-    <div class="timeline in">
-      <div class="axis">
-        <span style="--x:0%">2024</span>
-        <span style="--x:33.3%">2025</span>
-        <span style="--x:66.6%">2026</span>
-        <span style="--x:100%">2027</span>
-      </div>
+    <!-- the 3D lineup renders in the space between the title and the timeline -->
 
-      <!-- my BMS lane -->
-      <div class="lane inv">
-        <i style="--a:22%;--b:47%;--c:#7fb2e5"></i>
-        <i style="--a:55.5%;--b:69%;--c:#4c8fe0"></i>
-        <i style="--a:69.5%;--b:83%;--c:#b89cff"></i>
-        <i style="--a:89%;--b:100%;--c:#8b5cf6"></i>
-      </div>
-      <div class="lane bms" style="--a:22%;--b:55%">
-        <div class="bar"><b>BMS lead</b> · tractive battery monitoring, hardware + firmware</div>
-      </div>
+    <div class="tl in" id="tl" data-from="2024-08" data-to="2027-03" data-now="2026-12">
+      <div class="tl-axis"></div>
 
-      <div class="gens">
-        <article class="gen step" style="--c:#7fb2e5" data-step="1">
-          <header><span class="tag">Gen 1</span>IGBT</header>
-          <time>2024 – 2025 · NFR25</time>
-          <div class="role shadow">Shadowed</div>
-          <p>Learned the design alongside my BMS lead work.</p>
-        </article>
-        <article class="gen step" style="--c:#4c8fe0" data-step="2">
-          <header><span class="tag">Gen 2</span>IGBT</header>
-          <time>Design Sep–Nov 2025 · Test Jan 2026</time>
-          <div class="role lead">Lead designer</div>
-          <p>My first inverter design from scratch, through testing.</p>
-        </article>
-        <article class="gen step" style="--c:#b89cff" data-step="3">
-          <header><span class="tag">Gen 1</span>SiC Dual</header>
-          <time>Design Feb–Mar 2026 · Bring-up Mar–Jun 2026</time>
-          <div class="role lead">Lead designer + mentor</div>
-          <p>Mentored a first-year. Former inverter lead, then team chief, oversaw the full design.</p>
-        </article>
-        <article class="gen step" style="--c:#8b5cf6" data-step="4">
-          <header><span class="tag">Gen 2</span>SiC Dual</header>
-          <time>Fall 2026 → now</time>
-          <div class="role arch">Architecture · guidance · review</div>
-          <p>Designed by my mentee and the HV lead.</p>
-        </article>
+      <div class="tl-row">
+        <div class="tl-h">Inverter</div>
+        <div class="tl-track">
+          <div class="tl-lbl" style="--c:#7fb2e5" data-at="2024-09"><b>Gen 1 IGBT</b><span>2024 – 25 · NFR25</span></div>
+          <div class="tl-lbl" style="--c:#4c8fe0" data-at="2025-09"><b>Gen 2 IGBT</b><span>design Sep–Nov · test Jan</span></div>
+          <div class="tl-lbl" style="--c:#b89cff" data-at="2026-02"><b>Gen 1 SiC Dual</b><span>design Feb–Mar · bring-up Mar–Jun</span></div>
+          <div class="tl-lbl" style="--c:#8b5cf6" data-at="2026-09"><b>Gen 2 SiC Dual</b><span>Fall 2026 →</span></div>
+
+          <i class="tl-seg" style="--c:#7fb2e5" data-from="2024-09" data-to="2025-07"></i>
+          <i class="tl-seg" style="--c:#4c8fe0" data-from="2025-09" data-to="2025-12"></i>
+          <i class="tl-seg test" style="--c:#4c8fe0" data-from="2026-01" data-to="2026-02"></i>
+          <i class="tl-seg" style="--c:#b89cff" data-from="2026-02" data-to="2026-04"></i>
+          <i class="tl-seg test" style="--c:#b89cff" data-from="2026-04" data-to="2026-07"></i>
+          <i class="tl-seg open" style="--c:#8b5cf6" data-from="2026-09" data-to="2027-03"></i>
+        </div>
       </div>
 
-      <div class="arc step" data-step="5">
-        <span>Shadow</span><i></i><span>Own the design</span><i></i><span>Teach it</span><i></i><span>Hand it off</span>
+      <div class="tl-row">
+        <div class="tl-h">My role</div>
+        <div class="tl-track">
+          <div class="tl-lbl" style="--c:#4fd1a0" data-at="2024-09"><b>BMS lead</b><span>shadowing Gen 1 IGBT</span></div>
+          <div class="tl-lbl" style="--c:#4c8fe0" data-at="2025-09"><b>Lead designer</b><span>Gen 2 IGBT</span></div>
+          <div class="tl-lbl" style="--c:#b89cff" data-at="2026-02"><b>Lead designer + mentor</b><span>oversight: former lead / chief</span></div>
+          <div class="tl-lbl" style="--c:#8b5cf6" data-at="2026-09"><b>Architecture · review</b><span>built by mentee + HV lead</span></div>
+
+          <i class="tl-seg role" style="--c:#4fd1a0" data-from="2024-09" data-to="2025-07"></i>
+          <i class="tl-seg role" style="--c:#4c8fe0" data-from="2025-09" data-to="2026-02"></i>
+          <i class="tl-seg role" style="--c:#b89cff" data-from="2026-02" data-to="2026-07"></i>
+          <i class="tl-seg role open" style="--c:#8b5cf6" data-from="2026-09" data-to="2027-03"></i>
+        </div>
       </div>
+
+      <div class="tl-key"><span><i class="k"></i>design</span><span><i class="k test"></i>test / bring-up</span></div>
     </div>
 
     <aside class="notes">
-      2024–25: I was BMS lead, shadowing the Gen 1 IGBT. Fall 2025 I designed Gen 2 IGBT (Sep–Nov), tested it in January. Spring 2026 Gen 1 SiC Dual: design Feb–Mar, development and bring-up Mar–Jun, with a first-year mentee and the former inverter lead (team chief at the time) overseeing. Now Gen 2 SiC is designed by that mentee and the HV lead; I own architecture, guidance and review. The arc: shadow → own → teach → hand off.
-    </aside>
-  </section>
-
-  <!-- ═════════════ 2 · GENERATIONS IN 3D ═════════════ -->
-  <section class="slide gens3d" data-scene="lineup" data-title="Generations">
-    <div class="eyebrow in">02 · Hardware</div>
-    <h2 class="in">Smaller every generation</h2>
-    <p class="sub in">All four generations, CAD to scale.</p>
-    <div class="steps-hidden">
-      <span class="step" data-step="1"></span>
-      <span class="step" data-step="2"></span>
-      <span class="step" data-step="3"></span>
-      <span class="step" data-step="4"></span>
-    </div>
-    <div class="volstrip" id="volstrip"></div>
-    <aside class="notes">
-      Each click brings in the next generation, all at the same scale. The last click shows them side by side with volumes. The Gen 1 SiC Dual drives two motors from a box smaller than the single-motor Gen 2 IGBT.
+      Top: all four inverters to scale. Bottom: the timeline. 2024–25 I was BMS lead, shadowing the Gen 1 IGBT. Fall 2025 I designed Gen 2 IGBT (Sep–Nov) and tested it in January. Spring 2026 Gen 1 SiC Dual: design Feb–Mar, bring-up Mar–Jun, mentoring a first-year, with the former inverter lead (team chief at the time) overseeing. Now Gen 2 SiC is designed by that mentee and the HV lead; I own architecture, guidance and review. Each generation got smaller: 4.7 L enclosure down to 0.65 L, and the SiC Duals drive two motors each.
     </aside>
   </section>
 
   <!-- ═════════════ 3 · PLACEMENT IN THE CAR ═════════════ -->
   <section class="slide placement" data-scene="car" data-title="Placement">
-    <div class="eyebrow in">03 · Vehicle</div>
+    <div class="eyebrow in">02 · Vehicle</div>
     <h2 class="in">Where they live in the car</h2>
     <div class="carlegend in" id="carlegend"></div>
     <p class="carnote in">Chassis: NFR25 block model · positions approximate · SiC cars run four hub motors: one Dual up front, one at the rear</p>
@@ -128,7 +100,7 @@
 
   <!-- ═════════════ 4 · THE SYMPTOM ═════════════ -->
   <section class="slide symptom" data-scene="none" data-title="Symptom">
-    <div class="eyebrow heat in">04 · The problem</div>
+    <div class="eyebrow heat in">03 · The problem</div>
     <h2 class="in">Same speed. Different voltage.<br>Only one got hot.</h2>
 
     <div class="split">
@@ -165,7 +137,7 @@
 
   <!-- ═════════════ 5 · ANALYSIS ═════════════ -->
   <section class="slide analysis" data-scene="none" data-title="Analysis">
-    <div class="eyebrow heat in">05 · Troubleshooting</div>
+    <div class="eyebrow heat in">04 · Troubleshooting</div>
     <h2 class="in">Same rpm rules out anything<br>that only depends on speed</h2>
 
     <div class="logic in">
@@ -205,7 +177,7 @@
 
   <!-- ═════════════ 6 · ROOT CAUSE ═════════════ -->
   <section class="slide rootcause" data-scene="none" data-title="Root cause">
-    <div class="eyebrow heat in">06 · Root cause</div>
+    <div class="eyebrow heat in">05 · Root cause</div>
     <h2 class="in">Eddy currents in the scatter shield</h2>
 
     <div class="rc-grid">
@@ -258,7 +230,7 @@
 
   <!-- ═════════════ 7 · NEXT ═════════════ -->
   <section class="slide next" data-scene="none" data-title="Next">
-    <div class="eyebrow in">07 · Next</div>
+    <div class="eyebrow in">06 · Next</div>
     <h2 class="in">Solution space</h2>
     <p class="sub in">Options and trade-offs — to be added.</p>
     <aside class="notes">Placeholder for the solutions discussion.</aside>

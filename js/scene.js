@@ -192,7 +192,8 @@ export class Stage {
       el.className = 'lbl';
       el.style.setProperty('--c', g.cfg.color);
       const [L, W, H] = g.cfg.dims;
-      el.innerHTML = `<div class="n">${g.cfg.name}</div><div class="t">${g.cfg.years}${g.cfg.note ? ' · ' + g.cfg.note : ''}</div><div class="d">${L} × ${W} × ${H} mm</div>`;
+      const vol = (L * W * H) / 1e6;
+      el.innerHTML = `<div class="n">${g.cfg.name}</div><div class="t">${g.cfg.tech}${g.cfg.note ? ' · ' + g.cfg.note : ''}</div><div class="d">${L} × ${W} × ${H} mm · ${vol.toFixed(2)} L</div>`;
       this.labelsEl.appendChild(el);
       g.label = el;
     }
@@ -212,18 +213,18 @@ export class Stage {
       this.car.visible = this.carOpacity > 0.01;
       this.carTarget = 0;
       this.gridTarget = 0.5;
-      const shown = Math.min(step + 1, n);
+      const t0 = this.t;
       this.gens.forEach((g, i) => {
-        const vis = i < shown;
-        g.tgt.pos.copy(g.lineup); if (!vis) g.tgt.pos.y = -60;
-        g.tgt.scale = 1; g.tgt.rotY = 0; g.tgt.op = vis ? 1 : 0; g.tgt.glow = i === shown - 1 && step < n ? 0.12 : 0; g.tgt.line = 0;
+        g.tgt.pos.copy(g.lineup);
+        g.tgt.scale = 1; g.tgt.rotY = 0; g.tgt.op = 1; g.tgt.glow = 0; g.tgt.line = 0;
         g.spinOn = true;
+        // models rise in one after another
+        if (g.cur.op < 0.05) { g.showAt = t0 + 0.25 + i * 0.18; g.cur.pos.copy(g.lineup); g.cur.pos.y = -80; }
       });
       const wide = this.lineupWidth;
       const fit = wide / (2 * Math.tan((this.camera.fov * DEG) / 2) * this.camera.aspect) * 1.25;
-      this.cam.pos.set(0, fit * 0.55, fit * 0.95);
-      this.cam.look.set(0, 40, 0);
-      if (step >= n) { this.cam.pos.multiplyScalar(1.04); }
+      this.cam.pos.set(0, fit * 0.5, fit * 1.0);
+      this.cam.look.set(0, 25, 0); // models sit in the band between the title and the timeline
     } else if (state === 'car') {
       this.car.visible = true;
       this.carTarget = 1;
@@ -256,7 +257,7 @@ export class Stage {
     const showLabels = this.state === 'lineup';
     const n = this.gens.length;
     for (const [i, g] of this.gens.entries()) {
-      const vis = showLabels && i <= this.step;
+      const vis = showLabels;
       g.label.classList.toggle('show', vis && g.cur.op > 0.6);
       if (!vis) continue;
       const p = new THREE.Vector3(0, g.size.y * g.cur.scale + 30, 0).add(g.cur.pos).project(this.camera);
@@ -291,7 +292,8 @@ export class Stage {
     this.renderer.shadowMap.enabled = this.state !== 'car';
 
     for (const g of this.gens) {
-      const c = g.cur, t = g.tgt;
+      const c = g.cur, t = { ...g.tgt };
+      if (g.showAt && this.t < g.showAt) { t.op = 0; t.pos = c.pos; }
       c.pos.x = damp(c.pos.x, t.pos.x, 3.2, dt); c.pos.y = damp(c.pos.y, t.pos.y, 3.2, dt); c.pos.z = damp(c.pos.z, t.pos.z, 3.2, dt);
       c.op = damp(c.op, t.op, 4, dt); c.glow = damp(c.glow, t.glow, 4, dt); c.line = damp(c.line, t.line, 4, dt);
       c.scale = damp(c.scale, t.scale, 3, dt);

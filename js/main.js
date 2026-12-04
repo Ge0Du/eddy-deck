@@ -14,12 +14,34 @@ const stage = new Stage(document.getElementById('gl'), document.getElementById('
 // legend + volume strip, built from config
 const legend = document.getElementById('carlegend');
 legend.innerHTML = GENERATIONS.map((g) => `<div class="row" style="--c:${g.color}"><span class="sw"></span><span class="nm">${g.name}${g.note && g.note.startsWith('×') ? ' <small>×2</small>' : ''}</span><span class="cr">${g.car}</span></div>`).join('');
-function buildVolumes() {
-  const vols = GENERATIONS.map((g) => (g.dims ? g.dims.reduce((a, b) => a * b, 1) / 1e6 : 0));
-  const max = Math.max(...vols);
-  document.getElementById('volstrip').innerHTML = GENERATIONS.map((g, i) =>
-    `<div class="v" style="--c:${g.color};--w:${(vols[i] / max) * 100}%"><span>${g.name}</span><b>${vols[i].toFixed(2)} L</b><i></i></div>`).join('');
+
+// position timeline bars from their data-from / data-to months
+function layoutTimeline() {
+  const tl = document.getElementById('tl'); if (!tl) return;
+  const m = (v) => { const [y, mo] = v.split('-').map(Number); return y * 12 + mo - 1; };
+  const a = m(tl.dataset.from), b = m(tl.dataset.to), pct = (v) => ((m(v) - a) / (b - a)) * 100;
+  tl.querySelectorAll('.tl-seg').forEach((el) => {
+    el.style.left = pct(el.dataset.from) + '%';
+    el.style.width = `calc(${pct(el.dataset.to) - pct(el.dataset.from)}% - 3px)`;
+  });
+  tl.querySelectorAll('.tl-lbl').forEach((el) => { el.style.left = pct(el.dataset.at) + '%'; });
+  const axis = tl.querySelector('.tl-axis'); let html = '', grid = '';
+  for (let k = a; k <= b; k++) {
+    const x = ((k - a) / (b - a)) * 100, mo = k % 12;
+    if (mo % 3 === 0) html += `<i class="tick" style="left:${x}%"></i>`;
+    if (mo === 0) html += `<span class="yr" style="left:${x}%">${Math.floor(k / 12)}</span>`;
+    if (mo === 0) grid += `<i class="tl-grid" style="left:calc(110px + (100% - 110px) * ${x / 100})"></i>`;
+  }
+  axis.innerHTML = html;
+  tl.insertAdjacentHTML('afterbegin', grid);
+  // "now" marker spanning both rows
+  const now = document.createElement('div'); now.className = 'tl-now';
+  const trackLeft = 110; // matches .tl padding-left
+  now.style.left = `calc(${trackLeft}px + (100% - ${trackLeft}px) * ${pct(tl.dataset.now) / 100})`;
+  now.innerHTML = '<span>now</span>';
+  tl.appendChild(now);
 }
+layoutTimeline();
 
 function render(prevIndex) {
   slides.forEach((s, i) => {
@@ -31,7 +53,6 @@ function render(prevIndex) {
 
   const s = slides[cur];
   stage.set(s.dataset.scene || 'none', step);
-  if (s.classList.contains('gens3d')) document.getElementById('volstrip').classList.toggle('show', step >= 4);
   if (s.classList.contains('placement')) legend.querySelectorAll('.row').forEach((r, i) => r.classList.toggle('on', i === step));
 
   const n = slides.length;
@@ -80,5 +101,5 @@ initViz();
 
 const loader = document.getElementById('loader');
 stage.load((p) => { loader.querySelector('span').textContent = `loading CAD… ${Math.round(p * 100)}%`; })
-  .then(() => { loader.classList.add('done'); buildVolumes(); render(cur); })
+  .then(() => { loader.classList.add('done'); render(cur); })
   .catch((e) => { console.error(e); loader.querySelector('span').textContent = 'CAD failed to load'; });
