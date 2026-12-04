@@ -48,11 +48,14 @@ export class Boards {
       const out = {};
       const meshes = []; gltf.scene.traverse((o) => { if (o.isMesh) meshes.push(o); });
       meshes.forEach((o) => {
-        const [id, kind] = (o.name || o.parent?.name || '').split('__');
+        const [id, kind, hex] = (o.name || o.parent?.name || '').split('__');
         const key = prefix || id;
         if (!out[key]) out[key] = new THREE.Group();
+        // colour straight from the CAD (per face), falling back to a neutral finish
+        const cad = hex ? new THREE.Color('#' + hex) : (kind === 'pcb' ? PCB.clone() : PART.clone());
+        const metallic = hex && /^(b|c|d|e|f)/.test(hex) && kind !== 'pcb';
         const mat = new THREE.MeshStandardMaterial({
-          color: kind === 'pcb' ? PCB.clone() : PART.clone(), metalness: kind === 'pcb' ? 0.1 : 0.45, roughness: kind === 'pcb' ? 0.75 : 0.45,
+          color: cad, metalness: kind === 'pcb' ? 0.05 : metallic ? 0.6 : 0.25, roughness: kind === 'pcb' ? 0.7 : 0.45,
           transparent: true, opacity: 0, flatShading: true, side: THREE.DoubleSide,
         });
         mat.userData.base = mat.color.clone(); mat.userData.kind = kind;
