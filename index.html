@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eddy Currents in the Scatter Shield · NFR Inverter Team</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js" } }</script>
+</head>
+<body>
+
+<canvas id="gl"></canvas>
+<div id="labels"></div>
+
+<main id="deck">
+
+  <!-- ═════════════ 0 · COVER ═════════════ -->
+  <section class="slide cover" data-scene="none" data-title="Cover">
+    <div class="eyebrow in">Northwestern Formula Racing · Inverter Team</div>
+    <h1 class="in">When the shield<br>got <em class="heat">hot</em>.</h1>
+    <p class="lede in">Tracing a high-voltage-only heating problem in our hub-motor scatter shield back to eddy currents.</p>
+    <div class="byline in">
+      <span>Du</span><span class="dot"></span><span>EE ’27</span><span class="dot"></span><span>Tesla Panel · Dec 2026</span>
+    </div>
+    <div class="hint in">→ / space to advance · N for notes</div>
+    <aside class="notes">
+      Quick intro: who I am, the inverter team, and the problem we are going to walk through. Structure: team context first, then the four inverters and where they sit in the car, then the problem itself.
+    </aside>
+  </section>
+
+  <!-- ═════════════ 1 · TEAM HISTORY / MY ROLE ═════════════ -->
+  <section class="slide history" data-scene="none" data-title="Team history">
+    <div class="eyebrow in">01 · Context</div>
+    <h2 class="in">Four inverters in two years</h2>
+    <p class="sub in">Two IGBT generations, two SiC generations — and how my role changed across them.</p>
+
+    <div class="timeline in">
+      <div class="axis">
+        <span style="--x:0%">2024</span>
+        <span style="--x:33.3%">2025</span>
+        <span style="--x:66.6%">2026</span>
+        <span style="--x:100%">2027</span>
+      </div>
+
+      <!-- my BMS lane -->
+      <div class="lane inv">
+        <i style="--a:22%;--b:47%;--c:#7fb2e5"></i>
+        <i style="--a:55.5%;--b:69%;--c:#4c8fe0"></i>
+        <i style="--a:69.5%;--b:83%;--c:#b89cff"></i>
+        <i style="--a:89%;--b:100%;--c:#8b5cf6"></i>
+      </div>
+      <div class="lane bms" style="--a:22%;--b:55%">
+        <div class="bar"><b>BMS lead</b> · tractive battery monitoring, hardware + firmware</div>
+      </div>
+
+      <div class="gens">
+        <article class="gen step" style="--c:#7fb2e5" data-step="1">
+          <header><span class="tag">Gen 1</span>IGBT</header>
+          <time>2024 – 2025 · NFR25</time>
+          <div class="role shadow">Shadowed</div>
+          <p>Learned the design alongside my BMS lead work.</p>
+        </article>
+        <article class="gen step" style="--c:#4c8fe0" data-step="2">
+          <header><span class="tag">Gen 2</span>IGBT</header>
+          <time>Design Sep–Nov 2025 · Test Jan 2026</time>
+          <div class="role lead">Lead designer</div>
+          <p>My first inverter design from scratch, through testing.</p>
+        </article>
+        <article class="gen step" style="--c:#b89cff" data-step="3">
+          <header><span class="tag">Gen 1</span>SiC Dual</header>
+          <time>Design Feb–Mar 2026 · Bring-up Mar–Jun 2026</time>
+          <div class="role lead">Lead designer + mentor</div>
+          <p>Mentored a first-year. Former inverter lead, then team chief, oversaw the full design.</p>
+        </article>
+        <article class="gen step" style="--c:#8b5cf6" data-step="4">
+          <header><span class="tag">Gen 2</span>SiC Dual</header>
+          <time>Fall 2026 → now</time>
+          <div class="role arch">Architecture · guidance · review</div>
+          <p>Designed by my mentee and the HV lead.</p>
+        </article>
+      </div>
+
+      <div class="arc step" data-step="5">
+        <span>Shadow</span><i></i><span>Own the design</span><i></i><span>Teach it</span><i></i><span>Hand it off</span>
+      </div>
+    </div>
+
+    <aside class="notes">
+      2024–25: I was BMS lead, shadowing the Gen 1 IGBT. Fall 2025 I designed Gen 2 IGBT (Sep–Nov), tested it in January. Spring 2026 Gen 1 SiC Dual: design Feb–Mar, development and bring-up Mar–Jun, with a first-year mentee and the former inverter lead (team chief at the time) overseeing. Now Gen 2 SiC is designed by that mentee and the HV lead; I own architecture, guidance and review. The arc: shadow → own → teach → hand off.
+    </aside>
+  </section>
+
+  <!-- ═════════════ 2 · GENERATIONS IN 3D ═════════════ -->
+  <section class="slide gens3d" data-scene="lineup" data-title="Generations">
+    <div class="eyebrow in">02 · Hardware</div>
+    <h2 class="in">Smaller every generation</h2>
+    <p class="sub in">All four generations, CAD to scale.</p>
+    <div class="steps-hidden">
+      <span class="step" data-step="1"></span>
+      <span class="step" data-step="2"></span>
+      <span class="step" data-step="3"></span>
+      <span class="step" data-step="4"></span>
+    </div>
+    <div class="volstrip" id="volstrip"></div>
+    <aside class="notes">
+      Each click brings in the next generation, all at the same scale. The last click shows them side by side with volumes. The Gen 1 SiC Dual drives two motors from a box smaller than the single-motor Gen 2 IGBT.
+    </aside>
+  </section>
+
+  <!-- ═════════════ 3 · PLACEMENT IN THE CAR ═════════════ -->
+  <section class="slide placement" data-scene="car" data-title="Placement">
+    <div class="eyebrow in">03 · Vehicle</div>
+    <h2 class="in">Where they live in the car</h2>
+    <div class="carlegend in" id="carlegend"></div>
+    <div class="steps-hidden">
+      <span class="step" data-step="1"></span>
+      <span class="step" data-step="2"></span>
+      <span class="step" data-step="3"></span>
+      <span class="step" data-step="4"></span>
+    </div>
+    <aside class="notes">
+      Ghosted chassis with each generation's inverter box highlighted in turn. Point out the move to hub motors with the SiC generation — that is what put a rotating outrunner next to a metal scatter shield, which is where the problem comes from.
+    </aside>
+  </section>
+
+  <!-- ═════════════ 4 · THE SYMPTOM ═════════════ -->
+  <section class="slide symptom" data-scene="none" data-title="Symptom">
+    <div class="eyebrow heat in">04 · The problem</div>
+    <h2 class="in">Same speed. Different voltage.<br>Only one got hot.</h2>
+
+    <div class="split">
+      <div class="panel in">
+        <canvas class="motorviz" data-mode="lv"></canvas>
+        <div class="panel-h"><span class="pill cool">Low-voltage spin</span></div>
+        <dl>
+          <dt>DC bus</dt><dd><span class="tbd">__ V</span></dd>
+          <dt>Speed</dt><dd><span class="tbd">__ rpm</span></dd>
+          <dt>Shield</dt><dd>No measurable temperature rise</dd>
+          <dt>Feel</dt><dd>Perfectly smooth</dd>
+        </dl>
+      </div>
+      <div class="panel hot in">
+        <canvas class="motorviz" data-mode="hv"></canvas>
+        <div class="panel-h"><span class="pill hot">High-voltage spin</span></div>
+        <dl>
+          <dt>DC bus</dt><dd><span class="tbd">__ V</span></dd>
+          <dt>Speed</dt><dd><span class="tbd">same __ rpm</span></dd>
+          <dt>Shield</dt><dd><span class="tbd">__ °C after __ min</span></dd>
+          <dt>Also seen</dt><dd><span class="tbd">extra drag / input power / noise?</span></dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="context step" data-step="1">
+      <b>Why there's a shield at all:</b> on budget we chose ~$800 <em>outrunner</em> hub motors — rotor and magnets on the outside — over FSAE-specific inrunners. The rules then require a metal scatter shield right next to that spinning rotor.
+    </div>
+
+    <aside class="notes">
+      The observation that drove everything: at high voltage the scatter shield heated up during spin testing. At low voltage, at the same rpm, it was perfectly smooth and cool. Fill in the actual test numbers. Then the context: outrunner hub motors to stay on budget, which by rule needs a metal scatter shield millimetres from the rotating magnets.
+    </aside>
+  </section>
+
+  <!-- ═════════════ 5 · ANALYSIS ═════════════ -->
+  <section class="slide analysis" data-scene="none" data-title="Analysis">
+    <div class="eyebrow heat in">05 · Troubleshooting</div>
+    <h2 class="in">Same rpm rules out anything<br>that only depends on speed</h2>
+
+    <div class="logic in">
+      <div class="col">
+        <h4>Fixed by rpm <small>identical in both tests</small></h4>
+        <ul>
+          <li>Bearing friction, windage</li>
+          <li>Mechanical rub or contact</li>
+          <li>Magnet field sweeping past the shield at f<sub>e</sub></li>
+          <li>Unbalance and vibration</li>
+        </ul>
+        <div class="verdict no">Would show up at low voltage too</div>
+      </div>
+      <div class="vs">vs</div>
+      <div class="col">
+        <h4>Scales with DC bus voltage</h4>
+        <ul>
+          <li>PWM voltage step on each phase</li>
+          <li>Phase-current ripple, ΔI ∝ V<sub>dc</sub> / (L·f<sub>sw</sub>)</li>
+          <li>The high-frequency flux that ripple puts in the air gap</li>
+          <li>Common-mode dv/dt into frame and shield</li>
+        </ul>
+        <div class="verdict yes">Only present in the hot test</div>
+      </div>
+    </div>
+
+    <div class="checks">
+      <div class="check step" data-step="1"><i>1</i><div><b>Rub / mechanical</b><span class="tbd">what you checked and what it showed</span></div><em class="x">ruled out</em></div>
+      <div class="check step" data-step="2"><i>2</i><div><b>Ground / common-mode path</b><span class="tbd">what you checked and what it showed</span></div><em class="x">ruled out?</em></div>
+      <div class="check step" data-step="3"><i>3</i><div><b>Induced currents in the shield</b><span class="tbd">e.g. heating pattern, swap to non-conductive spacer, thermal camera</span></div><em class="ok">consistent</em></div>
+    </div>
+
+    <aside class="notes">
+      The key piece of reasoning: identical rpm means every speed-only mechanism — bearings, rub, windage, even the magnet field sweeping by — is identical in both tests. So the cause has to scale with bus voltage. What scales with bus voltage is the switching: PWM step size, current ripple, the high-frequency flux it creates, and common-mode dv/dt. Then walk through what we actually checked (fill in).
+    </aside>
+  </section>
+
+  <!-- ═════════════ 6 · ROOT CAUSE ═════════════ -->
+  <section class="slide rootcause" data-scene="none" data-title="Root cause">
+    <div class="eyebrow heat in">06 · Root cause</div>
+    <h2 class="in">Eddy currents in the scatter shield</h2>
+
+    <div class="rc-grid">
+      <div class="rc-viz in">
+        <canvas id="eddyviz"></canvas>
+        <div class="rc-cap">Changing flux through the conductive shield drives circulating currents (Lenz) → I²R heat and drag torque.</div>
+      </div>
+
+      <div class="rc-side">
+        <div class="eq in">
+          <div class="eq-l">Thin-plate eddy loss per unit volume</div>
+          <div class="eq-m">P<sub>e</sub> ≈ <span class="frac"><i>π² σ</i><i>6</i></span> · B̂² f² t²</div>
+          <p>Grows with the <b>square</b> of frequency. The ripple flux is small in amplitude but sits at the switching frequency, far above the electrical frequency.</p>
+        </div>
+
+        <div class="skin in">
+          <div class="eq-l">Interactive · how deep does the field get?</div>
+          <div class="skin-row">
+            <label>Shield</label>
+            <select id="mat">
+              <option value="al">Aluminium 6061</option>
+              <option value="steel">Mild steel</option>
+              <option value="ss">Stainless 304</option>
+            </select>
+            <label>t</label>
+            <input id="thk" type="number" value="1.6" step="0.1" min="0.1"> <span class="u">mm</span>
+          </div>
+          <div class="skin-row">
+            <label>f</label>
+            <input id="freq" type="range" min="1" max="5" step="0.01" value="3">
+            <span class="mono" id="freqv"></span>
+          </div>
+          <div class="skin-out">
+            <div><span class="mono big" id="delta"></span><small>skin depth δ</small></div>
+            <div><span class="mono big" id="ratio"></span><small>t / δ</small></div>
+          </div>
+          <p class="fine" id="skinmsg"></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="takeaway step" data-step="1">
+      At the same rpm the speed-driven losses match, so the extra heat at high voltage comes from <b>switching-frequency flux</b> inducing eddy currents in a conductive shield sitting millimetres from the rotor.
+    </div>
+
+    <aside class="notes">
+      Faraday plus Lenz: changing flux through a conductor drives circulating currents, which heat it and oppose the motion. Thin-plate loss scales with f², so the ripple component at f_sw matters even though it is small compared with the magnet field. Use the slider to show skin depth at the electrical frequency vs at the switching frequency for the real shield material and thickness.
+    </aside>
+  </section>
+
+  <!-- ═════════════ 7 · NEXT ═════════════ -->
+  <section class="slide next" data-scene="none" data-title="Next">
+    <div class="eyebrow in">07 · Next</div>
+    <h2 class="in">Solution space</h2>
+    <p class="sub in">Options and trade-offs — to be added.</p>
+    <aside class="notes">Placeholder for the solutions discussion.</aside>
+  </section>
+
+</main>
+
+<nav id="hud">
+  <div id="progress"><i></i></div>
+  <div id="counter"></div>
+</nav>
+<div id="notes"></div>
+<div id="loader"><div class="ring"></div><span>loading CAD…</span></div>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

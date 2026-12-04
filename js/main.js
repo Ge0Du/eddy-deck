@@ -1,0 +1,84 @@
+import { Stage } from './scene.js';
+import { initViz } from './viz.js';
+import { GENERATIONS } from './config.js';
+
+const slides = [...document.querySelectorAll('.slide')];
+const notesEl = document.getElementById('notes');
+const progress = document.querySelector('#progress i');
+const counter = document.getElementById('counter');
+const maxStep = (s) => Math.max(0, ...[...s.querySelectorAll('[data-step]')].map((e) => +e.dataset.step));
+
+let cur = 0, step = 0;
+const stage = new Stage(document.getElementById('gl'), document.getElementById('labels'));
+
+// legend + volume strip, built from config
+const legend = document.getElementById('carlegend');
+legend.innerHTML = GENERATIONS.map((g) => `<div class="row" style="--c:${g.color}"><span class="sw"></span><span class="nm">${g.name}</span><span class="cr">${g.car}</span></div>`).join('');
+function buildVolumes() {
+  const vols = GENERATIONS.map((g) => (g.dims ? g.dims.reduce((a, b) => a * b, 1) / 1e6 : 0));
+  const max = Math.max(...vols);
+  document.getElementById('volstrip').innerHTML = GENERATIONS.map((g, i) =>
+    `<div class="v" style="--c:${g.color};--w:${(vols[i] / max) * 100}%"><span>${g.name}</span><b>${vols[i].toFixed(2)} L</b><i></i></div>`).join('');
+}
+
+function render(prevIndex) {
+  slides.forEach((s, i) => {
+    s.classList.toggle('active', i === cur);
+    s.classList.toggle('leaving', i === prevIndex && prevIndex !== cur);
+    s.querySelectorAll('[data-step]').forEach((e) => e.classList.toggle('shown', i === cur && +e.dataset.step <= step));
+  });
+  if (prevIndex !== undefined && prevIndex !== cur) setTimeout(() => slides[prevIndex].classList.remove('leaving'), 400);
+
+  const s = slides[cur];
+  stage.set(s.dataset.scene || 'none', step);
+  if (s.classList.contains('gens3d')) document.getElementById('volstrip').classList.toggle('show', step >= 4);
+  if (s.classList.contains('placement')) legend.querySelectorAll('.row').forEach((r, i) => r.classList.toggle('on', i === step));
+
+  const n = slides.length;
+  progress.style.width = ((cur + (maxStep(s) ? step / (maxStep(s) + 1) : 0)) / (n - 1)) * 100 + '%';
+  counter.textContent = `${String(cur + 1).padStart(2, '0')} / ${String(n).padStart(2, '0')}`;
+  notesEl.textContent = s.querySelector('.notes')?.textContent.trim() || '';
+  history.replaceState(null, '', `#${cur + 1}${step ? '.' + step : ''}`);
+}
+
+function go(i, st = 0) {
+  const prev = cur;
+  cur = Math.max(0, Math.min(slides.length - 1, i));
+  step = Math.max(0, Math.min(st, maxStep(slides[cur])));
+  render(prev);
+}
+const next = () => (step < maxStep(slides[cur]) ? go(cur, step + 1) : go(cur + 1, 0));
+const prev = () => (step > 0 ? go(cur, step - 1) : go(cur - 1, maxStep(slides[Math.max(0, cur - 1)])));
+
+addEventListener('keydown', (e) => {
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  const k = e.key;
+  if (['ArrowRight', 'ArrowDown', 'PageDown', ' ', 'Enter'].includes(k)) { e.preventDefault(); next(); }
+  else if (['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'].includes(k)) { e.preventDefault(); prev(); }
+  else if (k === 'Home') go(0);
+  else if (k === 'End') go(slides.length - 1);
+  else if (k === 'n' || k === 'N') document.body.classList.toggle('show-notes');
+  else if (k === 'c' || k === 'C') document.body.classList.toggle('clean');
+  else if (k === 'f' || k === 'F') (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen());
+});
+addEventListener('click', (e) => {
+  if (e.target.closest('input,select,button,a,label')) return;
+  (e.clientX < innerWidth * 0.2 ? prev : next)();
+});
+let tx = null;
+addEventListener('touchstart', (e) => { tx = e.touches[0].clientX; }, { passive: true });
+addEventListener('touchend', (e) => {
+  if (tx === null) return;
+  const dx = e.changedTouches[0].clientX - tx; tx = null;
+  if (Math.abs(dx) > 50) (dx < 0 ? next : prev)();
+});
+
+// start from hash (#4 or #4.2)
+const m = location.hash.match(/^#(\d+)(?:\.(\d+))?/);
+go(m ? +m[1] - 1 : 0, m && m[2] ? +m[2] : 0);
+initViz();
+
+const loader = document.getElementById('loader');
+stage.load((p) => { loader.querySelector('span').textContent = `loading CAD… ${Math.round(p * 100)}%`; })
+  .then(() => { loader.classList.add('done'); buildVolumes(); render(cur); })
+  .catch((e) => { console.error(e); loader.querySelector('span').textContent = 'CAD failed to load'; });

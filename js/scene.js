@@ -1,0 +1,292 @@
+import * as THREE from 'three';
+import { GLTFLoader } from '../vendor/addons/GLTFLoader.js';
+import { MeshoptDecoder } from '../vendor/addons/meshopt_decoder.module.js';
+import { RoomEnvironment } from '../vendor/addons/RoomEnvironment.js';
+import { GENERATIONS, CAR_MODEL, PLACEMENT } from './config.js';
+
+const DEG = Math.PI / 180;
+const damp = (a, b, k, dt) => a + (b - a) * (1 - Math.exp(-k * dt));
+
+export class Stage {
+  constructor(canvas, labelsEl) {
+    this.canvas = canvas;
+    this.labelsEl = labelsEl;
+    this.state = 'none';
+    this.step = 0;
+    this.gens = [];
+    this.clock = new THREE.Clock();
+    this.t = 0;
+
+    const r = this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
+    r.setPixelRatio(Math.min(devicePixelRatio, 2));
+    r.toneMapping = THREE.ACESFilmicToneMapping;
+    r.toneMappingExposure = 1.05;
+
+    this.scene = new THREE.Scene();
+    const pmrem = new THREE.PMREMGenerator(r);
+    this.scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+
+    const key = new THREE.DirectionalLight(0xffffff, 1.6); key.position.set(600, 1200, 800); this.scene.add(key);
+    const rim = new THREE.DirectionalLight(0xa78bfa, 1.2); rim.position.set(-900, 400, -900); this.scene.add(rim);
+
+    this.camera = new THREE.PerspectiveCamera(30, 1, 5, 40000);
+    this.cam = { pos: new THREE.Vector3(0, 400, 1400), look: new THREE.Vector3(0, 60, 0) };
+    this.camNow = { pos: this.cam.pos.clone(), look: this.cam.look.clone() };
+    this.camera.position.copy(this.cam.pos);
+
+    // floor grid for the lineup
+    const grid = this.grid = new THREE.GridHelper(4000, 80, 0x2a2f3a, 0x14171e);
+    grid.material.transparent = true; grid.material.opacity = 0; grid.material.depthWrite = false;
+    this.scene.add(grid);
+
+    this.car = new THREE.Group(); this.car.visible = false; this.scene.add(this.car);
+    this.carOpacity = 0;
+
+    addEventListener('resize', () => this.resize());
+    this.resize();
+    this.loop();
+  }
+
+  resize() {
+    const w = innerWidth, h = innerHeight;
+    this.renderer.setSize(w, h, false);
+    this.camera.aspect = w / h;
+    this.camera.updateProjectionMatrix();
+    this.w = w; this.h = h;
+  }
+
+  async load(onProgress) {
+    const loader = new GLTFLoader();
+    loader.setMeshoptDecoder(MeshoptDecoder);
+    const get = (url) => new Promise((res, rej) => loader.load(url, res, undefined, rej));
+    let done = 0;
+    const total = GENERATIONS.length + 1;
+    const tick = () => onProgress && onProgress(++done / total);
+
+    const genJobs = GENERATIONS.map(async (g) => {
+      const gltf = await get(g.model).catch((e) => { console.warn('model failed', g.model, e); return null; });
+      tick();
+      return gltf ? this.addGen(g, gltf.scene) : null;
+    });
+    const carJob = get(CAR_MODEL).then((gl) => { this.buildCar(gl.scene); tick(); })
+      .catch((e) => { console.warn('car failed', e); tick(); });
+
+    this.gens = (await Promise.all(genJobs)).filter(Boolean);
+    await carJob;
+    this.layoutLineup();
+    this.buildLabels();
+    this.ready = true;
+    this.apply();
+  }
+
+  // Normalise a model: centre it, lay its longest side along X, shortest side vertical, sit it on y=0.
+  addGen(cfg, root) {
+    const box = new THREE.Box3().setFromObject(root);
+    const size = box.getSize(new THREE.Vector3()), centre = box.getCenter(new THREE.Vector3());
+    root.position.sub(centre);
+    const ax = [0, 1, 2].sort((a, b) => [size.x, size.y, size.z][b] - [size.x, size.y, size.z][a]); // largest → smallest
+    const e = [new THREE.Vector3(1, 0, 0), new THREE.Vector3(0, 1, 0), new THREE.Vector3(0, 0, 1)];
+    // new X = largest axis, new Y = smallest, new Z = middle
+    const rx = e[ax[0]], ry = e[ax[2]], rz = e[ax[1]].clone();
+    const m = new THREE.Matrix4().makeBasis(rx, ry, rz).transpose();
+    if (m.determinant() < 0) { rz.negate(); m.makeBasis(rx, ry, rz).transpose(); }
+    const orient = new THREE.Group();
+    orient.add(root);
+    orient.applyMatrix4(m);
+
+    const holder = new THREE.Group();
+    const spinner = new THREE.Group();
+    spinner.add(orient);
+    holder.add(spinner);
+    const b2 = new THREE.Box3().setFromObject(holder);
+    orient.position.y -= b2.min.y;
+    const s = b2.getSize(new THREE.Vector3());
+    cfg.dims = cfg.dims || [Math.round(s.x), Math.round(s.z), Math.round(s.y)];
+
+    const tint = new THREE.Color(cfg.color);
+    const base = new THREE.Color(0xd6dae3).lerp(tint, 0.22);
+    const mats = [];
+    root.traverse((o) => {
+      if (!o.isMesh) return;
+      const orig = o.material;
+      const keep = orig && orig.color && (orig.color.r + orig.color.g + orig.color.b < 1.2); // keep darker CAD colours (PCB parts etc.)
+      const mat = new THREE.MeshStandardMaterial({
+        color: keep ? orig.color.clone().lerp(tint, 0.15) : base,
+        metalness: keep ? 0.2 : 0.65, roughness: keep ? 0.6 : 0.32,
+        emissive: tint, emissiveIntensity: 0, transparent: true, opacity: 0, side: THREE.DoubleSide, flatShading: true,
+      });
+      o.material = mat; mats.push(mat);
+    });
+
+    // outline box used to highlight the unit inside the car
+    const outline = new THREE.LineSegments(
+      new THREE.EdgesGeometry(new THREE.BoxGeometry(s.x * 1.12, s.y * 1.25, s.z * 1.12)),
+      new THREE.LineBasicMaterial({ color: tint, transparent: true, opacity: 0 }));
+    outline.position.y = s.y / 2;
+    holder.add(outline);
+
+    this.scene.add(holder);
+    return {
+      cfg, holder, spinner, orient, mats, outline, size: s,
+      cur: { pos: new THREE.Vector3(), rotY: 0, scale: 1, op: 0, glow: 0, line: 0 },
+      tgt: { pos: new THREE.Vector3(), rotY: 0, scale: 1, op: 0, glow: 0, line: 0 },
+      spin: 0,
+    };
+  }
+
+  buildCar(root) {
+    const faceMat = new THREE.MeshBasicMaterial({ color: 0x9aa3b8, transparent: true, opacity: 0, depthWrite: false, side: THREE.DoubleSide });
+    const lineMat = new THREE.LineBasicMaterial({ color: 0xaab3c8, transparent: true, opacity: 0, depthWrite: false });
+    this.carMats = { faceMat, lineMat };
+    root.updateMatrixWorld(true);
+    root.traverse((o) => {
+      if (!o.isMesh) return;
+      const g = o.geometry.clone().applyMatrix4(o.matrixWorld);
+      const face = new THREE.Mesh(g, faceMat); face.renderOrder = 1;
+      const edges = new THREE.LineSegments(new THREE.EdgesGeometry(g, 28), lineMat); edges.renderOrder = 2;
+      this.car.add(face, edges);
+    });
+    // centre the car on x, put it on the ground
+    const box = new THREE.Box3().setFromObject(this.car);
+    this.carBox = box;
+  }
+
+  layoutLineup() {
+    const gap = 110;
+    const widths = this.gens.map((g) => g.size.x);
+    const total = widths.reduce((a, b) => a + b, 0) + gap * (this.gens.length - 1);
+    let x = -total / 2;
+    this.gens.forEach((g, i) => {
+      g.lineup = new THREE.Vector3(x + widths[i] / 2, 0, 0);
+      x += widths[i] + gap;
+    });
+    this.lineupWidth = total;
+  }
+
+  buildLabels() {
+    this.labelsEl.innerHTML = '';
+    for (const g of this.gens) {
+      const el = document.createElement('div');
+      el.className = 'lbl';
+      el.style.setProperty('--c', g.cfg.color);
+      const [L, W, H] = g.cfg.dims;
+      el.innerHTML = `<div class="n">${g.cfg.name}</div><div class="t">${g.cfg.years}${g.cfg.note ? ' · ' + g.cfg.note : ''}</div><div class="d">${L} × ${W} × ${H} mm</div>`;
+      this.labelsEl.appendChild(el);
+      g.label = el;
+    }
+  }
+
+  set(state, step) {
+    this.state = state; this.step = step;
+    if (this.ready) this.apply();
+  }
+
+  apply() {
+    const { state, step } = this;
+    document.body.classList.toggle('scene-on', state !== 'none');
+    const n = this.gens.length;
+
+    if (state === 'lineup') {
+      this.car.visible = this.carOpacity > 0.01;
+      this.carTarget = 0;
+      this.gridTarget = 0.5;
+      const shown = Math.min(step + 1, n);
+      this.gens.forEach((g, i) => {
+        const vis = i < shown;
+        g.tgt.pos.copy(g.lineup); if (!vis) g.tgt.pos.y = -60;
+        g.tgt.scale = 1; g.tgt.op = vis ? 1 : 0; g.tgt.glow = i === shown - 1 && step < n ? 0.12 : 0; g.tgt.line = 0;
+        g.spinOn = true;
+      });
+      const wide = this.lineupWidth;
+      const fit = wide / (2 * Math.tan((this.camera.fov * DEG) / 2) * this.camera.aspect) * 1.25;
+      this.cam.pos.set(0, fit * 0.55, fit * 0.95);
+      this.cam.look.set(0, 40, 0);
+      if (step >= n) { this.cam.pos.multiplyScalar(1.04); }
+    } else if (state === 'car') {
+      this.car.visible = true;
+      this.carTarget = 1;
+      this.gridTarget = 0;
+      const active = Math.min(step, n - 1);
+      this.gens.forEach((g, i) => {
+        const p = PLACEMENT[g.cfg.id] || { pos: [0, 300, -500], yaw: 0 };
+        g.tgt.pos.set(...p.pos); g.tgt.rotY = (p.yaw || 0) * DEG;
+        g.tgt.scale = 1;
+        const on = i === active;
+        g.tgt.op = on ? 1 : 0; g.tgt.glow = on ? 0.55 : 0; g.tgt.line = on ? 1 : 0;
+        g.spinOn = false;
+      });
+      const focus = this.gens[active] ? this.gens[active].tgt.pos : new THREE.Vector3(0, 300, -500);
+      // three-quarter rear view, slowly orbiting
+      this.cam.look.copy(focus).lerp(new THREE.Vector3(0, 380, 0), 0.35);
+      this.carOrbitBase = -2.35 + active * 0.12;
+    } else {
+      this.carTarget = 0; this.gridTarget = 0;
+      this.gens.forEach((g) => { g.tgt.op = 0; g.tgt.glow = 0; g.tgt.line = 0; });
+    }
+    this.updateLabels(true);
+  }
+
+  updateLabels() {
+    const showLabels = this.state === 'lineup';
+    const n = this.gens.length;
+    for (const [i, g] of this.gens.entries()) {
+      const vis = showLabels && i <= this.step;
+      g.label.classList.toggle('show', vis && g.cur.op > 0.6);
+      if (!vis) continue;
+      const p = new THREE.Vector3(0, g.size.y * g.cur.scale + 30, 0).add(g.cur.pos).project(this.camera);
+      g.label.style.left = ((p.x + 1) / 2) * this.w + 'px';
+      g.label.style.top = ((1 - p.y) / 2) * this.h + 'px';
+    }
+    void n;
+  }
+
+  loop() {
+    requestAnimationFrame(() => this.loop());
+    const dt = Math.min(this.clock.getDelta(), 0.05);
+    this.t += dt;
+    if (!this.ready) return;
+    const idle = this.state === 'none' && this.gens.every((g) => g.cur.op < 0.005) && this.carOpacity < 0.005;
+    if (idle) return;
+
+    // car ghost
+    if (this.state === 'car') {
+      const a = this.carOrbitBase + Math.sin(this.t * 0.18) * 0.25;
+      const R = 4600;
+      this.cam.pos.set(Math.cos(a) * R * 0.8, 2300, Math.sin(a) * R);
+    }
+    this.carOpacity = damp(this.carOpacity, this.carTarget || 0, 3, dt);
+    if (this.carMats) {
+      this.carMats.faceMat.opacity = this.carOpacity * 0.018;
+      this.carMats.lineMat.opacity = this.carOpacity * 0.4;
+    }
+    this.car.visible = this.carOpacity > 0.005;
+    this.grid.material.opacity = damp(this.grid.material.opacity, this.gridTarget || 0, 3, dt);
+
+    for (const g of this.gens) {
+      const c = g.cur, t = g.tgt;
+      c.pos.x = damp(c.pos.x, t.pos.x, 3.2, dt); c.pos.y = damp(c.pos.y, t.pos.y, 3.2, dt); c.pos.z = damp(c.pos.z, t.pos.z, 3.2, dt);
+      c.op = damp(c.op, t.op, 4, dt); c.glow = damp(c.glow, t.glow, 4, dt); c.line = damp(c.line, t.line, 4, dt);
+      c.scale = damp(c.scale, t.scale, 3, dt);
+      if (g.spinOn) g.spin += dt * 0.35; else g.spin = damp(g.spin, Math.round(g.spin / (2 * Math.PI)) * 2 * Math.PI, 2.5, dt);
+      g.holder.position.copy(c.pos);
+      g.holder.rotation.y = damp(g.holder.rotation.y, t.rotY, 3, dt);
+      g.spinner.rotation.y = g.spin;
+      g.holder.scale.setScalar(c.scale);
+      g.holder.visible = c.op > 0.003;
+      const pulse = this.state === 'car' ? 0.75 + 0.25 * Math.sin(this.t * 3) : 1;
+      for (const m of g.mats) { m.opacity = c.op; m.depthWrite = c.op > 0.95; m.emissiveIntensity = c.glow * pulse; }
+      g.outline.material.opacity = c.line * pulse;
+    }
+
+    this.camNow.pos.lerp(this.cam.pos, 1 - Math.exp(-2.4 * dt));
+    this.camNow.look.lerp(this.cam.look, 1 - Math.exp(-2.4 * dt));
+    this.camera.position.copy(this.camNow.pos);
+    this.camera.lookAt(this.camNow.look);
+    // shift the car to the right of the title/legend
+    this.offX = damp(this.offX || 0, this.state === 'car' ? -this.w * 0.13 : 0, 3, dt);
+    if (Math.abs(this.offX) > 0.5) this.camera.setViewOffset(this.w, this.h, this.offX, 0, this.w, this.h);
+    else this.camera.clearViewOffset();
+    this.updateLabels();
+    this.renderer.render(this.scene, this.camera);
+  }
+}
