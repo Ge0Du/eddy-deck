@@ -19,10 +19,12 @@ function fitStage() {
   const w = Math.round(W * s), h = Math.round(H * s);
   const left = Math.round((innerWidth - w) / 2), top = Math.round((innerHeight - h) / 2);
   document.documentElement.style.setProperty('--s', s);
+  // the 3D layer and its labels fill the whole window (no letterbox edges); slide content stays scaled
   for (const el of [document.getElementById('gl'), document.getElementById('labels')]) {
-    Object.assign(el.style, { left: left + 'px', top: top + 'px', width: w + 'px', height: h + 'px' });
+    Object.assign(el.style, { left: '0px', top: '0px', width: innerWidth + 'px', height: innerHeight + 'px' });
   }
-  stage.resize(w, h);
+  void w; void h; void left; void top;
+  stage.resize(innerWidth, innerHeight);
 }
 addEventListener('resize', fitStage);
 fitStage();
@@ -81,6 +83,7 @@ function render(prevIndex) {
   if (slides[prevIndex] && prevIndex !== cur) setTimeout(() => slides[prevIndex].classList.remove('leaving'), 400);
 
   const s = slides[cur];
+  document.body.dataset.slide = s.dataset.title || '';
   stage.set(s.dataset.scene || 'none', step);
   if (s.classList.contains('placement')) legend.querySelectorAll('.row').forEach((r, i) => r.classList.toggle('on', i === step));
 

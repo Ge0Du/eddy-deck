@@ -292,3 +292,10 @@ body.show-notes #notes { display: block; }
 .agenda { padding: 28px 30px; }
 .agenda ol { font-size: 19px; gap: 16px; }
 .agenda li i { font-size: 13px; }
+
+/* full-window background glow for the cover (outside the scaled stage, so it reaches the window edges) */
+#glow { position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: 0; transition: opacity .8s var(--ease);
+  background: radial-gradient(55vw 55vh at 85% 80%, rgba(167,139,250,.12), transparent 70%),
+              radial-gradient(45vw 45vh at 8% 8%, rgba(167,139,250,.07), transparent 70%); }
+body[data-slide="Cover"] #glow { opacity: 1; }
+.cover::before { display: none; }
