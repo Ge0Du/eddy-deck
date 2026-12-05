@@ -23,6 +23,27 @@ const STACK_LAYERS = [
 const PCB = new THREE.Color(0x1d4d3a), PART = new THREE.Color(0xb9bfca);
 const ACCENT = new THREE.Color(0xa78bfa);
 
+// Gerber-rendered surface (mask, copper, silkscreen) laid on the top and bottom of a board.
+// bb: the board's STEP bounding box {min, max}; the Gerber outline matches it, same orientation.
+function surfaces(name, bb, loader) {
+  const g = new THREE.Group();
+  const w = bb.max[0] - bb.min[0], h = bb.max[1] - bb.min[1];
+  const cx = (bb.min[0] + bb.max[0]) / 2, cy = (bb.min[1] + bb.max[1]) / 2;
+  const mats = [];
+  for (const side of ['top', 'bottom']) {
+    const tex = loader.load(`models/tex/${name}_${side}.webp`);
+    tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
+    const mat = new THREE.MeshStandardMaterial({ map: tex, transparent: true, opacity: 0, roughness: 0.7, metalness: 0.1,
+      polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2, alphaTest: 0.5 });
+    mat.userData.kind = 'pcb'; mat.userData.base = mat.color.clone(); mat.userData.surface = true;
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat);
+    if (side === 'top') m.position.set(cx, cy, bb.max[2] + 0.02);
+    else { m.position.set(cx, cy, bb.min[2] - 0.02); m.rotation.y = Math.PI; }
+    g.add(m); mats.push(mat);
+  }
+  return { group: g, mats };
+}
+
 export class Boards {
   constructor(stage) {
     this.stage = stage;
@@ -103,6 +124,15 @@ export class Boards {
     mk('driver', wrap(drv, 'driver'));
     mk('control', wrap(ctl, 'control'));
 
+    // real board surfaces from the Gerbers
+    const tl = new THREE.TextureLoader();
+    for (const id of ['power', 'driver', 'control']) {
+      const { group, mats } = surfaces(id, parts[id].board, tl);
+      this.single[id].frame.add(group); this.mats.push(...mats);
+    }
+    // the power board in the exploded stack shares the same frame
+    { const { group, mats } = surfaces('power', parts.power.board, tl); sb.power.add(group); this.mats.push(...mats); }
+
     // highlight boxes (drawn on top, so bottom-side parts show through the board)
     this.hl = new THREE.Group(); this.root.add(this.hl);
     this.hlMatFill = new THREE.MeshBasicMaterial({ color: ACCENT, transparent: true, opacity: 0, depthTest: false });
@@ -138,12 +168,12 @@ export class Boards {
       this.setHighlight(gname ? { board: cfg.board, group: gname } : null);
       // camera: whole board stays in frame; nudge toward the active block
       const span = Math.max(s.size.x, s.size.y);
-      const r = span * 2.5;
+      const r = span * 2.8;
       const focus = this.hlBox ? this.hlLocal.clone().multiplyScalar(0.3) : new THREE.Vector3();
       if (this.flip) focus.set(focus.x, -focus.y, -focus.z);
       st.cam.look.copy(focus);
       this.orbit = { r: r * 0.5, h: r * 0.98, base: -1.25, focus };
-      this.shift = 0.23;
+      this.shift = 0.25;
       this.clearLabels();
       for (const m of this.mats) m.color.copy(m.userData.base);
     }
