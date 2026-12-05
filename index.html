@@ -6,8 +6,8 @@
 <title>Eddy Currents in the Scatter Shield · NFR Inverter Team</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Roboto+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="css/style.css?v=20261205150155">
-<script type="importmap">{"imports": {"three": "./vendor/three.module.min.js?v=20261205150155", "./js/boards.js": "./js/boards.js?v=20261205150155", "./js/config.js": "./js/config.js?v=20261205150155", "./js/main.js": "./js/main.js?v=20261205150155", "./js/scene.js": "./js/scene.js?v=20261205150155", "./js/viz.js": "./js/viz.js?v=20261205150155", "./vendor/addons/BufferGeometryUtils.js": "./vendor/addons/BufferGeometryUtils.js?v=20261205150155", "./vendor/addons/GLTFLoader.js": "./vendor/addons/GLTFLoader.js?v=20261205150155", "./vendor/addons/OrbitControls.js": "./vendor/addons/OrbitControls.js?v=20261205150155", "./vendor/addons/RoomEnvironment.js": "./vendor/addons/RoomEnvironment.js?v=20261205150155", "./vendor/addons/meshopt_decoder.module.js": "./vendor/addons/meshopt_decoder.module.js?v=20261205150155"}}</script>
+<link rel="stylesheet" href="css/style.css?v=20261205150604">
+<script type="importmap">{"imports": {"three": "./vendor/three.module.min.js?v=20261205150604", "./js/boards.js": "./js/boards.js?v=20261205150604", "./js/config.js": "./js/config.js?v=20261205150604", "./js/main.js": "./js/main.js?v=20261205150604", "./js/scene.js": "./js/scene.js?v=20261205150604", "./js/viz.js": "./js/viz.js?v=20261205150604", "./vendor/addons/BufferGeometryUtils.js": "./vendor/addons/BufferGeometryUtils.js?v=20261205150604", "./vendor/addons/GLTFLoader.js": "./vendor/addons/GLTFLoader.js?v=20261205150604", "./vendor/addons/OrbitControls.js": "./vendor/addons/OrbitControls.js?v=20261205150604", "./vendor/addons/RoomEnvironment.js": "./vendor/addons/RoomEnvironment.js?v=20261205150604", "./vendor/addons/meshopt_decoder.module.js": "./vendor/addons/meshopt_decoder.module.js?v=20261205150604"}}</script>
 </head>
 <body>
 
@@ -260,15 +260,15 @@
   <!-- ═════════════ 4b · BACK TO THE ROOT CAUSE ═════════════ -->
   <section class="slide sl" data-scene="none" data-title="Back to it">
     <div class="eyebrow in">04b · After competition</div>
-    <h2 class="in">The sensorless problem kept bothering me</h2>
-    <div class="chain in">
-      <div class="hot"><b>Sensorless fails</b><span>Gen 1 SiC can't hold the motor at low speed</span></div><i>→</i>
-      <div><b>Resolver</b><span>Same hardware runs, up to top speed</span></div><i>→</i>
-      <div><b>Competition</b><span>Motor issues; inverter never fully exercised</span></div><i>→</i>
-      <div class="hot"><b>Root cause first</b><span>Before designing Gen 2, find out why sensorless failed</span></div>
+    <h2 class="in">The sensorless problem kept bugging me</h2>
+    <p class="para in">So I dug into how SiC power stages are meant to be architected. A lot of what we'd done on Gen 1 was working against us.</p>
+    <div class="three finds in">
+      <div class="step" data-step="1"><em>Gen 1 → Gen 2</em><b>Half-bridge package, not two discretes</b><span>Both FETs share one package, so the switching loop inside it is far smaller than across two separate parts.</span></div>
+      <div class="step" data-step="2"><em>Gen 1 → Gen 2</em><b>TS+ and TS− on the same side</b><span>Gen 1's discretes put TS+ and TS− at opposite ends, 38 mm apart. The half-bridge has them side by side, so the loop stays tight.</span></div>
+      <div class="step" data-step="3"><em>Gen 1 → Gen 2</em><b>Stacked planes, caps at the switch</b><span>TS+ directly over TS−, and the bulk film cap replaced by ceramic capacitors right next to each half-bridge.</span></div>
     </div>
-    <p class="para in" style="margin-top:36px">The resolver runs showed the power stage could drive the motor fine. So the problem had to be in what the sensorless observer was seeing. Here's what I found.</p>
-    <aside class="notes">Bridge into the analysis. The resolver got us running, but that hid the real question. After comp I didn't want to carry an unexplained failure into Gen 2, so I went after the root cause before we started that design.</aside>
+    <p class="fine in step" data-step="3">Next: what those choices actually cost, measured from the Gen 1 layout.</p>
+    <aside class="notes">After comp the sensorless issue kept bugging me, so before we started Gen 2 I went deep on SiC power-stage architecture. What I found was that a lot of our Gen 1 choices were faulty for SiC. First, two discrete FETs instead of a half-bridge package: the half-bridge keeps the switching loop inside one package. Second, the discretes put TS+ and TS− at far ends; the half-bridge has them on the same side, so the loop is small. Third, side-by-side copper and one bulk cap, instead of stacked planes and caps at the switch. The next slides put numbers on it.</aside>
   </section>
 
   <!-- ═════════════ 5 · WHY IT FAILED ═════════════ -->
@@ -595,6 +595,6 @@
 <div id="notes"></div>
 <div id="loader"><div class="ring"></div><span>loading CAD…</span></div>
 
-<script type="module" src="js/main.js?v=20261205150155"></script>
+<script type="module" src="js/main.js?v=20261205150604"></script>
 </body>
 </html>

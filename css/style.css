@@ -482,3 +482,13 @@ h2 { font-weight: 500; letter-spacing: -.02em; }
 .vids.ba { margin-top: 44px; gap: 36px; }
 .vids.ba .tall video { height: 470px; } .vids.ba .wide video { width: 836px; }
 .vids.ba .arrow { font-style: normal; color: var(--red); font-size: 34px; }
+
+.three.finds { margin-top: 40px; gap: 28px; }
+.three.finds > div { border-left: 2px solid var(--red); padding: 4px 0 4px 20px; }
+.three.finds em { display:block; font-style:normal; font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--mute); margin-bottom: 10px; }
+.three.finds b { display:block; font-size: 24px; font-weight: 500; color:#fff; line-height:1.25; margin-bottom: 12px; }
+.three.finds span { font-size: 17px; color: #bdbdbd; line-height: 1.5; }
+.para + .three.finds { margin-top: 34px; }
+.three.finds { grid-template-columns: 1fr 1fr 1fr; }
+section[data-title="Back to it"] h2 { max-width: none; }
+section[data-title="Back to it"] .para { margin-top: 18px; }
