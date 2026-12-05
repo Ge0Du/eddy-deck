@@ -6,8 +6,8 @@
 <title>Eddy Currents in the Scatter Shield · NFR Inverter Team</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Roboto+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="css/style.css?v=20261205090105">
-<script type="importmap">{"imports": {"three": "./vendor/three.module.min.js?v=20261205090105", "./js/boards.js": "./js/boards.js?v=20261205090105", "./js/config.js": "./js/config.js?v=20261205090105", "./js/main.js": "./js/main.js?v=20261205090105", "./js/scene.js": "./js/scene.js?v=20261205090105", "./js/viz.js": "./js/viz.js?v=20261205090105", "./vendor/addons/BufferGeometryUtils.js": "./vendor/addons/BufferGeometryUtils.js?v=20261205090105", "./vendor/addons/GLTFLoader.js": "./vendor/addons/GLTFLoader.js?v=20261205090105", "./vendor/addons/OrbitControls.js": "./vendor/addons/OrbitControls.js?v=20261205090105", "./vendor/addons/RoomEnvironment.js": "./vendor/addons/RoomEnvironment.js?v=20261205090105", "./vendor/addons/meshopt_decoder.module.js": "./vendor/addons/meshopt_decoder.module.js?v=20261205090105"}}</script>
+<link rel="stylesheet" href="css/style.css?v=20261205100709">
+<script type="importmap">{"imports": {"three": "./vendor/three.module.min.js?v=20261205100709", "./js/boards.js": "./js/boards.js?v=20261205100709", "./js/config.js": "./js/config.js?v=20261205100709", "./js/main.js": "./js/main.js?v=20261205100709", "./js/scene.js": "./js/scene.js?v=20261205100709", "./js/viz.js": "./js/viz.js?v=20261205100709", "./vendor/addons/BufferGeometryUtils.js": "./vendor/addons/BufferGeometryUtils.js?v=20261205100709", "./vendor/addons/GLTFLoader.js": "./vendor/addons/GLTFLoader.js?v=20261205100709", "./vendor/addons/OrbitControls.js": "./vendor/addons/OrbitControls.js?v=20261205100709", "./vendor/addons/RoomEnvironment.js": "./vendor/addons/RoomEnvironment.js?v=20261205100709", "./vendor/addons/meshopt_decoder.module.js": "./vendor/addons/meshopt_decoder.module.js?v=20261205100709"}}</script>
 </head>
 <body>
 
@@ -217,7 +217,7 @@
   <!-- ═════════════ 4 · THE SYMPTOM ═════════════ -->
   <section class="slide symptom" data-scene="none" data-title="Symptom">
     <div class="eyebrow heat in">04 · The problem</div>
-    <h2 class="in">Same speed. Different voltage.<br>Only one got hot.</h2>
+    <h2 class="in">The scatter shield got hot.<br>Nothing was touching it.</h2>
 
     <div class="split">
       <div class="panel in">
@@ -225,9 +225,9 @@
         <div class="panel-h"><span class="pill cool">Low-voltage spin</span></div>
         <dl>
           <dt>DC bus</dt><dd><span class="tbd">__ V</span></dd>
-          <dt>Speed</dt><dd><span class="tbd">__ rpm</span></dd>
+          <dt>Speed</dt><dd><span class="tbd">__ rpm</span> · 2 A limit, no load</dd>
           <dt>Shield</dt><dd>No measurable temperature rise</dd>
-          <dt>Feel</dt><dd>Perfectly smooth</dd>
+          <dt>Rub</dt><dd>No witness marks</dd>
         </dl>
       </div>
       <div class="panel hot in">
@@ -235,78 +235,77 @@
         <div class="panel-h"><span class="pill hot">High-voltage spin</span></div>
         <dl>
           <dt>DC bus</dt><dd><span class="tbd">__ V</span></dd>
-          <dt>Speed</dt><dd><span class="tbd">same __ rpm</span></dd>
+          <dt>Speed</dt><dd><span class="tbd">__ rpm</span> · 2 A limit, no load</dd>
           <dt>Shield</dt><dd><span class="tbd">__ °C after __ min</span></dd>
-          <dt>Also seen</dt><dd><span class="tbd">extra drag / input power / noise?</span></dd>
+          <dt>Rub</dt><dd>No witness marks on shield or can</dd>
         </dl>
       </div>
     </div>
 
     <div class="context step" data-step="1">
-      <b>Why there's a shield at all:</b> on budget we chose ~$800 <em>outrunner</em> hub motors — rotor and magnets on the outside — over FSAE-specific inrunners. The rules then require a metal scatter shield right next to that spinning rotor.
+      <b>Why there's a shield at all:</b> we tested a <em>$800–1,000 outrunner</em> (MA-3D 15 kW, rewound for 600 V) as a cheaper alternative to FSAE hub motors at about <em>$15k for a set of four</em>. An outrunner's magnets spin on the outside, so the rules require a metal scatter shield millimetres from them.
     </div>
 
     <aside class="notes">
-      The observation that drove everything: at high voltage the scatter shield heated up during spin testing. At low voltage, at the same rpm, it was perfectly smooth and cool. Fill in the actual test numbers. Then the context: outrunner hub motors to stay on budget, which by rule needs a metal scatter shield millimetres from the rotating magnets.
+      Bench spin testing on the MA-3D outrunner, rewound for 600 V. As we raised the bus voltage the scatter shield got hot, and we found no evidence of rubbing between the can and the shield. Fill in the actual test numbers. The context: these motors are $800–1,000 each against roughly $15k for a set of four hub motors, which is why it's worth solving. Being an outrunner, the rules require a metal scatter shield right next to the spinning magnets.
     </aside>
   </section>
 
   <!-- ═════════════ 5 · ANALYSIS ═════════════ -->
   <section class="slide analysis" data-scene="none" data-title="Analysis">
     <div class="eyebrow heat in">05 · Troubleshooting</div>
-    <h2 class="in">Same rpm rules out anything<br>that only depends on speed</h2>
+    <h2 class="in">Higher voltage meant higher speed.<br>Heat grew with speed squared.</h2>
 
     <div class="logic in">
       <div class="col">
-        <h4>Fixed by rpm <small>identical in both tests</small></h4>
-        <ul>
-          <li>Bearing friction, windage</li>
-          <li>Mechanical rub or contact</li>
-          <li>Magnet field sweeping past the shield at f<sub>e</sub></li>
-          <li>Unbalance and vibration</li>
-        </ul>
-        <div class="verdict no">Would show up at low voltage too</div>
+        <h4>At a 2 A limit, voltage sets speed <small>no load · about 33 rpm per volt (VESC flux linkage 0.0225 Wb, 7 pole pairs)</small></h4>
+        <table class="spd">
+          <tr><th>DC bus</th><th>Speed</th><th>Field at shield</th><th>Shield loss</th></tr>
+          <tr><td>100 V</td><td>3,300 rpm</td><td>390 Hz</td><td>1×</td></tr>
+          <tr><td>200 V</td><td>6,700 rpm</td><td>780 Hz</td><td>~4×</td></tr>
+          <tr class="hot"><td>300 V</td><td>10,000 rpm</td><td>1.17 kHz</td><td>~9×</td></tr>
+        </table>
+        <div class="verdict no">The hot runs were the fast runs</div>
       </div>
-      <div class="vs">vs</div>
+      <div class="vs">→</div>
       <div class="col">
-        <h4>Scales with DC bus voltage</h4>
+        <h4>What grows with f² <small>f = rpm / 60 × 7 pole pairs</small></h4>
         <ul>
-          <li>PWM voltage step on each phase</li>
-          <li>Phase-current ripple, ΔI ∝ V<sub>dc</sub> / (L·f<sub>sw</sub>)</li>
-          <li>The high-frequency flux that ripple puts in the air gap</li>
-          <li>Common-mode dv/dt into frame and shield</li>
+          <li>Eddy loss in a thin conductor: P ∝ σ · B̂² · f² · t²</li>
+          <li>The magnet field leaking through the rotor can sweeps the stationary shield at f</li>
+          <li>The shield sits millimetres from the can</li>
         </ul>
-        <div class="verdict yes">Only present in the hot test</div>
+        <div class="verdict yes">Consistent with what we saw</div>
       </div>
     </div>
 
     <div class="checks">
-      <div class="check step" data-step="1"><i>1</i><div><b>Rub / mechanical</b><span class="tbd">what you checked and what it showed</span></div><em class="x">ruled out</em></div>
-      <div class="check step" data-step="2"><i>2</i><div><b>Ground / common-mode path</b><span class="tbd">what you checked and what it showed</span></div><em class="x">ruled out?</em></div>
-      <div class="check step" data-step="3"><i>3</i><div><b>Induced currents in the shield</b><span class="tbd">e.g. heating pattern, swap to non-conductive spacer, thermal camera</span></div><em class="ok">consistent</em></div>
+      <div class="check step" data-step="1"><i>1</i><div><b>Rub / mechanical contact</b><span>No witness marks on the shield or the can</span></div><em class="x">ruled out</em></div>
+      <div class="check step" data-step="2"><i>2</i><div><b>PWM ripple / common-mode</b><span>Also rises with bus voltage. Test: change f<sub>sw</sub> at a fixed speed</span></div><em class="tbd-em">to test</em></div>
+      <div class="check step" data-step="3"><i>3</i><div><b>Rotor leakage flux → eddy currents</b><span>Fits the f² growth and the geometry</span></div><em class="ok">leading</em></div>
     </div>
 
     <aside class="notes">
-      The key piece of reasoning: identical rpm means every speed-only mechanism — bearings, rub, windage, even the magnet field sweeping by — is identical in both tests. So the cause has to scale with bus voltage. What scales with bus voltage is the switching: PWM step size, current ripple, the high-frequency flux it creates, and common-mode dv/dt. Then walk through what we actually checked (fill in).
+      The bench tests ran at a 2 A current limit with no load, so the motor spun up until its back-EMF met the bus voltage: about 33 rpm per volt. Higher voltage simply meant higher speed. Eddy loss in a thin conductor grows with frequency squared, and the frequency the shield sees is set by rpm times 7 pole pairs, so going from 100 V to 300 V is about 9 times the heat. Rubbing is ruled out: no witness marks. PWM ripple also scales with voltage, so it's not fully ruled out yet: the test is to change switching frequency at a fixed speed. The leading explanation is magnet flux leaking through the rotor can into the shield.
     </aside>
   </section>
 
   <!-- ═════════════ 6 · ROOT CAUSE ═════════════ -->
   <section class="slide rootcause" data-scene="none" data-title="Root cause">
     <div class="eyebrow heat in">06 · Root cause</div>
-    <h2 class="in">Eddy currents in the scatter shield</h2>
+    <h2 class="in">Eddy currents from rotor leakage flux</h2>
 
     <div class="rc-grid">
       <div class="rc-viz in">
         <canvas id="eddyviz"></canvas>
-        <div class="rc-cap">Changing flux through the conductive shield drives circulating currents (Lenz) → I²R heat and drag torque.</div>
+        <div class="rc-cap">Magnet flux escaping the rotor can sweeps the stationary shield. The changing flux drives circulating currents (Lenz), which cause I²R heat and drag torque.</div>
       </div>
 
       <div class="rc-side">
         <div class="eq in">
           <div class="eq-l">Thin-plate eddy loss per unit volume</div>
           <div class="eq-m">P<sub>e</sub> ≈ <span class="frac"><i>π² σ</i><i>6</i></span> · B̂² f² t²</div>
-          <p>Grows with the <b>square</b> of frequency. The ripple flux is small in amplitude but sits at the switching frequency, far above the electrical frequency.</p>
+          <p>Grows with frequency squared, so with speed squared. At 10k rpm f ≈ <b>1.17 kHz</b>, and a 3 mm 6061 shield is about <b>one skin depth</b> thick, close to the worst case.</p>
         </div>
 
         <div class="skin in">
@@ -319,11 +318,11 @@
               <option value="ss">Stainless 304</option>
             </select>
             <label>t</label>
-            <input id="thk" type="number" value="1.6" step="0.1" min="0.1"> <span class="u">mm</span>
+            <input id="thk" type="number" value="3.0" step="0.1" min="0.1"> <span class="u">mm</span>
           </div>
           <div class="skin-row">
             <label>f</label>
-            <input id="freq" type="range" min="1" max="5" step="0.01" value="3">
+            <input id="freq" type="range" min="1" max="5" step="0.01" value="3.07">
             <span class="mono" id="freqv"></span>
           </div>
           <div class="skin-out">
@@ -336,20 +335,44 @@
     </div>
 
     <div class="takeaway step" data-step="1">
-      At the same rpm the speed-driven losses match, so the extra heat at high voltage comes from <b>switching-frequency flux</b> inducing eddy currents in a conductive shield sitting millimetres from the rotor.
+      A thin outrunner can saturates and lets magnet flux leak outward. The stationary shield, millimetres away, sees that flux alternating at <b>f = rpm/60 × 7</b>, and loss grows with f².
     </div>
 
     <aside class="notes">
-      Faraday plus Lenz: changing flux through a conductor drives circulating currents, which heat it and oppose the motion. Thin-plate loss scales with f², so the ripple component at f_sw matters even though it is small compared with the magnet field. Use the slider to show skin depth at the electrical frequency vs at the switching frequency for the real shield material and thickness.
+      Faraday plus Lenz: changing flux through a conductor drives circulating currents, which heat it and push back on the rotor as drag. In an outrunner, the steel can is the magnets' return path. Hobby cans are thin, so they likely saturate and flux leaks out toward the shield. At 10k rpm with 7 pole pairs the shield sees about 1.17 kHz. Use the slider: at that frequency the skin depth in 6061 is about 3 mm, the same as the shield, which is the worst case. Switch to stainless at 1 mm and t/δ drops to under 0.1.
     </aside>
   </section>
 
-  <!-- ═════════════ 7 · NEXT ═════════════ -->
-  <section class="slide next" data-scene="none" data-title="Next">
-    <div class="eyebrow in">07 · Next</div>
-    <h2 class="in">Solution space</h2>
-    <p class="sub in">Options and trade-offs — to be added.</p>
-    <aside class="notes">Placeholder for the solutions discussion.</aside>
+  <!-- ═════════════ 7 · ONGOING ═════════════ -->
+  <section class="slide next" data-scene="none" data-title="Ongoing">
+    <div class="eyebrow in">07 · Where it stands</div>
+    <h2 class="in">Still open: making a $900 motor work</h2>
+    <p class="sub in">The team runs a different motor next season. I'm continuing this myself: simulating options now, cutting parts and bench testing in January.</p>
+
+    <div class="opts in">
+      <div class="opt-h"><span>Option</span><span>How it helps</span><span>Expected effect</span><span>Cost</span><span>Status</span></div>
+      <div class="opt step" data-step="1"><b>Steel sleeve on the rotor can</b><span>Keeps the can out of saturation, so less flux leaks out. Spins with the field, so it barely heats</span><span>Leakage B ↓ → loss ∝ B̂²</span><span>~0.6 kg rotating, ×G² at the wheel</span><em>FEMM</em></div>
+      <div class="opt step" data-step="2"><b>Bigger can-to-shield gap</b><span>Leakage decays with distance (pole pitch ≈ 27 mm)</span><span>Loss roughly halves per +3 mm</span><span>Packaging</span><em>FEMM</em></div>
+      <div class="opt step" data-step="3"><b>1.0 mm 304 stainless shield</b><span>18× less conductive than 6061, and thinner (rule minimum is 1.0 mm)</span><span>&gt;100× lower thin-wall loss vs 3 mm 6061</span><span>Weight / mm</span><em>SendCutSend</em></div>
+      <div class="opt step" data-step="4"><b>Stacked, anodized aluminium rings</b><span>Insulated cuts break the eddy-current loops but keep the hoop for containment</span><span>Depends on ring height</span><span>Insulated fasteners</span><em>SendCutSend</em></div>
+      <div class="opt step" data-step="5"><b>MTPA + field weakening (VESC)</b><span>More torque per amp to pay for the drag; speed headroom when the pack sags</span><span>Small: the drag costs torque, not voltage</span><span>Copper loss</span><em>Config</em></div>
+    </div>
+
+    <div class="plan step" data-step="6">
+      <b>Test plan</b>
+      <ol>
+        <li>Map the leakage field with a Hall probe, turning the rotor by hand</li>
+        <li>Wrap the can in steel shim and map it again</li>
+        <li>Measure drag from I<sub>q</sub> × 0.24 Nm/A, with each shield variant</li>
+        <li>Shield temperature rise at fixed speeds</li>
+      </ol>
+    </div>
+
+    <aside class="notes">
+      This is still open. The team picked a different motor for next season, but these motors are $800–1,000 each against about $15k for a set of four hub motors, so I'd like to make them work. Right now it's simulations of what could work; I'll cut parts through SendCutSend and bench test when I'm back after my internship.
+      Options: a steel sleeve on the can keeps it out of saturation so less flux leaks out, and since it spins with the field it barely heats itself; the catch is inertia, which shows up at the wheel multiplied by the gear ratio squared. More gap: leakage dies off over roughly a pole pitch. A 1.0 mm stainless shield, the rule minimum, cuts thin-wall loss by over 100 times compared with 3 mm 6061. Stacked insulated rings break the current loops while keeping hoop strength. Electrically, MTPA and field weakening help a bit, but the drag costs torque rather than voltage, so the mechanical fixes do the real work.
+      Test plan: map the field, try a shim-stock sleeve, then measure drag from q-axis current with each shield.
+    </aside>
   </section>
 
 </main>
@@ -361,6 +384,6 @@
 <div id="notes"></div>
 <div id="loader"><div class="ring"></div><span>loading CAD…</span></div>
 
-<script type="module" src="js/main.js?v=20261205090105"></script>
+<script type="module" src="js/main.js?v=20261205100709"></script>
 </body>
 </html>

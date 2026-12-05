@@ -64,10 +64,10 @@ export const GENERATIONS = [
 ];
 
 // Preset buttons on the skin-depth calculator (root-cause slide).
-// VERIFY these: electrical frequency = rpm / 60 × pole pairs at the test speed; switching = your PWM frequency.
+// Field frequency at the shield = rpm / 60 × 7 pole pairs (MA-3D, 14 poles per the VESC config).
 export const FREQ_PRESETS = [
-  { label: 'f_e ≈ 500 Hz', hz: 500 },
-  { label: 'f_sw = 10 kHz', hz: 10000 },
+  { label: '3,300 rpm · 390 Hz', hz: 385 },
+  { label: '10k rpm · 1.17 kHz', hz: 1167 },
 ];
 
 // Ghost car used on the placement slide (NFR25 block model from the CAD repo).

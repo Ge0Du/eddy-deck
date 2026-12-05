@@ -12,14 +12,15 @@ function fit(canvas) {
 }
 
 // ─── Outrunner cross-section with scatter shield ───────────────────────
-// Same rotor speed in both panels; HV panel adds switching ripple + eddy heating in the shield.
+// Low-voltage panel spins slowly; high-voltage panel spins ~3x faster (2 A limit: voltage sets speed).
+// Leakage flux from the rotor can sweeps the shield; at high speed it heats.
 function drawMotor(canvas, t, mode, heat) {
   const { w, h, dpr } = fit(canvas);
   const g = canvas.getContext('2d');
   g.clearRect(0, 0, w, h);
   const cx = w / 2, cy = h * 0.54, R = Math.min(w, h) * 0.27;
   const hv = mode === 'hv';
-  const rot = t * 1.1;              // identical mechanical speed in both panels
+  const rot = t * (hv ? 1.5 : 0.5);   // speed ∝ bus voltage at the 2 A limit
   const poles = 14;
 
   // shield arc (outside the rotor)
@@ -71,23 +72,26 @@ function drawMotor(canvas, t, mode, heat) {
     g.fillStyle = '#b8323f'; g.fillRect(R * 0.55, -R * 0.12, R * 0.25, R * 0.24); // copper
     g.restore();
   }
-  // air-gap field: ripple only at HV
+  // leakage flux: loops from pole to pole bulging out through the can toward the shield
   g.save();
-  g.beginPath();
-  const gap = (rI + st) / 2;
-  for (let i = 0; i <= 360; i++) {
-    const a = (i / 360) * TAU;
-    const ripple = hv ? Math.sin(a * 60 + t * 30) * 0.012 * R + Math.sin(a * 37 - t * 22) * 0.008 * R : 0;
-    const rr = gap + ripple;
-    const x = cx + Math.cos(a) * rr, y = cy + Math.sin(a) * rr;
-    i ? g.lineTo(x, y) : g.moveTo(x, y);
+  const lr = rO + R * 0.06;
+  for (let i = 0; i < poles; i++) {
+    const a0 = rot + (i / poles) * TAU, a1 = rot + ((i + 1) / poles) * TAU;
+    g.beginPath();
+    for (let k = 0; k <= 20; k++) {
+      const u = k / 20, a = a0 + (a1 - a0) * u;
+      const rr = lr + Math.sin(u * Math.PI) * (sR - sW - lr) * 0.95;
+      const x = cx + Math.cos(a) * rr, y = cy + Math.sin(a) * rr;
+      k ? g.lineTo(x, y) : g.moveTo(x, y);
+    }
+    g.strokeStyle = hv ? 'rgba(255,120,135,.8)' : 'rgba(210,210,210,.35)';
+    g.lineWidth = 1.1 * dpr; g.stroke();
   }
-  g.strokeStyle = hv ? 'rgba(255,120,135,.85)' : 'rgba(210,210,210,.55)';
-  g.lineWidth = 1.2 * dpr; g.stroke(); g.restore();
+  g.restore();
 
-  // rpm badge (same in both)
+  // caption
   g.fillStyle = '#808080'; g.font = `${11 * dpr}px "JetBrains Mono", monospace`;
-  g.fillText(hv ? 'air-gap field + switching ripple' : 'air-gap field', cx, cy + sR + 16 * dpr);
+  g.fillText(hv ? 'fast: leakage flux sweeps the shield at high f' : 'slow: same leakage, low f', cx, cy + sR + 16 * dpr);
 }
 
 // ─── Root cause: plate with magnet poles sweeping underneath ───────────
