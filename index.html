@@ -6,8 +6,8 @@
 <title>Eddy Currents in the Scatter Shield · NFR Inverter Team</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Roboto+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="css/style.css?v=20261205121433">
-<script type="importmap">{"imports": {"three": "./vendor/three.module.min.js?v=20261205121433", "./js/boards.js": "./js/boards.js?v=20261205121433", "./js/config.js": "./js/config.js?v=20261205121433", "./js/main.js": "./js/main.js?v=20261205121433", "./js/scene.js": "./js/scene.js?v=20261205121433", "./js/viz.js": "./js/viz.js?v=20261205121433", "./vendor/addons/BufferGeometryUtils.js": "./vendor/addons/BufferGeometryUtils.js?v=20261205121433", "./vendor/addons/GLTFLoader.js": "./vendor/addons/GLTFLoader.js?v=20261205121433", "./vendor/addons/OrbitControls.js": "./vendor/addons/OrbitControls.js?v=20261205121433", "./vendor/addons/RoomEnvironment.js": "./vendor/addons/RoomEnvironment.js?v=20261205121433", "./vendor/addons/meshopt_decoder.module.js": "./vendor/addons/meshopt_decoder.module.js?v=20261205121433"}}</script>
+<link rel="stylesheet" href="css/style.css?v=20261205121830">
+<script type="importmap">{"imports": {"three": "./vendor/three.module.min.js?v=20261205121830", "./js/boards.js": "./js/boards.js?v=20261205121830", "./js/config.js": "./js/config.js?v=20261205121830", "./js/main.js": "./js/main.js?v=20261205121830", "./js/scene.js": "./js/scene.js?v=20261205121830", "./js/viz.js": "./js/viz.js?v=20261205121830", "./vendor/addons/BufferGeometryUtils.js": "./vendor/addons/BufferGeometryUtils.js?v=20261205121830", "./vendor/addons/GLTFLoader.js": "./vendor/addons/GLTFLoader.js?v=20261205121830", "./vendor/addons/OrbitControls.js": "./vendor/addons/OrbitControls.js?v=20261205121830", "./vendor/addons/RoomEnvironment.js": "./vendor/addons/RoomEnvironment.js?v=20261205121830", "./vendor/addons/meshopt_decoder.module.js": "./vendor/addons/meshopt_decoder.module.js?v=20261205121830"}}</script>
 </head>
 <body>
 
@@ -314,12 +314,12 @@
     <h2 class="in">Each choice made sense at the time</h2>
     <table class="cmp dec in">
       <tr><th>Decision</th><th>Why we made it</th><th>What it cost us</th></tr>
-      <tr><td>2-layer, 2 mm board</td><td><span class="tbd">cost and turnaround on a first SiC design?</span></td><td>No stacked TS+/TS− pair: 2.5 nH per square instead of ~0.2</td></tr>
+      <tr><td>2-layer, 2 mm board, TS+ and TS− side by side</td><td>We read FSAE's 4 mm GLV-to-HV separation rule as also applying between TS+ and TS−, since they're up to 600 V apart. That ruled out stacking them through a thin dielectric</td><td>No stacked TS+/TS− pair: 2.5 nH per square instead of ~0.2</td></tr>
       <tr><td>One bulk film capacitor, no local decoupling</td><td><span class="tbd">packaging under the driver's legs, simplicity?</span></td><td>17 nH of capacitor ESL plus a long path, in every loop</td></tr>
       <tr><td>Discrete FETs in a line on the underside</td><td><span class="tbd">top-side cooling onto one cold plate?</span></td><td>TS+ and TS− terminals 38 mm apart</td></tr>
       <tr><td>Carried over IGBT-era layout habits</td><td><span class="tbd">first SiC design, Feb–Mar design window</span></td><td>Didn't budget the loop for SiC edge rates</td></tr>
     </table>
-    <aside class="notes">Be honest about the trade-offs. Fill in the real reasons for each decision. The common thread: we designed a SiC inverter with IGBT-era assumptions about the switching loop.</aside>
+    <aside class="notes">Be honest about the trade-offs. The biggest one was a rule reading: FSAE requires 4 mm between GLV and HV, and we assumed the same applied between TS+ and TS− because they're up to 600 V apart. That forced TS+ and TS− side by side instead of stacked. At comp last year FSAE clarified the rule only covers GLV vs HV, so Gen 2 follows IPC-2221A for TS+ to TS−. The common thread: we designed a SiC inverter with IGBT-era assumptions about the switching loop.</aside>
   </section>
 
   <!-- ═════════════ 9 · LAYOUT COMPARE ═════════════ -->
@@ -330,7 +330,7 @@
     <div class="three in lcstats">
       <div><b>~1% → ~80%</b><span>Share of TS+ copper with TS− directly under it (68 mm² vs ~3,000 mm²)</span></div>
       <div><b>~100 mm → ~10 mm</b><span>From the FET to its DC-link capacitor</span></div>
-      <div><b>0 → 16</b><span>Local CeraLink capacitors next to the bridges. Gen 1 relied on one bulk film cap</span></div>
+      <div><b>Bulk → distributed</b><span>One bulk film capacitor replaced by 16 multilayer ceramic CeraLinks spread along the bridges</span></div>
     </div>
     <p class="fine in">Both boards at the same scale, copper from the Gerbers. Gen 1: left inverter half, best half-bridge (U) outlined. Overlap counts TS+ on one layer directly over TS− on the next.</p>
     <aside class="notes">Walk left to right. Gen 1: TS+ and TS− sit next to each other on both layers, almost never on top of each other, and the FETs are about 100 mm from the one bulk capacitor. Gen 2: the inner layers are TS+/TS− plane pairs 0.15 mm apart, so half the TS+ area has TS− right under it, and every half-bridge has CeraLinks about 10 mm away. That's the whole difference between 74 nH and a few nH.</aside>
@@ -346,15 +346,16 @@
       <div>
         <table class="cmp">
           <tr><th>Lesson</th><th>Gen 2 change</th></tr>
+          <tr><td>Check the rule we designed around</td><td>FSAE clarified at comp: the 4 mm rule is GLV vs HV only. TS+ to TS− now follows IPC-2221A</td></tr>
           <tr><td>Stack TS+ over TS−</td><td>6 layers, TS−/TS+ inner pairs 0.15 mm apart</td></tr>
-          <tr><td>Decouple at the switch</td><td>16 CeraLinks right at the half-bridges</td></tr>
+          <tr><td>Decouple at the switch</td><td>Bulk film cap replaced by 16 distributed CeraLinks at the half-bridges</td></tr>
           <tr><td>Put DC+ next to DC−</td><td>Dual-MOSFET package, DC+ and source pins side by side; shunt at the source</td></tr>
         </table>
         <div class="result"><b>Result</b><span>Loop ~74 nH → ~3–6 nH. Sensorless much easier <span class="tbd">(specifics)</span></span></div>
       </div>
     </div>
     <p class="fine in">Gen 2 board + capacitors: plane-pair model with the real stack-up (≈0.35 nH). Vias, shunt and package are estimates; the package's internal inductance isn't in the datasheet. Designed by my mentee and the HV lead, with my architecture and review.</p>
-    <aside class="notes">Each Gen 1 shortfall maps to a Gen 2 change. Stacked planes, local CeraLinks, a package with the DC pins together. The loop drops about 20 times, and sensorless became much easier on the new hardware.</aside>
+    <aside class="notes">Each Gen 1 shortfall maps to a Gen 2 change. First, we got FSAE to clarify the spacing rule, which is what freed us to stack the planes. Then stacked planes, local CeraLinks, a package with the DC pins together. The loop drops about 20 times, and sensorless became much easier on the new hardware.</aside>
   </section>
 
   <!-- ═════════════ 10 · VALIDATION ═════════════ -->
@@ -557,6 +558,6 @@
 <div id="notes"></div>
 <div id="loader"><div class="ring"></div><span>loading CAD…</span></div>
 
-<script type="module" src="js/main.js?v=20261205121433"></script>
+<script type="module" src="js/main.js?v=20261205121830"></script>
 </body>
 </html>
