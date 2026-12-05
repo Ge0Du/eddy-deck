@@ -6,8 +6,8 @@
 <title>Eddy Currents in the Scatter Shield · NFR Inverter Team</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Roboto+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="css/style.css?v=20261205133500">
-<script type="importmap">{"imports": {"three": "./vendor/three.module.min.js?v=20261205133500", "./js/boards.js": "./js/boards.js?v=20261205133500", "./js/config.js": "./js/config.js?v=20261205133500", "./js/main.js": "./js/main.js?v=20261205133500", "./js/scene.js": "./js/scene.js?v=20261205133500", "./js/viz.js": "./js/viz.js?v=20261205133500", "./vendor/addons/BufferGeometryUtils.js": "./vendor/addons/BufferGeometryUtils.js?v=20261205133500", "./vendor/addons/GLTFLoader.js": "./vendor/addons/GLTFLoader.js?v=20261205133500", "./vendor/addons/OrbitControls.js": "./vendor/addons/OrbitControls.js?v=20261205133500", "./vendor/addons/RoomEnvironment.js": "./vendor/addons/RoomEnvironment.js?v=20261205133500", "./vendor/addons/meshopt_decoder.module.js": "./vendor/addons/meshopt_decoder.module.js?v=20261205133500"}}</script>
+<link rel="stylesheet" href="css/style.css?v=20261205150155">
+<script type="importmap">{"imports": {"three": "./vendor/three.module.min.js?v=20261205150155", "./js/boards.js": "./js/boards.js?v=20261205150155", "./js/config.js": "./js/config.js?v=20261205150155", "./js/main.js": "./js/main.js?v=20261205150155", "./js/scene.js": "./js/scene.js?v=20261205150155", "./js/viz.js": "./js/viz.js?v=20261205150155", "./vendor/addons/BufferGeometryUtils.js": "./vendor/addons/BufferGeometryUtils.js?v=20261205150155", "./vendor/addons/GLTFLoader.js": "./vendor/addons/GLTFLoader.js?v=20261205150155", "./vendor/addons/OrbitControls.js": "./vendor/addons/OrbitControls.js?v=20261205150155", "./vendor/addons/RoomEnvironment.js": "./vendor/addons/RoomEnvironment.js?v=20261205150155", "./vendor/addons/meshopt_decoder.module.js": "./vendor/addons/meshopt_decoder.module.js?v=20261205150155"}}</script>
 </head>
 <body>
 
@@ -223,24 +223,24 @@
       <div>
         <h4 class="hl">What we saw</h4>
         <ul class="bul">
-          <li><span class="tbd">Failure mode: didn't start / stuttered / lost lock below __ rpm</span></li>
-          <li><span class="tbd">Conditions: __ V bus, __ A</span></li>
+          <li>Couldn't start the motor, and it stuttered when it tried</li>
+          <li>31 V bus, 1 A current limit</li>
         </ul>
         <h4 class="hl">Tried first</h4>
         <ul class="bul">
-          <li>Observer gains <span class="tbd">(what we tried)</span></li>
-          <li>Motor parameters <span class="tbd">(re-measured?)</span></li>
-          <li>Current-sense offsets and sample timing <span class="tbd">(what we tried)</span></li>
+          <li>Recalculated the observer gains, then pushed them up and down</li>
+          <li>Re-measured the motor parameters</li>
+          <li>Neither fixed it</li>
         </ul>
         <h4 class="hl">Why sensorless</h4>
         <ul class="bul">
-          <li>Four hub motors: no encoder or resolver wiring at every wheel</li>
-          <li>Low speed is where the observer has the least signal</li>
+          <li>Easier to set up at the time</li>
+          <li>The resolver's motor shield guard wasn't ready yet</li>
         </ul>
       </div>
       <figure class="vid1"><video src="vid/sensorless_struggle.mp4" poster="vid/sensorless_struggle.jpg" controls preload="metadata" playsinline></video><figcaption><b>Gen 1 SiC, sensorless</b>Struggling to run. Click to play with sound</figcaption></figure>
     </div>
-    <aside class="notes">Play the clip. This is Gen 1 SiC Dual running sensorless, and it can't hold the motor at low speed. Say what it did and the conditions. We went after the firmware first: observer gains, motor parameters, offsets and timing. None of it fixed it.</aside>
+    <aside class="notes">Play the clip. This is Gen 1 SiC Dual running sensorless at 31 V with a 1 A current limit. It can't start the motor and stutters when it tries. We ran sensorless because it was easier to set up, and the resolver's motor shield guard wasn't ready yet. We went after the firmware first: recalculated the observer gains, tried them higher and lower, and re-measured the motor parameters. None of it fixed it.</aside>
   </section>
 
   <!-- ═════════════ 4a · RESOLVER ═════════════ -->
@@ -595,6 +595,6 @@
 <div id="notes"></div>
 <div id="loader"><div class="ring"></div><span>loading CAD…</span></div>
 
-<script type="module" src="js/main.js?v=20261205133500"></script>
+<script type="module" src="js/main.js?v=20261205150155"></script>
 </body>
 </html>
