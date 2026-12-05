@@ -6,8 +6,8 @@
 <title>Eddy Currents in the Scatter Shield · NFR Inverter Team</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Roboto+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="css/style.css?v=20261205123617">
-<script type="importmap">{"imports": {"three": "./vendor/three.module.min.js?v=20261205123617", "./js/boards.js": "./js/boards.js?v=20261205123617", "./js/config.js": "./js/config.js?v=20261205123617", "./js/main.js": "./js/main.js?v=20261205123617", "./js/scene.js": "./js/scene.js?v=20261205123617", "./js/viz.js": "./js/viz.js?v=20261205123617", "./vendor/addons/BufferGeometryUtils.js": "./vendor/addons/BufferGeometryUtils.js?v=20261205123617", "./vendor/addons/GLTFLoader.js": "./vendor/addons/GLTFLoader.js?v=20261205123617", "./vendor/addons/OrbitControls.js": "./vendor/addons/OrbitControls.js?v=20261205123617", "./vendor/addons/RoomEnvironment.js": "./vendor/addons/RoomEnvironment.js?v=20261205123617", "./vendor/addons/meshopt_decoder.module.js": "./vendor/addons/meshopt_decoder.module.js?v=20261205123617"}}</script>
+<link rel="stylesheet" href="css/style.css?v=20261205123858">
+<script type="importmap">{"imports": {"three": "./vendor/three.module.min.js?v=20261205123858", "./js/boards.js": "./js/boards.js?v=20261205123858", "./js/config.js": "./js/config.js?v=20261205123858", "./js/main.js": "./js/main.js?v=20261205123858", "./js/scene.js": "./js/scene.js?v=20261205123858", "./js/viz.js": "./js/viz.js?v=20261205123858", "./vendor/addons/BufferGeometryUtils.js": "./vendor/addons/BufferGeometryUtils.js?v=20261205123858", "./vendor/addons/GLTFLoader.js": "./vendor/addons/GLTFLoader.js?v=20261205123858", "./vendor/addons/OrbitControls.js": "./vendor/addons/OrbitControls.js?v=20261205123858", "./vendor/addons/RoomEnvironment.js": "./vendor/addons/RoomEnvironment.js?v=20261205123858", "./vendor/addons/meshopt_decoder.module.js": "./vendor/addons/meshopt_decoder.module.js?v=20261205123858"}}</script>
 </head>
 <body>
 
@@ -249,12 +249,12 @@
     <h2 class="in">We switched to the resolver, and it ran</h2>
     <p class="sub in">The drive was built to run with a resolver too, so we used it to keep the car on schedule.</p>
     <div class="vids in">
-      <figure class="tall"><video src="vid/low_rpm_resolver.mp4" poster="vid/low_rpm_resolver.jpg" controls preload="metadata" playsinline></video><figcaption><b>1 · Low rpm</b>Smooth where sensorless failed</figcaption></figure>
-      <figure class="wide"><video src="vid/top_speed.mp4" poster="vid/top_speed.jpg" controls preload="metadata" playsinline></video><figcaption><b>2 · Top speed</b>At the proper voltage</figcaption></figure>
-      <figure class="wide"><video src="vid/emrax_resolver.mp4" poster="vid/emrax_resolver.jpg" controls preload="metadata" playsinline></video><figcaption><b>3 · On an EMRAX</b>Same drive, resolver</figcaption></figure>
+      <figure class="wide"><video src="vid/emrax_resolver.mp4" poster="vid/emrax_resolver.jpg" controls preload="metadata" playsinline></video><figcaption><b>1 · On an EMRAX</b>Same drive, resolver</figcaption></figure>
+      <figure class="tall"><video src="vid/low_rpm_resolver.mp4" poster="vid/low_rpm_resolver.jpg" controls preload="metadata" playsinline></video><figcaption><b>2 · Low rpm</b>Smooth where sensorless failed</figcaption></figure>
+      <figure class="wide"><video src="vid/top_speed.mp4" poster="vid/top_speed.jpg" controls preload="metadata" playsinline></video><figcaption><b>3 · Top speed</b>At the proper voltage</figcaption></figure>
     </div>
     <div class="result step" data-step="1"><b>But</b><span>Up to speed, then we hit problems with the motor design itself. We never fully exercised the inverter before competition.</span></div>
-    <aside class="notes">With the resolver the same hardware runs: low rpm, then top speed at the proper voltage, and on an EMRAX. Then the motor itself gave us trouble, so the inverter never got a full workout before comp.</aside>
+    <aside class="notes">With the resolver the same hardware runs: first on an EMRAX, then our motor at low rpm, then up to top speed at the proper voltage. Then the motor itself gave us trouble, so the inverter never got a full workout before comp.</aside>
   </section>
 
   <!-- ═════════════ 4b · BACK TO THE ROOT CAUSE ═════════════ -->
@@ -583,6 +583,6 @@
 <div id="notes"></div>
 <div id="loader"><div class="ring"></div><span>loading CAD…</span></div>
 
-<script type="module" src="js/main.js?v=20261205123617"></script>
+<script type="module" src="js/main.js?v=20261205123858"></script>
 </body>
 </html>
