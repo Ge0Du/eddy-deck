@@ -6,8 +6,8 @@
 <title>Eddy Currents in the Scatter Shield · NFR Inverter Team</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Roboto+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="css/style.css?v=20261205121425">
-<script type="importmap">{"imports": {"three": "./vendor/three.module.min.js?v=20261205121425", "./js/boards.js": "./js/boards.js?v=20261205121425", "./js/config.js": "./js/config.js?v=20261205121425", "./js/main.js": "./js/main.js?v=20261205121425", "./js/scene.js": "./js/scene.js?v=20261205121425", "./js/viz.js": "./js/viz.js?v=20261205121425", "./vendor/addons/BufferGeometryUtils.js": "./vendor/addons/BufferGeometryUtils.js?v=20261205121425", "./vendor/addons/GLTFLoader.js": "./vendor/addons/GLTFLoader.js?v=20261205121425", "./vendor/addons/OrbitControls.js": "./vendor/addons/OrbitControls.js?v=20261205121425", "./vendor/addons/RoomEnvironment.js": "./vendor/addons/RoomEnvironment.js?v=20261205121425", "./vendor/addons/meshopt_decoder.module.js": "./vendor/addons/meshopt_decoder.module.js?v=20261205121425"}}</script>
+<link rel="stylesheet" href="css/style.css?v=20261205121433">
+<script type="importmap">{"imports": {"three": "./vendor/three.module.min.js?v=20261205121433", "./js/boards.js": "./js/boards.js?v=20261205121433", "./js/config.js": "./js/config.js?v=20261205121433", "./js/main.js": "./js/main.js?v=20261205121433", "./js/scene.js": "./js/scene.js?v=20261205121433", "./js/viz.js": "./js/viz.js?v=20261205121433", "./vendor/addons/BufferGeometryUtils.js": "./vendor/addons/BufferGeometryUtils.js?v=20261205121433", "./vendor/addons/GLTFLoader.js": "./vendor/addons/GLTFLoader.js?v=20261205121433", "./vendor/addons/OrbitControls.js": "./vendor/addons/OrbitControls.js?v=20261205121433", "./vendor/addons/RoomEnvironment.js": "./vendor/addons/RoomEnvironment.js?v=20261205121433", "./vendor/addons/meshopt_decoder.module.js": "./vendor/addons/meshopt_decoder.module.js?v=20261205121433"}}</script>
 </head>
 <body>
 
@@ -330,7 +330,7 @@
     <div class="three in lcstats">
       <div><b>~1% → ~80%</b><span>Share of TS+ copper with TS− directly under it (68 mm² vs ~3,000 mm²)</span></div>
       <div><b>~100 mm → ~10 mm</b><span>From the FET to its DC-link capacitor</span></div>
-      <div><b>1 → 16</b><span>DC-link capacitors: one bulk film cap vs CeraLinks spread along the bridges</span></div>
+      <div><b>0 → 16</b><span>Local CeraLink capacitors next to the bridges. Gen 1 relied on one bulk film cap</span></div>
     </div>
     <p class="fine in">Both boards at the same scale, copper from the Gerbers. Gen 1: left inverter half, best half-bridge (U) outlined. Overlap counts TS+ on one layer directly over TS− on the next.</p>
     <aside class="notes">Walk left to right. Gen 1: TS+ and TS− sit next to each other on both layers, almost never on top of each other, and the FETs are about 100 mm from the one bulk capacitor. Gen 2: the inner layers are TS+/TS− plane pairs 0.15 mm apart, so half the TS+ area has TS− right under it, and every half-bridge has CeraLinks about 10 mm away. That's the whole difference between 74 nH and a few nH.</aside>
@@ -557,6 +557,6 @@
 <div id="notes"></div>
 <div id="loader"><div class="ring"></div><span>loading CAD…</span></div>
 
-<script type="module" src="js/main.js?v=20261205121425"></script>
+<script type="module" src="js/main.js?v=20261205121433"></script>
 </body>
 </html>
