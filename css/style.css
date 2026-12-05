@@ -478,3 +478,7 @@ h2 { font-weight: 500; letter-spacing: -.02em; }
 .slide .vids + .result { margin-top: 26px; }
 
 .slide[data-hidden] { display: none !important; }
+
+.vids.ba { margin-top: 44px; gap: 36px; }
+.vids.ba .tall video { height: 470px; } .vids.ba .wide video { width: 836px; }
+.vids.ba .arrow { font-style: normal; color: var(--red); font-size: 34px; }

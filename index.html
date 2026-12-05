@@ -6,8 +6,8 @@
 <title>Eddy Currents in the Scatter Shield · NFR Inverter Team</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Roboto+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="css/style.css?v=20261205124146">
-<script type="importmap">{"imports": {"three": "./vendor/three.module.min.js?v=20261205124146", "./js/boards.js": "./js/boards.js?v=20261205124146", "./js/config.js": "./js/config.js?v=20261205124146", "./js/main.js": "./js/main.js?v=20261205124146", "./js/scene.js": "./js/scene.js?v=20261205124146", "./js/viz.js": "./js/viz.js?v=20261205124146", "./vendor/addons/BufferGeometryUtils.js": "./vendor/addons/BufferGeometryUtils.js?v=20261205124146", "./vendor/addons/GLTFLoader.js": "./vendor/addons/GLTFLoader.js?v=20261205124146", "./vendor/addons/OrbitControls.js": "./vendor/addons/OrbitControls.js?v=20261205124146", "./vendor/addons/RoomEnvironment.js": "./vendor/addons/RoomEnvironment.js?v=20261205124146", "./vendor/addons/meshopt_decoder.module.js": "./vendor/addons/meshopt_decoder.module.js?v=20261205124146"}}</script>
+<link rel="stylesheet" href="css/style.css?v=20261205132910">
+<script type="importmap">{"imports": {"three": "./vendor/three.module.min.js?v=20261205132910", "./js/boards.js": "./js/boards.js?v=20261205132910", "./js/config.js": "./js/config.js?v=20261205132910", "./js/main.js": "./js/main.js?v=20261205132910", "./js/scene.js": "./js/scene.js?v=20261205132910", "./js/viz.js": "./js/viz.js?v=20261205132910", "./vendor/addons/BufferGeometryUtils.js": "./vendor/addons/BufferGeometryUtils.js?v=20261205132910", "./vendor/addons/GLTFLoader.js": "./vendor/addons/GLTFLoader.js?v=20261205132910", "./vendor/addons/OrbitControls.js": "./vendor/addons/OrbitControls.js?v=20261205132910", "./vendor/addons/RoomEnvironment.js": "./vendor/addons/RoomEnvironment.js?v=20261205132910", "./vendor/addons/meshopt_decoder.module.js": "./vendor/addons/meshopt_decoder.module.js?v=20261205132910"}}</script>
 </head>
 <body>
 
@@ -376,11 +376,23 @@
           <tr><td>Decouple at the switch</td><td>Bulk film cap replaced by 16 distributed CeraLinks at the half-bridges</td></tr>
           <tr><td>Put DC+ next to DC−</td><td>Dual-MOSFET package, DC+ and source pins side by side; shunt at the source</td></tr>
         </table>
-        <div class="result"><b>Result</b><span>Loop ~74 nH → ~3–6 nH. Sensorless much easier <span class="tbd">(specifics)</span></span></div>
+        <div class="result"><b>Result</b><span>Loop ~74 nH → ~3–6 nH. Gen 2 runs sensorless at pack voltage</span></div>
       </div>
     </div>
     <p class="fine in">Gen 2 board + capacitors: plane-pair model with the real stack-up (≈0.35 nH). Vias, shunt and package are estimates; the package's internal inductance isn't in the datasheet. Designed by my mentee and the HV lead, with my architecture and review.</p>
     <aside class="notes">Each Gen 1 shortfall maps to a Gen 2 change. First, we got FSAE to clarify the spacing rule, which is what freed us to stack the planes. Then stacked planes, local CeraLinks, a package with the DC pins together. The loop drops about 20 times, and sensorless became much easier on the new hardware.</aside>
+  </section>
+
+  <!-- ═════════════ 10a · GEN 2 SENSORLESS ═════════════ -->
+  <section class="slide sl" data-scene="none" data-title="Gen 2 sensorless">
+    <div class="eyebrow in">10a · The result</div>
+    <h2 class="in">Gen 2 runs sensorless at pack voltage</h2>
+    <div class="vids ba in">
+      <figure class="tall"><video src="vid/sensorless_struggle.mp4" poster="vid/sensorless_struggle.jpg" controls preload="metadata" playsinline></video><figcaption><b>Before · Gen 1 SiC</b>Sensorless, struggling to run</figcaption></figure>
+      <i class="arrow">→</i>
+      <figure class="wide"><video src="vid/gen2_sensorless.mp4" poster="vid/gen2_sensorless.jpg" controls preload="metadata" playsinline></video><figcaption><b>After · Gen 2 SiC</b>Sensorless at pack voltage</figcaption></figure>
+    </div>
+    <aside class="notes">Same control approach, new power stage. Gen 1 couldn't hold the motor sensorless; Gen 2, with the switching loop cut from about 74 nH to a few nH, runs sensorless at full pack voltage. Play the Gen 1 clip briefly as a reminder, then the Gen 2 clip.</aside>
   </section>
 
   <!-- ═════════════ 10 · VALIDATION ═════════════ -->
@@ -389,7 +401,7 @@
     <h2 class="in">What's measured, what's simulated, what's next</h2>
     <div class="two in">
       <table class="cmp">
-        <tr><td>Gen 1 sensorless failure; Gen 2 much easier</td><td>Observed</td></tr>
+        <tr><td>Gen 1 sensorless failure; Gen 2 runs sensorless at pack voltage</td><td>Observed (video)</td></tr>
         <tr><td>Loop 74 nH → few nH</td><td>Extracted from layout</td></tr>
         <tr><td>Overshoot and ~40 MHz ringing</td><td>Simulated</td></tr>
         <tr><td>Ringing corrupts the sense channels</td><td class="hot">Hypothesis</td></tr>
@@ -583,6 +595,6 @@
 <div id="notes"></div>
 <div id="loader"><div class="ring"></div><span>loading CAD…</span></div>
 
-<script type="module" src="js/main.js?v=20261205124146"></script>
+<script type="module" src="js/main.js?v=20261205132910"></script>
 </body>
 </html>
