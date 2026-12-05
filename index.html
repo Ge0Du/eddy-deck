@@ -6,8 +6,8 @@
 <title>Eddy Currents in the Scatter Shield · NFR Inverter Team</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Roboto+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="css/style.css?v=20261205122938">
-<script type="importmap">{"imports": {"three": "./vendor/three.module.min.js?v=20261205122938", "./js/boards.js": "./js/boards.js?v=20261205122938", "./js/config.js": "./js/config.js?v=20261205122938", "./js/main.js": "./js/main.js?v=20261205122938", "./js/scene.js": "./js/scene.js?v=20261205122938", "./js/viz.js": "./js/viz.js?v=20261205122938", "./vendor/addons/BufferGeometryUtils.js": "./vendor/addons/BufferGeometryUtils.js?v=20261205122938", "./vendor/addons/GLTFLoader.js": "./vendor/addons/GLTFLoader.js?v=20261205122938", "./vendor/addons/OrbitControls.js": "./vendor/addons/OrbitControls.js?v=20261205122938", "./vendor/addons/RoomEnvironment.js": "./vendor/addons/RoomEnvironment.js?v=20261205122938", "./vendor/addons/meshopt_decoder.module.js": "./vendor/addons/meshopt_decoder.module.js?v=20261205122938"}}</script>
+<link rel="stylesheet" href="css/style.css?v=20261205123305">
+<script type="importmap">{"imports": {"three": "./vendor/three.module.min.js?v=20261205123305", "./js/boards.js": "./js/boards.js?v=20261205123305", "./js/config.js": "./js/config.js?v=20261205123305", "./js/main.js": "./js/main.js?v=20261205123305", "./js/scene.js": "./js/scene.js?v=20261205123305", "./js/viz.js": "./js/viz.js?v=20261205123305", "./vendor/addons/BufferGeometryUtils.js": "./vendor/addons/BufferGeometryUtils.js?v=20261205123305", "./vendor/addons/GLTFLoader.js": "./vendor/addons/GLTFLoader.js?v=20261205123305", "./vendor/addons/OrbitControls.js": "./vendor/addons/OrbitControls.js?v=20261205123305", "./vendor/addons/RoomEnvironment.js": "./vendor/addons/RoomEnvironment.js?v=20261205123305", "./vendor/addons/meshopt_decoder.module.js": "./vendor/addons/meshopt_decoder.module.js?v=20261205123305"}}</script>
 </head>
 <body>
 
@@ -244,6 +244,20 @@
       </div>
     </div>
     <aside class="notes">Gen 1 SiC Dual failed at one job: running sensorless at low speed. Fill in exactly what it did. We first went after the firmware: observer gains, motor parameters, offsets and timing. None of it fixed it, and the clue pointed at the switching edges.</aside>
+  </section>
+
+  <!-- ═════════════ 4b · BENCH VIDEOS ═════════════ -->
+  <section class="slide sl" data-scene="none" data-title="Bench videos">
+    <div class="eyebrow in">04b · On the bench</div>
+    <h2 class="in">Sensorless vs resolver, on the bench</h2>
+    <p class="sub in">Click a clip to play it with sound.</p>
+    <div class="vids in">
+      <figure class="tall"><video src="vid/sensorless_struggle.mp4" poster="vid/sensorless_struggle.jpg" controls preload="metadata" playsinline></video><figcaption><b>Sensorless</b>Struggling to run</figcaption></figure>
+      <figure class="tall"><video src="vid/low_rpm_resolver.mp4" poster="vid/low_rpm_resolver.jpg" controls preload="metadata" playsinline></video><figcaption><b>Resolver</b>Low rpm</figcaption></figure>
+      <figure class="wide"><video src="vid/top_speed.mp4" poster="vid/top_speed.jpg" controls preload="metadata" playsinline></video><figcaption><b>Resolver</b>Top speed at the proper voltage</figcaption></figure>
+      <figure class="wide"><video src="vid/emrax_resolver.mp4" poster="vid/emrax_resolver.jpg" controls preload="metadata" playsinline></video><figcaption><b>Resolver</b>On an EMRAX</figcaption></figure>
+    </div>
+    <aside class="notes">Play the sensorless clip first, then the resolver clips. Same drive, the only change is where the rotor angle comes from.</aside>
   </section>
 
   <!-- ═════════════ 5 · WHY IT FAILED ═════════════ -->
@@ -558,6 +572,6 @@
 <div id="notes"></div>
 <div id="loader"><div class="ring"></div><span>loading CAD…</span></div>
 
-<script type="module" src="js/main.js?v=20261205122938"></script>
+<script type="module" src="js/main.js?v=20261205123305"></script>
 </body>
 </html>

@@ -98,6 +98,7 @@ function go(i, st = 0) {
   const prev = cur;
   if (i !== cur) stage.resetView(); // each slide starts from its own camera
   cur = Math.max(0, Math.min(slides.length - 1, i));
+  if (cur !== prev) document.querySelectorAll('video').forEach((v) => v.pause()); // stop clips when leaving a slide
   step = Math.max(0, Math.min(st, maxStep(slides[cur])));
   render(prev);
 }
@@ -117,7 +118,7 @@ addEventListener('keydown', (e) => {
 });
 // Mouse: drag to orbit the 3D, scroll to zoom, double-click to reset. Slides only change from the keyboard.
 let drag = null;
-const onUI = (e) => e.target.closest('input,select,button,a,label');
+const onUI = (e) => e.target.closest('input,select,button,a,label,video');
 addEventListener('pointerdown', (e) => {
   if (e.button !== 0 || onUI(e) || !document.body.classList.contains('scene-on')) return;
   drag = { x: e.clientX, y: e.clientY, id: e.pointerId };
