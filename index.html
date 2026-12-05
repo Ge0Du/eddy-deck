@@ -6,8 +6,8 @@
 <title>Eddy Currents in the Scatter Shield · NFR Inverter Team</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Roboto+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="css/style.css?v=20261205121830">
-<script type="importmap">{"imports": {"three": "./vendor/three.module.min.js?v=20261205121830", "./js/boards.js": "./js/boards.js?v=20261205121830", "./js/config.js": "./js/config.js?v=20261205121830", "./js/main.js": "./js/main.js?v=20261205121830", "./js/scene.js": "./js/scene.js?v=20261205121830", "./js/viz.js": "./js/viz.js?v=20261205121830", "./vendor/addons/BufferGeometryUtils.js": "./vendor/addons/BufferGeometryUtils.js?v=20261205121830", "./vendor/addons/GLTFLoader.js": "./vendor/addons/GLTFLoader.js?v=20261205121830", "./vendor/addons/OrbitControls.js": "./vendor/addons/OrbitControls.js?v=20261205121830", "./vendor/addons/RoomEnvironment.js": "./vendor/addons/RoomEnvironment.js?v=20261205121830", "./vendor/addons/meshopt_decoder.module.js": "./vendor/addons/meshopt_decoder.module.js?v=20261205121830"}}</script>
+<link rel="stylesheet" href="css/style.css?v=20261205122938">
+<script type="importmap">{"imports": {"three": "./vendor/three.module.min.js?v=20261205122938", "./js/boards.js": "./js/boards.js?v=20261205122938", "./js/config.js": "./js/config.js?v=20261205122938", "./js/main.js": "./js/main.js?v=20261205122938", "./js/scene.js": "./js/scene.js?v=20261205122938", "./js/viz.js": "./js/viz.js?v=20261205122938", "./vendor/addons/BufferGeometryUtils.js": "./vendor/addons/BufferGeometryUtils.js?v=20261205122938", "./vendor/addons/GLTFLoader.js": "./vendor/addons/GLTFLoader.js?v=20261205122938", "./vendor/addons/OrbitControls.js": "./vendor/addons/OrbitControls.js?v=20261205122938", "./vendor/addons/RoomEnvironment.js": "./vendor/addons/RoomEnvironment.js?v=20261205122938", "./vendor/addons/meshopt_decoder.module.js": "./vendor/addons/meshopt_decoder.module.js?v=20261205122938"}}</script>
 </head>
 <body>
 
@@ -314,12 +314,12 @@
     <h2 class="in">Each choice made sense at the time</h2>
     <table class="cmp dec in">
       <tr><th>Decision</th><th>Why we made it</th><th>What it cost us</th></tr>
-      <tr><td>2-layer, 2 mm board, TS+ and TS− side by side</td><td>We read FSAE's 4 mm GLV-to-HV separation rule as also applying between TS+ and TS−, since they're up to 600 V apart. That ruled out stacking them through a thin dielectric</td><td>No stacked TS+/TS− pair: 2.5 nH per square instead of ~0.2</td></tr>
+      <tr><td>2-layer, 2 mm board, TS+ and TS− side by side</td><td>FSAE EV.6.5.7 keeps TS and GLV in separate areas of a shared board, 4 mm apart under coating at 300–600 V. We applied that 4 mm through the board too, and between TS+ and TS− as well (up to 600 V apart). So we put TS+ and TS− in side-by-side regions instead of stacking them</td><td>No stacked TS+/TS− pair: 2.5 nH per square instead of ~0.2</td></tr>
       <tr><td>One bulk film capacitor, no local decoupling</td><td><span class="tbd">packaging under the driver's legs, simplicity?</span></td><td>17 nH of capacitor ESL plus a long path, in every loop</td></tr>
       <tr><td>Discrete FETs in a line on the underside</td><td><span class="tbd">top-side cooling onto one cold plate?</span></td><td>TS+ and TS− terminals 38 mm apart</td></tr>
       <tr><td>Carried over IGBT-era layout habits</td><td><span class="tbd">first SiC design, Feb–Mar design window</span></td><td>Didn't budget the loop for SiC edge rates</td></tr>
     </table>
-    <aside class="notes">Be honest about the trade-offs. The biggest one was a rule reading: FSAE requires 4 mm between GLV and HV, and we assumed the same applied between TS+ and TS− because they're up to 600 V apart. That forced TS+ and TS− side by side instead of stacked. At comp last year FSAE clarified the rule only covers GLV vs HV, so Gen 2 follows IPC-2221A for TS+ to TS−. The common thread: we designed a SiC inverter with IGBT-era assumptions about the switching loop.</aside>
+    <aside class="notes">Be honest about the trade-offs. The biggest one was how we read the spacing rule. FSAE EV.6.5.7 says TS and GLV on the same board need separate, marked areas, with spacing by voltage: at 300 to 600 V that's 12.7 mm over a bare surface, 9.5 mm through a cut in the board, or 4 mm under conformal coating. We took the 4 mm to apply through the layers as well, and we also applied it between TS+ and TS−, because they're up to 600 V apart. That's why TS+ and TS− sit in side-by-side regions on Gen 1 instead of being stacked. At comp last year FSAE clarified the rule only covers TS vs GLV, so Gen 2 spaces TS+ to TS− per IPC-2221A.</aside>
   </section>
 
   <!-- ═════════════ 9 · LAYOUT COMPARE ═════════════ -->
@@ -346,7 +346,7 @@
       <div>
         <table class="cmp">
           <tr><th>Lesson</th><th>Gen 2 change</th></tr>
-          <tr><td>Check the rule we designed around</td><td>FSAE clarified at comp: the 4 mm rule is GLV vs HV only. TS+ to TS− now follows IPC-2221A</td></tr>
+          <tr><td>Check the rule we designed around</td><td>FSAE clarified at comp: EV.6.5.7 is TS vs GLV only. TS+ to TS− now follows IPC-2221A</td></tr>
           <tr><td>Stack TS+ over TS−</td><td>6 layers, TS−/TS+ inner pairs 0.15 mm apart</td></tr>
           <tr><td>Decouple at the switch</td><td>Bulk film cap replaced by 16 distributed CeraLinks at the half-bridges</td></tr>
           <tr><td>Put DC+ next to DC−</td><td>Dual-MOSFET package, DC+ and source pins side by side; shunt at the source</td></tr>
@@ -558,6 +558,6 @@
 <div id="notes"></div>
 <div id="loader"><div class="ring"></div><span>loading CAD…</span></div>
 
-<script type="module" src="js/main.js?v=20261205121830"></script>
+<script type="module" src="js/main.js?v=20261205122938"></script>
 </body>
 </html>
