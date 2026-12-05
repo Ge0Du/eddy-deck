@@ -6,8 +6,8 @@
 <title>Eddy Currents in the Scatter Shield · NFR Inverter Team</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Roboto+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="css/style.css?v=20261204225111">
-<script type="importmap">{"imports": {"three": "./vendor/three.module.min.js?v=20261204225111", "./js/boards.js": "./js/boards.js?v=20261204225111", "./js/config.js": "./js/config.js?v=20261204225111", "./js/main.js": "./js/main.js?v=20261204225111", "./js/scene.js": "./js/scene.js?v=20261204225111", "./js/viz.js": "./js/viz.js?v=20261204225111", "./vendor/addons/BufferGeometryUtils.js": "./vendor/addons/BufferGeometryUtils.js?v=20261204225111", "./vendor/addons/GLTFLoader.js": "./vendor/addons/GLTFLoader.js?v=20261204225111", "./vendor/addons/OrbitControls.js": "./vendor/addons/OrbitControls.js?v=20261204225111", "./vendor/addons/RoomEnvironment.js": "./vendor/addons/RoomEnvironment.js?v=20261204225111", "./vendor/addons/meshopt_decoder.module.js": "./vendor/addons/meshopt_decoder.module.js?v=20261204225111"}}</script>
+<link rel="stylesheet" href="css/style.css?v=20261204230646">
+<script type="importmap">{"imports": {"three": "./vendor/three.module.min.js?v=20261204230646", "./js/boards.js": "./js/boards.js?v=20261204230646", "./js/config.js": "./js/config.js?v=20261204230646", "./js/main.js": "./js/main.js?v=20261204230646", "./js/scene.js": "./js/scene.js?v=20261204230646", "./js/viz.js": "./js/viz.js?v=20261204230646", "./vendor/addons/BufferGeometryUtils.js": "./vendor/addons/BufferGeometryUtils.js?v=20261204230646", "./vendor/addons/GLTFLoader.js": "./vendor/addons/GLTFLoader.js?v=20261204230646", "./vendor/addons/OrbitControls.js": "./vendor/addons/OrbitControls.js?v=20261204230646", "./vendor/addons/RoomEnvironment.js": "./vendor/addons/RoomEnvironment.js?v=20261204230646", "./vendor/addons/meshopt_decoder.module.js": "./vendor/addons/meshopt_decoder.module.js?v=20261204230646"}}</script>
 </head>
 <body>
 
@@ -32,30 +32,27 @@
   <section class="slide intro" data-scene="none" data-title="Intro">
     <div class="eyebrow in">Intro</div>
     <h2 class="in">Hi, I’m Du.</h2>
+    <p class="who in">Electrical Engineering, Northwestern · Graduating June 2027</p>
     <div class="intro-grid">
       <div class="about in">
-        <p class="who">Electrical Engineering, Northwestern · graduating June 2027</p>
+        <h4>Northwestern Formula Racing <small>Power Electronics Lead · 2023 – Present</small></h4>
         <ul>
-          <li><b>Traction inverters</b><span>Main designer of the team’s custom inverters: IGBT, then SiC</span></li>
-          <li><b>Battery systems</b><span>Former BMS lead: tractive battery monitoring hardware and firmware</span></li>
-          <li><b>Vehicle architecture</b><span>How the HV system fits together across the car</span></li>
+          <li><b>Traction Inverters</b><span>Rear 90 kW IGBT Inverter: 10% Lower Power Loss, 20% Smaller Package</span><span>New 66 kW Dual SiC Inverter For The Front Hub Motors, Then Oversaw Its Second Iteration: 23% Smaller</span></li>
+          <li><b>Battery Systems</b><span>Led Several Iterations Of The Custom HV BMS, With A New Cell Balancing And Charging Algorithm</span></li>
+          <li><b>Vehicle Architecture</b><span>How The HV System Fits Together Across The Car</span></li>
         </ul>
       </div>
-      <div class="agenda in">
-        <h4>Today</h4>
-        <ol>
-          <li><i>01</i>Team and four inverter generations</li>
-          <li><i>02</i>Where they sit in the car</li>
-          <li><i>03</i>Gen 1 SiC Dual: architecture and boards</li>
-          <li class="hot"><i>04</i>The problem: a shield that heated at high voltage</li>
-          <li class="hot"><i>05</i>Troubleshooting</li>
-          <li class="hot"><i>06</i>Root cause: eddy currents</li>
-          <li><i>07</i>Solution space</li>
-        </ol>
+      <div class="jobs in">
+        <h4>Internships <small>2025 – 2026</small></h4>
+        <ul>
+          <li><b>Tesla Optimus</b><small>Actuator Manufacturing Test Software · Fall 2026</small><span>Manufacturing Test For Optimus Actuators</span></li>
+          <li><b>Blue Origin</b><small>Electrical Power Systems · Summer 2026</small><span>Mission-Cycle Power And Fault Simulation, Architected A Power System Variant For A New Mission, Rebalanced Power Channels To Just Under 100% Use</span></li>
+          <li><b>EVgo</b><small>Embedded Systems · Compliance, Safety &amp; Interop · 2025</small><span>Control Pilot And Temperature Test Board, IMD Isolation Tester: Up To 60% Faster Charger Testing. C++ V2G Logger Triggered On J1772 Plug State</span></li>
+        </ul>
       </div>
     </div>
     <aside class="notes">
-      Quick intro: EE at Northwestern, graduating June 2027. On Northwestern Formula Racing I've been the main designer of our traction inverters, was BMS lead before that, and work on how the HV system fits together. Then the plan: context on the team and hardware, then the eddy-current problem from symptom to root cause.
+      Quick intro: EE at Northwestern, graduating June 2027. On Northwestern Formula Racing: took the 90 kW rear IGBT inverter forward (10% lower loss, 20% smaller), designed the 66 kW dual SiC front inverter and oversaw its second iteration (23% smaller), and led the HV BMS before that. Internships: Tesla Optimus actuator manufacturing test software this fall; Blue Origin electrical power systems this summer (mission-cycle power and fault simulation, power-channel allocation); EVgo in 2025 (charger test hardware, IMD tester, V2G logging). Then: context on the team and hardware, and the eddy-current problem from symptom to root cause.
     </aside>
   </section>
 
@@ -352,6 +349,6 @@
 <div id="notes"></div>
 <div id="loader"><div class="ring"></div><span>loading CAD…</span></div>
 
-<script type="module" src="js/main.js?v=20261204225111"></script>
+<script type="module" src="js/main.js?v=20261204230646"></script>
 </body>
 </html>

@@ -356,3 +356,16 @@ h2 { font-weight: 500; letter-spacing: -.02em; }
 #progress i { background: var(--red) !important; }
 .arc i { background: var(--dim) !important; }
 .panel, .panel.hot, .logic .col:last-child, .card, .card.drv { background: #111 !important; }
+
+/* intro: Formula Racing + internships */
+.intro .who { font: 500 15px var(--sans); color: var(--mute); letter-spacing: .02em; margin-top: 14px; }
+.intro-grid { grid-template-columns: 1fr 1fr !important; gap: 72px !important; margin-top: 48px !important; }
+.intro h4 { font: 600 12px/1 var(--sans); letter-spacing: .22em; text-transform: uppercase; color: var(--fg); margin-bottom: 22px;
+  padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+.intro h4 small { display: block; margin-top: 8px; font: 500 12px var(--sans); letter-spacing: .04em; text-transform: none; color: var(--mute); }
+.intro .about ul, .jobs ul { list-style: none; display: flex; flex-direction: column; gap: 22px; }
+.intro .about li, .jobs li { display: flex; flex-direction: column; gap: 5px; padding-left: 16px; border-left: 2px solid var(--line); }
+.intro .about li b, .jobs li b { font-size: 21px; font-weight: 500; }
+.jobs li:first-child { border-left-color: var(--red); }
+.jobs li small { font: 500 12px var(--sans); color: var(--mute); letter-spacing: .03em; }
+.intro .about li span, .jobs li span { font-size: 15px; color: #b5b5b5; line-height: 1.45; }
