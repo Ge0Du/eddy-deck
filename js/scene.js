@@ -69,7 +69,9 @@ export class Stage {
 
   orbitBy(dx, dy) {
     this.user.yaw -= dx * Math.PI * 1.6;
-    this.user.pitch = Math.max(-1.1, Math.min(1.1, this.user.pitch - dy * Math.PI));
+    // keep the total elevation (slide's camera + drag) between just under the model and straight above it
+    const base = this.baseElev || 0;
+    this.user.pitch = Math.max(-1.35 - base, Math.min(1.45 - base, this.user.pitch + dy * Math.PI));
   }
   zoomBy(delta) { this.user.zoom = Math.max(0.35, Math.min(2.5, this.user.zoom * Math.exp(delta * 0.0012))); }
   resetView() { this.user.yaw = 0; this.user.pitch = 0; this.user.zoom = 1; }
@@ -378,10 +380,12 @@ export class Stage {
     // apply the mouse orbit: rotate the camera around its look target, then scale the distance
     for (const k of ['yaw', 'pitch', 'zoom']) this.userNow[k] = damp(this.userNow[k], this.user[k], 10, dt);
     const look = this.camNow.look, off = this.camNow.pos.clone().sub(look);
-    off.applyAxisAngle(new THREE.Vector3(0, 1, 0), this.userNow.yaw);
-    const right = new THREE.Vector3().crossVectors(off, new THREE.Vector3(0, 1, 0)).normalize();
-    const pitched = off.clone().applyAxisAngle(right, this.userNow.pitch);
-    if (Math.abs(pitched.clone().normalize().y) < 0.985) off.copy(pitched);
+    // orbit in spherical coordinates so up/down drag works from any slide's starting angle
+    const r = off.length() || 1;
+    const az = Math.atan2(off.x, off.z) + this.userNow.yaw;
+    this.baseElev = Math.asin(Math.max(-1, Math.min(1, off.y / r)));
+    const el = Math.max(-1.35, Math.min(1.45, this.baseElev + this.userNow.pitch));
+    off.set(Math.sin(az) * Math.cos(el), Math.sin(el), Math.cos(az) * Math.cos(el)).multiplyScalar(r);
     off.multiplyScalar(this.userNow.zoom);
     this.camera.position.copy(look).add(off);
     this.camera.lookAt(look);
