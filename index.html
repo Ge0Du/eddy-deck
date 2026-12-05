@@ -6,8 +6,8 @@
 <title>Eddy Currents in the Scatter Shield · NFR Inverter Team</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Roboto+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="css/style.css?v=20261205115821">
-<script type="importmap">{"imports": {"three": "./vendor/three.module.min.js?v=20261205115821", "./js/boards.js": "./js/boards.js?v=20261205115821", "./js/config.js": "./js/config.js?v=20261205115821", "./js/main.js": "./js/main.js?v=20261205115821", "./js/scene.js": "./js/scene.js?v=20261205115821", "./js/viz.js": "./js/viz.js?v=20261205115821", "./vendor/addons/BufferGeometryUtils.js": "./vendor/addons/BufferGeometryUtils.js?v=20261205115821", "./vendor/addons/GLTFLoader.js": "./vendor/addons/GLTFLoader.js?v=20261205115821", "./vendor/addons/OrbitControls.js": "./vendor/addons/OrbitControls.js?v=20261205115821", "./vendor/addons/RoomEnvironment.js": "./vendor/addons/RoomEnvironment.js?v=20261205115821", "./vendor/addons/meshopt_decoder.module.js": "./vendor/addons/meshopt_decoder.module.js?v=20261205115821"}}</script>
+<link rel="stylesheet" href="css/style.css?v=20261205120057">
+<script type="importmap">{"imports": {"three": "./vendor/three.module.min.js?v=20261205120057", "./js/boards.js": "./js/boards.js?v=20261205120057", "./js/config.js": "./js/config.js?v=20261205120057", "./js/main.js": "./js/main.js?v=20261205120057", "./js/scene.js": "./js/scene.js?v=20261205120057", "./js/viz.js": "./js/viz.js?v=20261205120057", "./vendor/addons/BufferGeometryUtils.js": "./vendor/addons/BufferGeometryUtils.js?v=20261205120057", "./vendor/addons/GLTFLoader.js": "./vendor/addons/GLTFLoader.js?v=20261205120057", "./vendor/addons/OrbitControls.js": "./vendor/addons/OrbitControls.js?v=20261205120057", "./vendor/addons/RoomEnvironment.js": "./vendor/addons/RoomEnvironment.js?v=20261205120057", "./vendor/addons/meshopt_decoder.module.js": "./vendor/addons/meshopt_decoder.module.js?v=20261205120057"}}</script>
 </head>
 <body>
 
@@ -215,83 +215,80 @@
   </section>
 
   <!-- ═════════════ 4 · THE SYMPTOM ═════════════ -->
-  <!-- ═════════════ 4 · THE PROBLEM ═════════════ -->
-  <section class="slide sl" data-scene="none" data-title="Problem">
-    <div class="eyebrow heat in">04 · The problem</div>
-    <h2 class="in">Gen 1 SiC wouldn't run sensorless<br>at low speed</h2>
+  <!-- ═════════════ 4 · GEN 1 FAILED ═════════════ -->
+  <section class="slide sl" data-scene="none" data-title="Failure">
+    <div class="eyebrow heat in">04 · Where Gen 1 failed</div>
+    <h2 class="in">Gen 1 SiC couldn't run sensorless at low speed</h2>
     <div class="two in">
       <div>
-        <h4 class="lbl">What we saw</h4>
+        <h4 class="hl">What we saw</h4>
         <ul class="bul">
           <li><span class="tbd">Failure mode: didn't start / stuttered / lost lock below __ rpm</span></li>
-          <li><span class="tbd">Conditions: __ V bus, __ A, which motor</span></li>
+          <li><span class="tbd">Conditions: __ V bus, __ A</span></li>
           <li>Sensored control on the same hardware: <span class="tbd">fine?</span></li>
-          <li>Same motor and firmware on the IGBT inverter: <span class="tbd">ran sensorless?</span></li>
+        </ul>
+        <h4 class="hl">Ruled out first</h4>
+        <ul class="bul">
+          <li>Observer gains <span class="tbd">(what we tried)</span></li>
+          <li>Motor parameters <span class="tbd">(re-measured?)</span></li>
+          <li>Current-sense offsets and sample timing <span class="tbd">(what we tried)</span></li>
         </ul>
       </div>
       <div>
-        <h4 class="lbl">Why it mattered</h4>
+        <h4 class="hl">Why it mattered</h4>
         <ul class="bul">
-          <li>Sensorless removes the encoder and its wiring from four hub motors</li>
-          <li>Low speed is where the observer has the least signal to work with</li>
-          <li>A controller that only works sensored ties us to fragile sensors in the wheel</li>
+          <li>Four hub motors: sensorless removes an encoder and its wiring from every wheel</li>
+          <li>Low speed is where the observer has the least signal</li>
         </ul>
+        <div class="result"><b>The clue</b><span class="tbd">e.g. noisy current samples tied to the PWM edges, worse at higher bus voltage</span></div>
       </div>
     </div>
-    <aside class="notes">Start from what the car did. Gen 1 SiC Dual was hard to run sensorless at low speed. Fill in the exact failure mode and conditions. Then why it mattered for a four-hub-motor car.</aside>
+    <aside class="notes">Gen 1 SiC Dual failed at one job: running sensorless at low speed. Fill in exactly what it did. We first went after the firmware: observer gains, motor parameters, offsets and timing. None of it fixed it, and the clue pointed at the switching edges.</aside>
   </section>
 
-  <!-- ═════════════ 5 · FIRST SUSPECTS ═════════════ -->
-  <section class="slide sl" data-scene="none" data-title="Suspects">
-    <div class="eyebrow heat in">05 · Troubleshooting</div>
-    <h2 class="in">First suspects were firmware.<br>The clue pointed at the switching edges.</h2>
-    <div class="checks four">
-      <div class="check step" data-step="1"><i>1</i><div><b>Observer gains</b><span class="tbd">what we tried, what changed</span></div><em class="x">not it</em></div>
-      <div class="check step" data-step="2"><i>2</i><div><b>Motor parameters (R, L, flux)</b><span class="tbd">re-measured? result</span></div><em class="x">not it</em></div>
-      <div class="check step" data-step="3"><i>3</i><div><b>Current-sense offsets, sample timing</b><span class="tbd">what we tried</span></div><em class="x">not it</em></div>
-      <div class="check step" data-step="4"><i>4</i><div><b>The clue</b><span class="tbd">e.g. noisy current samples, worse at higher bus voltage, tied to PWM edges</span></div><em class="ok">hardware</em></div>
-    </div>
-    <div class="takeaway step" data-step="5">The algorithm wasn't the problem. Something about how this inverter <b>switches</b> was corrupting what the observer sees.</div>
-    <aside class="notes">Walk through what we tried before suspecting hardware. Fill in each with what actually happened. The clue is whatever pointed at the switching edges.</aside>
-  </section>
-
-  <!-- ═════════════ 6 · WHY SIC ═════════════ -->
-  <section class="slide sl" data-scene="none" data-title="Why SiC">
-    <div class="eyebrow in">06 · What changed</div>
-    <h2 class="in">Moving to discrete SiC made the switching loop our problem</h2>
+  <!-- ═════════════ 5 · WHY IT FAILED ═════════════ -->
+  <section class="slide sl" data-scene="none" data-title="Why it failed">
+    <div class="eyebrow in">05 · Why it failed</div>
+    <h2 class="in">Discrete SiC made the switching loop our problem</h2>
     <div class="two in">
       <div>
         <div class="bigeq">V<sub>overshoot</sub> ≈ L<sub>loop</sub> · di/dt</div>
-        <p class="para">Every nanohenry in the loop between the DC-link capacitor and the two FETs turns into overshoot and ringing at each edge. With IGBT modules the manufacturer designed that loop and the slow edges forgave it. With discrete SiC on our own board, the loop is ours.</p>
+        <p class="para">The loop from the DC-link capacitor through both FETs turns into overshoot and ringing at every edge. With IGBT modules the manufacturer owned that loop and slow edges forgave it. With discrete SiC on our own board, it was ours.</p>
       </div>
       <table class="cmp">
         <tr><th></th><th>IGBT module</th><th>Discrete SiC</th></tr>
         <tr><td>Turn-off di/dt</td><td>~1–3 A/ns</td><td class="hot">~2–10 A/ns</td></tr>
         <tr><td>dv/dt</td><td>~3–5 V/ns</td><td class="hot">~20–50 V/ns</td></tr>
-        <tr><td>Who owns the loop</td><td>Module, characterised in the datasheet</td><td class="hot">Our PCB</td></tr>
+        <tr><td>Who owns the loop</td><td>Module, characterised</td><td class="hot">Our PCB</td></tr>
       </table>
     </div>
-    <aside class="notes">Why this showed up now. With IGBT modules the loop is mostly inside the module and characterised; switching is slow enough that layout is forgiving. Discrete SiC switches several times faster, so the board loop dominates. We weren't prepared for that.</aside>
+    <div class="chain sm in">
+      <div><b>Large loop + fast edges</b><span>strong ringing after every edge</span></div><i>→</i>
+      <div><b>Coupling</b><span>common-mode transients into the isolated sense amplifiers, ground bounce</span></div><i>→</i>
+      <div><b>Corrupted samples</b><span>current and voltage the observer integrates</span></div><i>→</i>
+      <div class="hot"><b>Fails at low speed</b><span>back-EMF is only a few volts, so the errors win</span></div>
+    </div>
+    <aside class="notes">The mechanism. Moving from IGBT modules to discrete SiC made the switching loop ours, and edges got several times faster. Strong ringing couples into the isolated sense amplifiers; the observer integrates corrupted measurements; at low speed the back-EMF signal is tiny, so the errors dominate. This chain is the analysis; the ringing-frequency measurement would confirm it.</aside>
   </section>
 
-  <!-- ═════════════ 7 · THE LOOP ═════════════ -->
-  <section class="slide sl" data-scene="none" data-title="Loop">
-    <div class="eyebrow in">07 · Analysis</div>
-    <h2 class="in">I extracted the switching loop from our own layout: 74 nH</h2>
+  <!-- ═════════════ 6 · WHERE IT FELL SHORT ═════════════ -->
+  <section class="slide sl" data-scene="none" data-title="Shortfall">
+    <div class="eyebrow in">06 · Where the design fell short</div>
+    <h2 class="in">74 nH in the switching loop, extracted from our own layout</h2>
     <img class="fig in" src="img/loop_gen1.png" alt="Simulated high-frequency current flow on the Gen 1 power board, top and bottom copper">
     <div class="three in">
-      <div><b>17 nH</b><span>bulk DC-link capacitor C1 (TDK datasheet)</span></div>
+      <div><b>17 nH</b><span>the one bulk DC-link capacitor (TDK datasheet)</span></div>
       <div><b>57 nH</b><span>board copper + FET pair, extracted</span></div>
-      <div><b>Why</b><span>TS+ and TS− run side by side instead of stacked; one bulk capacitor far from the FETs; FETs in a line, so their TS+ and TS− ends are 38 mm apart</span></div>
+      <div><b>Shortfalls</b><span>TS+ and TS− side by side, not stacked · one bulk capacitor far from the FETs · FETs in a line, TS+ and TS− ends 38 mm apart</span></div>
     </div>
-    <p class="fine in">Best half-bridge shown. Method: nets traced from the Gerbers and netlist, partial-element (PEEC) solve of the 2-layer board, checked against the parallel-plate case.</p>
-    <aside class="notes">Arrows are the simulated high-frequency current. TS+ has to go around the TS− pour along the bottom edge and back up to the FETs, so the loop encloses a lot of area. 74 nH for the best half-bridge: 17 from the bulk cap, 57 from copper and the FET pair. I wrote the extraction from the Gerbers and netlist and validated it against a parallel-plate case.</aside>
+    <p class="fine in">Best half-bridge shown. Nets traced from the Gerbers and netlist; partial-element (PEEC) solve of the 2-layer board, checked against the parallel-plate case.</p>
+    <aside class="notes">I extracted the loop from our own Gerbers. Arrows are the simulated high-frequency current: TS+ detours around the TS− pour, so the loop encloses a lot of area. 74 nH for the best half-bridge.</aside>
   </section>
 
-  <!-- ═════════════ 8 · WHAT IT DOES ═════════════ -->
-  <section class="slide sl" data-scene="none" data-title="Switching">
-    <div class="eyebrow in">08 · Simulation</div>
-    <h2 class="in">What 74 nH does at every turn-off</h2>
+  <!-- ═════════════ 7 · CONSEQUENCE ═════════════ -->
+  <section class="slide sl" data-scene="none" data-title="Consequence">
+    <div class="eyebrow in">07 · What that did</div>
+    <h2 class="in">Every turn-off rings for about 100 ns</h2>
     <div class="two wide in">
       <img class="fig" src="img/dpt_gen1.png" alt="Simulated turn-off at 432 V and 504 V, 85 A">
       <div>
@@ -301,83 +298,75 @@
           <tr><td>504 V full charge</td><td class="hot">867 V · +72%</td></tr>
         </table>
         <ul class="bul">
-          <li>Ringing at <b>~40 MHz</b>, about 100 ns to settle after each edge</li>
+          <li>Ringing at <b>~40 MHz</b>, settling in about 100 ns</li>
           <li>85 A = peak of the 60 A rms phase current</li>
           <li>Gate drive 6.8 Ω on/off</li>
         </ul>
-        <p class="fine">SIMULATION (ngspice double-pulse test). FET model fitted to the datasheet; it reproduces the datasheet switching energies within ~15–25%.</p>
+        <p class="fine">SIMULATION (ngspice double-pulse test). FET model fitted to the datasheet; reproduces its switching energies within ~15–25%.</p>
       </div>
     </div>
-    <aside class="notes">Simulated double-pulse test with the extracted 74 nH. At full charge and the peak of our 60 A rms phase current the drain voltage overshoots by about 70 percent and rings at about 40 MHz for roughly 100 ns after every edge. These are simulation results; the model is calibrated against the datasheet switching energies.</aside>
+    <aside class="notes">Simulated double-pulse test with the extracted 74 nH: about 70 percent overshoot over the bus and about 40 MHz ringing for roughly 100 ns after every edge. That's the noise source in the mechanism on the previous slide.</aside>
   </section>
 
-  <!-- ═════════════ 9 · MECHANISM ═════════════ -->
-  <section class="slide sl" data-scene="none" data-title="Mechanism">
-    <div class="eyebrow in">09 · Connecting it back</div>
-    <h2 class="in">How ringing reaches the sensorless observer</h2>
-    <div class="chain in">
-      <div><b>Fast edges + 74 nH</b><span>~40 MHz ringing, tens of V/ns</span></div>
-      <i>→</i>
-      <div><b>Coupling</b><span>common-mode transients through the isolated current and voltage sense amplifiers; ground bounce</span></div>
-      <i>→</i>
-      <div><b>Corrupted samples</b><span>errors in the measured current and voltage the observer integrates</span></div>
-      <i>→</i>
-      <div class="hot"><b>Worst at low speed</b><span>back-EMF is only a few volts, so small errors swamp it</span></div>
-    </div>
-    <div class="takeaway step" data-step="1"><b>Hypothesis, not yet measured.</b> Test: scope the sense-amplifier output at the ADC pin with the PWM edges overlaid, old board vs new.</div>
-    <aside class="notes">The proposed mechanism. Fast edges plus a big loop give strong ringing; that couples into the isolated sense amplifiers and ground; the observer integrates corrupted current and voltage; and at low speed the back-EMF it is trying to estimate is tiny, so the error wins. I'm clear that this is the analysis, not a measurement yet, and here's the test that would confirm it.</aside>
+  <!-- ═════════════ 8 · WHY WE BUILT IT THIS WAY ═════════════ -->
+  <section class="slide sl" data-scene="none" data-title="Original choices">
+    <div class="eyebrow in">08 · Why we built it this way</div>
+    <h2 class="in">Each choice made sense at the time</h2>
+    <table class="cmp dec in">
+      <tr><th>Decision</th><th>Why we made it</th><th>What it cost us</th></tr>
+      <tr><td>2-layer, 2 mm board</td><td><span class="tbd">cost and turnaround on a first SiC design?</span></td><td>No stacked TS+/TS− pair: 2.5 nH per square instead of ~0.2</td></tr>
+      <tr><td>One bulk film capacitor, no local decoupling</td><td><span class="tbd">packaging under the driver's legs, simplicity?</span></td><td>17 nH of capacitor ESL plus a long path, in every loop</td></tr>
+      <tr><td>Discrete FETs in a line on the underside</td><td><span class="tbd">top-side cooling onto one cold plate?</span></td><td>TS+ and TS− terminals 38 mm apart</td></tr>
+      <tr><td>Carried over IGBT-era layout habits</td><td><span class="tbd">first SiC design, Feb–Mar design window</span></td><td>Didn't budget the loop for SiC edge rates</td></tr>
+    </table>
+    <aside class="notes">Be honest about the trade-offs. Fill in the real reasons for each decision. The common thread: we designed a SiC inverter with IGBT-era assumptions about the switching loop.</aside>
   </section>
 
-  <!-- ═════════════ 10 · GEN 2 ═════════════ -->
+  <!-- ═════════════ 9 · GEN 2 ═════════════ -->
   <section class="slide sl" data-scene="none" data-title="Gen 2 fix">
-    <div class="eyebrow in">10 · The fix</div>
-    <h2 class="in">Gen 2 SiC cuts the loop about 20×</h2>
+    <div class="eyebrow in">09 · How we fixed it on Gen 2</div>
+    <h2 class="in">What I learned, and what we changed</h2>
     <div class="two in">
       <img class="fig" src="img/loop_compare.png" alt="Loop inductance Gen 1 vs Gen 2">
       <div>
-        <ul class="bul">
-          <li><b>Stacked plane pairs:</b> TS− / TS+ on adjacent inner layers, 0.15 mm apart</li>
-          <li><b>16 CeraLink capacitors</b> right at the half-bridges instead of one bulk cap far away</li>
-          <li><b>Dual-MOSFET package</b> with DC+ and source pins side by side</li>
-          <li><b>Low-side shunt</b> placed at the source pins</li>
-        </ul>
-        <div class="result"><b>Result</b><span>Sensorless was much easier on the new hardware <span class="tbd">(specifics: start-up speed, conditions)</span></span></div>
+        <table class="cmp">
+          <tr><th>Lesson</th><th>Gen 2 change</th></tr>
+          <tr><td>Stack TS+ over TS−</td><td>6 layers, TS−/TS+ inner pairs 0.15 mm apart</td></tr>
+          <tr><td>Decouple at the switch</td><td>16 CeraLinks right at the half-bridges</td></tr>
+          <tr><td>Put DC+ next to DC−</td><td>Dual-MOSFET package, DC+ and source pins side by side; shunt at the source</td></tr>
+        </table>
+        <div class="result"><b>Result</b><span>Loop ~74 nH → ~3–6 nH. Sensorless much easier <span class="tbd">(specifics)</span></span></div>
       </div>
     </div>
-    <p class="fine in">Gen 2 board + capacitors: plane-pair model with the real stack-up (≈0.35 nH). Vias, shunt and package are estimates; the package's internal inductance isn't in the datasheet.</p>
-    <aside class="notes">What changed in Gen 2, designed by my mentee and the HV lead with my review. Stacked plane pairs 0.15 mm apart, local CeraLinks, a dual-MOSFET package with the DC pins next to each other, and the shunt right at the source. The loop drops from 74 nH to a few nH. And sensorless became much easier, which is consistent with the hypothesis.</aside>
+    <p class="fine in">Gen 2 board + capacitors: plane-pair model with the real stack-up (≈0.35 nH). Vias, shunt and package are estimates; the package's internal inductance isn't in the datasheet. Designed by my mentee and the HV lead, with my architecture and review.</p>
+    <aside class="notes">Each Gen 1 shortfall maps to a Gen 2 change. Stacked planes, local CeraLinks, a package with the DC pins together. The loop drops about 20 times, and sensorless became much easier on the new hardware.</aside>
   </section>
 
-  <!-- ═════════════ 11 · VALIDATION ═════════════ -->
+  <!-- ═════════════ 10 · VALIDATION ═════════════ -->
   <section class="slide sl" data-scene="none" data-title="Validation">
-    <div class="eyebrow in">11 · Validation and lessons</div>
-    <h2 class="in">What's measured, what's simulated, and how I'd close the gap</h2>
+    <div class="eyebrow in">10 · Closing the loop</div>
+    <h2 class="in">What's measured, what's simulated, what's next</h2>
     <div class="two in">
+      <table class="cmp">
+        <tr><td>Gen 1 sensorless failure; Gen 2 much easier</td><td>Observed</td></tr>
+        <tr><td>Loop 74 nH → few nH</td><td>Extracted from layout</td></tr>
+        <tr><td>Overshoot and ~40 MHz ringing</td><td>Simulated</td></tr>
+        <tr><td>Ringing corrupts the sense channels</td><td class="hot">Hypothesis</td></tr>
+      </table>
       <div>
-        <h4 class="lbl">Status</h4>
-        <table class="cmp">
-          <tr><td>Sensorless much easier on Gen 2</td><td>Observed</td></tr>
-          <tr><td>Loop inductance 74 nH → few nH</td><td>Extracted from layout</td></tr>
-          <tr><td>Overshoot and ~40 MHz ringing</td><td>Simulated</td></tr>
-          <tr><td>Ringing corrupts the sense channels</td><td class="hot">Hypothesis</td></tr>
-        </table>
-      </div>
-      <div>
-        <h4 class="lbl">Next</h4>
         <ul class="bul">
-          <li><b>Ringing frequency</b> on a scope: ~40 MHz on Gen 1 confirms the 74 nH directly</li>
-          <li><b>Double-pulse test</b> on the bench against the simulation</li>
+          <li><b>Ringing frequency</b> on a scope: ~40 MHz on Gen 1 confirms the 74 nH</li>
           <li><b>Sense output at the ADC pin</b> with PWM edges, Gen 1 vs Gen 2</li>
+          <li><b>Double-pulse test</b> against the simulation</li>
         </ul>
-        <h4 class="lbl">Lesson</h4>
-        <p class="para">With wide-bandgap devices, the switching loop is a design requirement from day one: budget it, extract it, and keep the sensing away from it.</p>
+        <p class="para">Lesson: with wide-bandgap devices the switching loop is a requirement from day one. Budget it, extract it, keep the sensing away from it.</p>
       </div>
     </div>
-    <aside class="notes">Be explicit about evidence levels. The cheapest confirmation is the ringing frequency, since it follows directly from the loop inductance and the FET capacitance. The lesson I took: treat the switching loop as a requirement when moving to SiC.</aside>
+    <aside class="notes">Be explicit about evidence levels, and name the cheapest confirmation: the ringing frequency.</aside>
   </section>
 
   <section class="slide next" data-scene="none" data-title="Ongoing">
-    <div class="eyebrow in">12 · What I'm working on now</div>
+    <div class="eyebrow in">11 · What I'm working on now</div>
     <h2 class="in">Still open: making a $900 motor work</h2>
     <p class="sub in">The team runs a different motor next season. I'm continuing this myself: simulating options now, cutting parts and bench testing in January.</p>
 
@@ -553,6 +542,6 @@
 <div id="notes"></div>
 <div id="loader"><div class="ring"></div><span>loading CAD…</span></div>
 
-<script type="module" src="js/main.js?v=20261205115821"></script>
+<script type="module" src="js/main.js?v=20261205120057"></script>
 </body>
 </html>
