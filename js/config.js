@@ -13,7 +13,9 @@ export const GENERATIONS = [
     car: 'NFR25',
     color: '#7fb2e5',
     model: 'models/gen1_igbt.glb',
-    // Full packaged assembly (_Inverter_Assembly_NFR25 from the NFR25 CAD repo).
+    // Internals of _Inverter_Assembly_NFR25 (NFR25 CAD repo): boards, cold plate, DC link cap, current sensors.
+    // Enclosure walls, glands and hardware left out (KEEP filter in tools/step2glb.py).
+    note: 'no enclosure',
     dims: null,
   },
   {

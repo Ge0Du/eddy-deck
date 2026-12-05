@@ -43,12 +43,32 @@ def color_of(shape):
 from OCP.TopoDS import TopoDS_Compound
 from OCP.BRep import BRep_Builder
 b = BRep_Builder(); comp = TopoDS_Compound(); b.MakeCompound(comp)
+import os, re, json
+from OCP.TDataStd import TDataStd_Name
+from OCP.TopLoc import TopLoc_Location
+def nm(l):
+    a = TDataStd_Name(); return a.Get().ToExtString() if l.FindAttribute(TDataStd_Name.GetID_s(), a) else ''
+KEEP = re.compile(os.environ['KEEP']) if os.environ.get('KEEP') else None   # regex on top-level component names
+RECOL = json.loads(os.environ.get('RECOLOR', '[]'))                          # [[regex, [r,g,b]], ...]
+override = {}  # solid TShape -> colour
 it = TDF_ChildIterator(st.BaseLabel(), False)
 while it.More():
-    lab = it.Value()
-    if st.IsFree_s(lab) and st.IsShape_s(lab):
-        b.Add(comp, st.GetShape_s(lab))
-    it.Next()
+    lab = it.Value(); it.Next()
+    if not (st.IsFree_s(lab) and st.IsShape_s(lab)): continue
+    if not KEEP: b.Add(comp, st.GetShape_s(lab)); continue
+    ci = TDF_ChildIterator(lab, False)
+    while ci.More():
+        c = ci.Value(); ci.Next()
+        if not st.IsComponent_s(c): continue
+        ref = TDF_Label(); st.GetReferredShape_s(c, ref); name = nm(ref)
+        if not KEEP.search(name): continue
+        sh = st.GetShape_s(ref).Moved(st.GetLocation_s(c))
+        for rx, col in RECOL:
+            if re.search(rx, name):
+                e = TopExp_Explorer(sh, TopAbs_SOLID)
+                while e.More(): override[len(override)] = (e.Current(), tuple(col)); e.Next()
+                break
+        b.Add(comp, sh)
 
 box = Bnd_Box(); BRepBndLib.Add_s(comp, box)
 p0, p1 = box.CornerMin(), box.CornerMax(); x0, y0, z0, x1, y1, z1 = p0.X(), p0.Y(), p0.Z(), p1.X(), p1.Y(), p1.Z()
@@ -81,10 +101,11 @@ while exp.More():
 targets = solids if solids else [comp]
 for s in targets:
     scol = color_of(s)
+    oc = next((c for (so, c) in override.values() if so.IsSame(s)), None)
     fe = TopExp_Explorer(s, TopAbs_FACE)
     while fe.More():
         f = TopoDS.Face(fe.Current())
-        col = color_of(f) or scol or (0.62, 0.64, 0.68)
+        col = oc or color_of(f) or scol or (0.62, 0.64, 0.68)
         col = tuple(round(x, 2) for x in col)
         add_face(f, col); seen_faces += 1; fe.Next()
 
