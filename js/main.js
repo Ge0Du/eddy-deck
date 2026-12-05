@@ -96,6 +96,7 @@ function render(prevIndex) {
 
 function go(i, st = 0) {
   const prev = cur;
+  if (i !== cur) stage.resetView(); // each slide starts from its own camera
   cur = Math.max(0, Math.min(slides.length - 1, i));
   step = Math.max(0, Math.min(st, maxStep(slides[cur])));
   render(prev);
@@ -106,25 +107,34 @@ const prev = () => (step > 0 ? go(cur, step - 1) : go(cur - 1, maxStep(slides[Ma
 addEventListener('keydown', (e) => {
   if (e.metaKey || e.ctrlKey || e.altKey) return;
   const k = e.key;
-  if (['ArrowRight', 'ArrowDown', 'PageDown', ' ', 'Enter'].includes(k)) { e.preventDefault(); next(); }
-  else if (['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'].includes(k)) { e.preventDefault(); prev(); }
+  if (['ArrowRight', 'PageDown'].includes(k)) { e.preventDefault(); next(); } // PageUp/Down: presentation clickers
+  else if (['ArrowLeft', 'PageUp'].includes(k)) { e.preventDefault(); prev(); }
   else if (k === 'Home') go(0);
   else if (k === 'End') go(slides.length - 1);
   else if (k === 'n' || k === 'N') document.body.classList.toggle('show-notes');
   else if (k === 'c' || k === 'C') document.body.classList.toggle('clean');
   else if (k === 'f' || k === 'F') (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen());
 });
-addEventListener('click', (e) => {
-  if (e.target.closest('input,select,button,a,label')) return;
-  (e.clientX < innerWidth * 0.2 ? prev : next)();
+// Mouse: drag to orbit the 3D, scroll to zoom, double-click to reset. Slides only change from the keyboard.
+let drag = null;
+const onUI = (e) => e.target.closest('input,select,button,a,label');
+addEventListener('pointerdown', (e) => {
+  if (e.button !== 0 || onUI(e) || !document.body.classList.contains('scene-on')) return;
+  drag = { x: e.clientX, y: e.clientY, id: e.pointerId };
+  document.body.classList.add('dragging');
 });
-let tx = null;
-addEventListener('touchstart', (e) => { tx = e.touches[0].clientX; }, { passive: true });
-addEventListener('touchend', (e) => {
-  if (tx === null) return;
-  const dx = e.changedTouches[0].clientX - tx; tx = null;
-  if (Math.abs(dx) > 50) (dx < 0 ? next : prev)();
+addEventListener('pointermove', (e) => {
+  if (!drag || e.pointerId !== drag.id) return;
+  stage.orbitBy((e.clientX - drag.x) / innerWidth, (e.clientY - drag.y) / innerHeight);
+  drag.x = e.clientX; drag.y = e.clientY;
 });
+const endDrag = () => { drag = null; document.body.classList.remove('dragging'); };
+addEventListener('pointerup', endDrag); addEventListener('pointercancel', endDrag);
+addEventListener('wheel', (e) => {
+  if (!document.body.classList.contains('scene-on') || onUI(e)) return;
+  e.preventDefault(); stage.zoomBy(e.deltaY);
+}, { passive: false });
+addEventListener('dblclick', (e) => { if (!onUI(e)) stage.resetView(); });
 
 // start from hash (#4 or #4.2), and follow later hash changes
 function fromHash() {

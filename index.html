@@ -6,8 +6,8 @@
 <title>Eddy Currents in the Scatter Shield · NFR Inverter Team</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="css/style.css?v=20261204201047">
-<script type="importmap">{"imports": {"three": "./vendor/three.module.min.js?v=20261204201047", "./js/boards.js": "./js/boards.js?v=20261204201047", "./js/config.js": "./js/config.js?v=20261204201047", "./js/main.js": "./js/main.js?v=20261204201047", "./js/scene.js": "./js/scene.js?v=20261204201047", "./js/viz.js": "./js/viz.js?v=20261204201047", "./vendor/addons/BufferGeometryUtils.js": "./vendor/addons/BufferGeometryUtils.js?v=20261204201047", "./vendor/addons/GLTFLoader.js": "./vendor/addons/GLTFLoader.js?v=20261204201047", "./vendor/addons/OrbitControls.js": "./vendor/addons/OrbitControls.js?v=20261204201047", "./vendor/addons/RoomEnvironment.js": "./vendor/addons/RoomEnvironment.js?v=20261204201047", "./vendor/addons/meshopt_decoder.module.js": "./vendor/addons/meshopt_decoder.module.js?v=20261204201047"}}</script>
+<link rel="stylesheet" href="css/style.css?v=20261204202255">
+<script type="importmap">{"imports": {"three": "./vendor/three.module.min.js?v=20261204202255", "./js/boards.js": "./js/boards.js?v=20261204202255", "./js/config.js": "./js/config.js?v=20261204202255", "./js/main.js": "./js/main.js?v=20261204202255", "./js/scene.js": "./js/scene.js?v=20261204202255", "./js/viz.js": "./js/viz.js?v=20261204202255", "./vendor/addons/BufferGeometryUtils.js": "./vendor/addons/BufferGeometryUtils.js?v=20261204202255", "./vendor/addons/GLTFLoader.js": "./vendor/addons/GLTFLoader.js?v=20261204202255", "./vendor/addons/OrbitControls.js": "./vendor/addons/OrbitControls.js?v=20261204202255", "./vendor/addons/RoomEnvironment.js": "./vendor/addons/RoomEnvironment.js?v=20261204202255", "./vendor/addons/meshopt_decoder.module.js": "./vendor/addons/meshopt_decoder.module.js?v=20261204202255"}}</script>
 </head>
 <body>
 
@@ -22,7 +22,7 @@
     <div class="tag in">Tesla panel · prep</div>
     <h1 class="in">Inverter eddy-current<br>investigation</h1>
     <div class="byline in"><span>Du</span><span class="dot"></span><span>Northwestern Formula Racing</span><span class="dot"></span><span>Dec 2026</span></div>
-    <div class="hint in">→ / space to advance · N for notes</div>
+    <div class="hint in">← → change slides · drag to rotate the 3D · scroll to zoom · N for notes</div>
     <aside class="notes">
       Intro: who I am and the inverter team, then the problem we are going to walk through.
     </aside>
@@ -164,7 +164,7 @@
   <section class="slide dive" data-scene="power-board" data-title="Power board">
     <div class="eyebrow in">03a · Power board</div>
     <h2 class="in">Two SiC bridges, one DC link</h2>
-    <p class="sub in">215 × 113 mm · both motor channels · click through each block</p>
+    <p class="sub in">215 × 113 mm · both motor channels · → through each block · drag to rotate</p>
     <ol class="blks in">
       <li class="blk" data-step="1"><b>SiC half-bridges</b><span>12 × ST SCT011HU75G3AG (750 V), six per motor. Separate Kelvin source pin keeps load current out of the gate loop. Mounted on the underside.</span></li>
       <li class="blk" data-step="2"><b>Phase current shunts</b><span>4-terminal Kelvin shunt in each phase output (U, V, W), read by an isolated AMC1302 on the driver board.</span></li>
@@ -179,7 +179,7 @@
   <section class="slide dive" data-scene="driver-board" data-title="Driver board">
     <div class="eyebrow in">03b · Gate driver board</div>
     <h2 class="in">Where the isolation barrier lives</h2>
-    <p class="sub in">70 × 92 mm · one per motor · click through each block</p>
+    <p class="sub in">70 × 92 mm · one per motor · → through each block · drag to rotate</p>
     <ol class="blks in">
       <li class="blk" data-step="1"><b>High-side gate drivers</b><span>3 × Infineon 1ED3491 with DESAT and an external Miller-clamp FET. Each has its own isolated Murata MGJ2 supply: 12 V → +15 / −5 V, floating on its phase node.</span></li>
       <li class="blk" data-step="2"><b>Low-side gate drivers</b><span>3 × 1ED3491 sharing one MGJ2 supply, since all three low-side sources sit at TS−.</span></li>
@@ -194,7 +194,7 @@
   <section class="slide dive" data-scene="control-board" data-title="Control board">
     <div class="eyebrow in">03c · Control board</div>
     <h2 class="in">Motor control on a Cortex-M4</h2>
-    <p class="sub in">70 × 64 mm · one per motor · click through each block</p>
+    <p class="sub in">70 × 64 mm · one per motor · → through each block · drag to rotate</p>
     <ol class="blks in">
       <li class="blk" data-step="1"><b>MCU</b><span>STM32F405RGT6: six PWM outputs to the drivers, ADC for the sensed currents and voltages, 8 MHz crystal, SWD for debug.</span></li>
       <li class="blk" data-step="2"><b>Resolver interface</b><span>AD2S1205 resolver-to-digital converter for rotor angle and speed, with an AD8397 driving the excitation from 12 V.</span></li>
@@ -352,6 +352,6 @@
 <div id="notes"></div>
 <div id="loader"><div class="ring"></div><span>loading CAD…</span></div>
 
-<script type="module" src="js/main.js?v=20261204201047"></script>
+<script type="module" src="js/main.js?v=20261204202255"></script>
 </body>
 </html>

@@ -339,3 +339,5 @@ body[data-slide="Cover"] #glow { opacity: 1; }
 #labels .stack-lbl { transform: translate(0, -50%) scale(var(--s, 1)); transform-origin: 0 50%; }
 .stack-lbl .n { font-size: 16px; }
 .stack-lbl::after { display: none; }
+body.scene-on { cursor: grab; }
+body.dragging, body.dragging * { cursor: grabbing !important; user-select: none; }

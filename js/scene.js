@@ -58,11 +58,21 @@ export class Stage {
 
     this.car = new THREE.Group(); this.car.visible = false; this.scene.add(this.car);
     this.boards = new Boards(this);
+    // mouse orbit on top of each slide's own camera move
+    this.user = { yaw: 0, pitch: 0, zoom: 1 };
+    this.userNow = { yaw: 0, pitch: 0, zoom: 1 };
     this.carOpacity = 0;
 
     this.resize(innerWidth, innerHeight);
     this.loop();
   }
+
+  orbitBy(dx, dy) {
+    this.user.yaw -= dx * Math.PI * 1.6;
+    this.user.pitch = Math.max(-1.1, Math.min(1.1, this.user.pitch - dy * Math.PI));
+  }
+  zoomBy(delta) { this.user.zoom = Math.max(0.35, Math.min(2.5, this.user.zoom * Math.exp(delta * 0.0012))); }
+  resetView() { this.user.yaw = 0; this.user.pitch = 0; this.user.zoom = 1; }
 
   // w, h: size of the stage rectangle the canvas is fitted to (see fitStage in main.js)
   resize(w, h) {
@@ -365,8 +375,16 @@ export class Stage {
     const kCam = this.state === 'car' ? 2.6 : 4;
     this.camNow.pos.lerp(this.cam.pos, 1 - Math.exp(-kCam * dt));
     this.camNow.look.lerp(this.cam.look, 1 - Math.exp(-kCam * dt));
-    this.camera.position.copy(this.camNow.pos);
-    this.camera.lookAt(this.camNow.look);
+    // apply the mouse orbit: rotate the camera around its look target, then scale the distance
+    for (const k of ['yaw', 'pitch', 'zoom']) this.userNow[k] = damp(this.userNow[k], this.user[k], 10, dt);
+    const look = this.camNow.look, off = this.camNow.pos.clone().sub(look);
+    off.applyAxisAngle(new THREE.Vector3(0, 1, 0), this.userNow.yaw);
+    const right = new THREE.Vector3().crossVectors(off, new THREE.Vector3(0, 1, 0)).normalize();
+    const pitched = off.clone().applyAxisAngle(right, this.userNow.pitch);
+    if (Math.abs(pitched.clone().normalize().y) < 0.985) off.copy(pitched);
+    off.multiplyScalar(this.userNow.zoom);
+    this.camera.position.copy(look).add(off);
+    this.camera.lookAt(look);
     // shift the car to the right of the title/legend
     this.offX = damp(this.offX || 0, this.state === 'car' ? -this.w * 0.13 : (this.boards.shift || 0) * this.w, 4, dt);
     if (Math.abs(this.offX) > 0.5) this.camera.setViewOffset(this.w, this.h, this.offX, 0, this.w, this.h);
