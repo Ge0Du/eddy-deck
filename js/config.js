@@ -15,7 +15,6 @@ export const GENERATIONS = [
     model: 'models/gen1_igbt.glb',
     // Internals of _Inverter_Assembly_NFR25 (NFR25 CAD repo): boards, cold plate, DC link cap, current sensors.
     // Enclosure walls, glands and hardware left out (KEEP filter in tools/step2glb.py).
-    note: 'no enclosure',
     dims: null,
   },
   {
@@ -25,7 +24,7 @@ export const GENERATIONS = [
     years: 'Sep – Nov 2025',
     car: 'NFR26',
     color: '#4c8fe0',
-    model: 'models/gen2_igbt.glb', // Rear Inverter Enclosure Assembly (NFR26)
+    model: 'models/gen2_igbt.glb', // boards (Gen2_iGBT.step) on the cold plate + fittings from Rear Inverter Enclosure Assembly
     dims: null,
   },
   {
@@ -35,7 +34,7 @@ export const GENERATIONS = [
     years: 'Feb – Jun 2026',
     car: 'NFR26',
     color: '#b89cff',
-    model: 'models/gen1_sic_dual.glb', // front inverter assembly (NFR26)
+    model: 'models/gen1_sic_dual.glb', // board stack (Gen1_SiC_Dual.step) on the cold plate + fittings from lance FI assem
     dims: null,
   },
   {
