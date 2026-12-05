@@ -1,9 +1,9 @@
 <!doctype html><html><body style="margin:0;background:transparent">
-<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+<script type="importmap">{"imports":{"three":"../vendor/three.module.min.js"}}</script>
 <script type="module">
 import * as THREE from 'three';
-import {GLTFLoader} from './vendor/addons/GLTFLoader.js';
-import {RoomEnvironment} from './vendor/addons/RoomEnvironment.js';
+import {GLTFLoader} from '../vendor/addons/GLTFLoader.js';
+import {RoomEnvironment} from '../vendor/addons/RoomEnvironment.js';
 const q=new URLSearchParams(location.search); const f=q.get('f');
 const W=900,H=700; const r=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true}); r.setSize(W,H); r.setClearColor(0,0); document.body.appendChild(r.domElement);
 r.toneMapping=THREE.ACESFilmicToneMapping; r.outputColorSpace=THREE.SRGBColorSpace;
