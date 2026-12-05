@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Eddy Currents in the Scatter Shield · NFR Inverter Team</title>
+<title>Why Gen 1 SiC Couldn't Run Sensorless · Du</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Roboto+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="css/style.css?v=20261205151454">
-<script type="importmap">{"imports": {"three": "./vendor/three.module.min.js?v=20261205151454", "./js/boards.js": "./js/boards.js?v=20261205151454", "./js/config.js": "./js/config.js?v=20261205151454", "./js/main.js": "./js/main.js?v=20261205151454", "./js/scene.js": "./js/scene.js?v=20261205151454", "./js/viz.js": "./js/viz.js?v=20261205151454", "./vendor/addons/BufferGeometryUtils.js": "./vendor/addons/BufferGeometryUtils.js?v=20261205151454", "./vendor/addons/GLTFLoader.js": "./vendor/addons/GLTFLoader.js?v=20261205151454", "./vendor/addons/OrbitControls.js": "./vendor/addons/OrbitControls.js?v=20261205151454", "./vendor/addons/RoomEnvironment.js": "./vendor/addons/RoomEnvironment.js?v=20261205151454", "./vendor/addons/meshopt_decoder.module.js": "./vendor/addons/meshopt_decoder.module.js?v=20261205151454"}}</script>
+<link rel="stylesheet" href="css/style.css?v=20261205151648">
+<script type="importmap">{"imports": {"three": "./vendor/three.module.min.js?v=20261205151648", "./js/boards.js": "./js/boards.js?v=20261205151648", "./js/config.js": "./js/config.js?v=20261205151648", "./js/main.js": "./js/main.js?v=20261205151648", "./js/scene.js": "./js/scene.js?v=20261205151648", "./js/viz.js": "./js/viz.js?v=20261205151648", "./vendor/addons/BufferGeometryUtils.js": "./vendor/addons/BufferGeometryUtils.js?v=20261205151648", "./vendor/addons/GLTFLoader.js": "./vendor/addons/GLTFLoader.js?v=20261205151648", "./vendor/addons/OrbitControls.js": "./vendor/addons/OrbitControls.js?v=20261205151648", "./vendor/addons/RoomEnvironment.js": "./vendor/addons/RoomEnvironment.js?v=20261205151648", "./vendor/addons/meshopt_decoder.module.js": "./vendor/addons/meshopt_decoder.module.js?v=20261205151648"}}</script>
 </head>
 <body>
 
@@ -20,7 +20,7 @@
   <!-- ═════════════ 0 · COVER ═════════════ -->
   <section class="slide cover" data-scene="none" data-title="Cover">
     <div class="tag in">Tesla panel · prep</div>
-    <h1 class="in">Inverter eddy-current<br>investigation</h1>
+    <h1 class="in">Why our first SiC inverter<br>couldn't run sensorless</h1>
     <div class="byline in"><span>Du</span><span class="dot"></span><span>Northwestern Formula Racing</span><span class="dot"></span><span>Dec 2026</span></div>
     <div class="hint in">← → change slides · drag to rotate the 3D · scroll to zoom · N for notes</div>
     <aside class="notes">
@@ -158,7 +158,7 @@
 
       <div class="card pwr">
         <header><b>Power board</b><em>shared</em></header>
-        <div class="chips hv"><span>2 × 3-phase bridge</span><span>12 × SCT011HU75G3AG (750 V SiC)</span><span>Kelvin shunts</span><span>DC link</span></div>
+        <div class="chips hv"><span>2 × 3-phase bridge</span><span>12 × SCT011HU75G3AG SiC</span><span>Kelvin shunts</span><span>DC link</span></div>
       </div>
 
       <div class="out"><span>→ front-left hub motor</span><span>→ front-right hub motor</span></div>
@@ -175,7 +175,7 @@
     <h2 class="in">Two SiC bridges, one DC link</h2>
     <p class="sub in">215 × 113 mm · both motor channels · → through each block · drag to rotate</p>
     <ol class="blks in">
-      <li class="blk" data-step="1"><b>SiC half-bridges</b><span>12 × ST SCT011HU75G3AG (750 V), six per motor. Separate Kelvin source pin keeps load current out of the gate loop. Mounted on the underside.</span></li>
+      <li class="blk" data-step="1"><b>SiC half-bridges</b><span>12 × ST SCT011HU75G3AG, six per motor. Separate Kelvin source pin keeps load current out of the gate loop. Mounted on the underside.</span></li>
       <li class="blk" data-step="2"><b>Phase current shunts</b><span>4-terminal Kelvin shunt in each phase output (U, V, W), read by an isolated AMC1302 on the driver board.</span></li>
       <li class="blk" data-step="3"><b>Voltage sense dividers</b><span>3 × 1 MΩ + 10 kΩ (≈ 301 : 1) on the DC bus and each phase, into an isolated AMC1311.</span></li>
       <li class="blk" data-step="4"><b>Desaturation and gate pull-downs</b><span>S1M diode + 11 kΩ from each drain to the driver’s DESAT pin for short-circuit detection; 10 kΩ gate pull-down holds each FET off unpowered.</span></li>
@@ -458,7 +458,6 @@
   <section class="slide sl thanks" data-scene="none" data-title="Thanks">
     <div class="eyebrow in">Thank you</div>
     <h2 class="in">Questions?</h2>
-    <p class="sub in">Backup slides follow: the motor shield eddy-current analysis.</p>
     <aside class="notes">Open for questions. Backup slides cover the motor-shield eddy-current derivation.</aside>
   </section>
 
@@ -601,6 +600,6 @@
 <div id="notes"></div>
 <div id="loader"><div class="ring"></div><span>loading CAD…</span></div>
 
-<script type="module" src="js/main.js?v=20261205151454"></script>
+<script type="module" src="js/main.js?v=20261205151648"></script>
 </body>
 </html>
