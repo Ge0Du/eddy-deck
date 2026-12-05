@@ -469,3 +469,9 @@ h2 { font-weight: 500; letter-spacing: -.02em; }
 .vids .tall video { aspect-ratio: 9/16; } .vids .wide video { aspect-ratio: 16/9; height: auto; width: 440px; }
 .vids figcaption { margin-top: 10px; font-size: 15px; color: var(--mute); line-height: 1.35; }
 .vids figcaption b { display:block; color:#fff; font-weight:500; font-size: 16px; }
+
+.two.vidrow { grid-template-columns: 1fr auto; align-items: start; }
+.vid1 { margin: 0; } .vid1 video { display:block; height: 520px; aspect-ratio: 9/16; background:#000; border-radius: 4px; }
+.vid1 figcaption { margin-top: 10px; font-size: 15px; color: var(--mute); }
+.vid1 figcaption b { display:block; color:#fff; font-weight:500; font-size:16px; }
+.slide .vids + .result { margin-top: 26px; }
