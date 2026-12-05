@@ -3,7 +3,7 @@ Usage: mount_plate.py boards.glb plate.glb fittings.glb out.glb cx cy ztop
 The plate is turned so its thin axis is vertical and its long axis is along X, fittings pointing down,
 then centred under (cx, cy) with its top face at ztop."""
 import sys, numpy as np, trimesh
-bp, pp, fp, out = sys.argv[1:5]; cx, cy, zt = map(float, sys.argv[5:8])
+bp, pp, fp, out = sys.argv[1:5]; cx, cy, zt = map(float, sys.argv[5:8])  # add --fittings to keep the coolant fittings
 B = trimesh.load(bp); P = trimesh.load(pp); F = trimesh.load(fp)
 pm = P.to_geometry() if hasattr(P, 'to_geometry') else P.dump(concatenate=True)
 ext = pm.bounds[1] - pm.bounds[0]; order = np.argsort(ext)  # thin, mid, long
@@ -20,7 +20,7 @@ top = trimesh.transform_points(pm.vertices, M)[:, 2].max()
 ctr = trimesh.transform_points(pm.vertices, M)[:, :2]; ctr = (ctr.min(0) + ctr.max(0)) / 2
 S = np.eye(4); S[:3, 3] = [cx - ctr[0], cy - ctr[1], zt - top]; M = S @ M
 scene = B if isinstance(B, trimesh.Scene) else trimesh.Scene(B)
-for tag, src in (('plate', P), ('fit', F)):
+for tag, src in (('plate', P),) + ((('fit', F),) if '--fittings' in sys.argv else ()):
     for name, g in (src.geometry.items() if isinstance(src, trimesh.Scene) else [('m', src)]):
         g = g.copy(); g.apply_transform(M)
         if tag == 'plate':  # aluminium plate, a touch darker than the default part grey so it reads as a separate piece

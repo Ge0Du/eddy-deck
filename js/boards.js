@@ -21,7 +21,7 @@ const STACK_LAYERS = [
 ];
 
 const PCB = new THREE.Color(0x1d4d3a), PART = new THREE.Color(0xb9bfca);
-const ACCENT = new THREE.Color(0xa78bfa);
+const ACCENT = new THREE.Color(0xe31937);
 
 // Gerber-rendered surface (mask, copper, silkscreen) laid on the top and bottom of a board.
 // bb: the board's STEP bounding box {min, max}; the Gerber outline matches it, same orientation.
@@ -136,7 +136,7 @@ export class Boards {
     // highlight boxes (drawn on top, so bottom-side parts show through the board)
     this.hl = new THREE.Group(); this.root.add(this.hl);
     this.hlMatFill = new THREE.MeshBasicMaterial({ color: ACCENT, transparent: true, opacity: 0, depthTest: false });
-    this.hlMatLine = new THREE.LineBasicMaterial({ color: 0xd9ccff, transparent: true, opacity: 0, depthTest: false });
+    this.hlMatLine = new THREE.LineBasicMaterial({ color: 0xff8a99, transparent: true, opacity: 0, depthTest: false });
     this.hlOp = 0;
 
     this.ready = true;

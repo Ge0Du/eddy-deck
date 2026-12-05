@@ -31,15 +31,15 @@ export class Stage {
     this.scene.environmentIntensity = 0.35;
 
     // key light from upper left casts the shadows; fill and rim keep the dark side readable
-    const key = this.key = new THREE.DirectionalLight(0xfff4e8, 3.2);
+    const key = this.key = new THREE.DirectionalLight(0xffffff, 3.2);
     key.position.set(-500, 1100, 700);
     key.castShadow = true;
     key.shadow.mapSize.set(2048, 2048);
     Object.assign(key.shadow.camera, { left: -900, right: 900, top: 600, bottom: -600, near: 10, far: 4000 });
     key.shadow.bias = -0.0004; key.shadow.normalBias = 1.5; key.shadow.radius = 4;
     this.scene.add(key, key.target);
-    const fill = new THREE.DirectionalLight(0x9fb4ff, 0.6); fill.position.set(900, 300, 400); this.scene.add(fill);
-    const rim = new THREE.DirectionalLight(0xa78bfa, 1.4); rim.position.set(-200, 500, -1000); this.scene.add(rim);
+    const fill = new THREE.DirectionalLight(0xd8d8d8, 0.6); fill.position.set(900, 300, 400); this.scene.add(fill);
+    const rim = new THREE.DirectionalLight(0xffffff, 0.9); rim.position.set(-200, 500, -1000); this.scene.add(rim);
 
     // invisible floor that only shows the shadows
     this.floor = new THREE.Mesh(new THREE.PlaneGeometry(4000, 4000), new THREE.ShadowMaterial({ opacity: 0, transparent: true }));
@@ -52,7 +52,7 @@ export class Stage {
     this.camera.position.copy(this.cam.pos);
 
     // floor grid for the lineup
-    const grid = this.grid = new THREE.GridHelper(4000, 80, 0x2a2f3a, 0x14171e);
+    const grid = this.grid = new THREE.GridHelper(4000, 80, 0x262626, 0x141414);
     grid.material.transparent = true; grid.material.opacity = 0; grid.material.depthWrite = false;
     this.scene.add(grid);
 
@@ -135,7 +135,7 @@ export class Stage {
     cfg.dims = cfg.dims || [Math.round(s.x), Math.round(s.z), Math.round(s.y)];
 
     const tint = new THREE.Color(cfg.color);
-    const base = cfg.ref ? new THREE.Color(0x8d929c) : new THREE.Color(0xa9afba).lerp(tint, 0.28);
+    const base = cfg.ref ? new THREE.Color(0x5c5c5c) : new THREE.Color(0xb0b0b0).lerp(tint, 0.12);
     const mats = [];
     root.traverse((o) => {
       if (!o.isMesh) return;
@@ -173,8 +173,8 @@ export class Stage {
   }
 
   buildCar(root) {
-    const faceMat = new THREE.MeshBasicMaterial({ color: 0x9aa3b8, transparent: true, opacity: 0, depthWrite: false, side: THREE.DoubleSide });
-    const lineMat = new THREE.LineBasicMaterial({ color: 0xaab3c8, transparent: true, opacity: 0, depthWrite: false });
+    const faceMat = new THREE.MeshBasicMaterial({ color: 0xa6a6a6, transparent: true, opacity: 0, depthWrite: false, side: THREE.DoubleSide });
+    const lineMat = new THREE.LineBasicMaterial({ color: 0xb4b4b4, transparent: true, opacity: 0, depthWrite: false });
     this.carMats = { faceMat, lineMat };
     root.updateMatrixWorld(true);
     root.traverse((o) => {

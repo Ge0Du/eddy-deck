@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Eddy Currents in the Scatter Shield · NFR Inverter Team</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="css/style.css?v=20261204224705">
-<script type="importmap">{"imports": {"three": "./vendor/three.module.min.js?v=20261204224705", "./js/boards.js": "./js/boards.js?v=20261204224705", "./js/config.js": "./js/config.js?v=20261204224705", "./js/main.js": "./js/main.js?v=20261204224705", "./js/scene.js": "./js/scene.js?v=20261204224705", "./js/viz.js": "./js/viz.js?v=20261204224705", "./vendor/addons/BufferGeometryUtils.js": "./vendor/addons/BufferGeometryUtils.js?v=20261204224705", "./vendor/addons/GLTFLoader.js": "./vendor/addons/GLTFLoader.js?v=20261204224705", "./vendor/addons/OrbitControls.js": "./vendor/addons/OrbitControls.js?v=20261204224705", "./vendor/addons/RoomEnvironment.js": "./vendor/addons/RoomEnvironment.js?v=20261204224705", "./vendor/addons/meshopt_decoder.module.js": "./vendor/addons/meshopt_decoder.module.js?v=20261204224705"}}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Roboto+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="css/style.css?v=20261204225111">
+<script type="importmap">{"imports": {"three": "./vendor/three.module.min.js?v=20261204225111", "./js/boards.js": "./js/boards.js?v=20261204225111", "./js/config.js": "./js/config.js?v=20261204225111", "./js/main.js": "./js/main.js?v=20261204225111", "./js/scene.js": "./js/scene.js?v=20261204225111", "./js/viz.js": "./js/viz.js?v=20261204225111", "./vendor/addons/BufferGeometryUtils.js": "./vendor/addons/BufferGeometryUtils.js?v=20261204225111", "./vendor/addons/GLTFLoader.js": "./vendor/addons/GLTFLoader.js?v=20261204225111", "./vendor/addons/OrbitControls.js": "./vendor/addons/OrbitControls.js?v=20261204225111", "./vendor/addons/RoomEnvironment.js": "./vendor/addons/RoomEnvironment.js?v=20261204225111", "./vendor/addons/meshopt_decoder.module.js": "./vendor/addons/meshopt_decoder.module.js?v=20261204225111"}}</script>
 </head>
 <body>
 
@@ -68,31 +68,31 @@
     <!-- the 3D lineup renders in the space between the title and the timeline -->
 
     <div class="cols in" id="cols">
-      <div class="col" data-gen="g1i" style="--c:#7fb2e5">
+      <div class="col" data-gen="g1i" style="--c:#6f6f6f">
         <div class="when"><i></i>2024 – 25</div>
         <div class="car">NFR25</div>
         <div class="role shadow">BMS lead · shadowing</div>
         <p>Learned the inverter while leading the BMS.</p>
       </div>
-      <div class="col" data-gen="g2i" style="--c:#4c8fe0">
+      <div class="col" data-gen="g2i" style="--c:#a3a3a3">
         <div class="when"><i></i>Fall 2025</div>
         <div class="car">Design Sep–Nov · test Jan 2026</div>
         <div class="role lead">Lead designer</div>
         <p>My first inverter, from schematic through test.</p>
       </div>
-      <div class="col" data-gen="g1s" style="--c:#b89cff">
+      <div class="col" data-gen="g1s" style="--c:#d8d8d8">
         <div class="when"><i></i>Spring 2026</div>
         <div class="car">Design Feb–Mar · bring-up Mar–Jun</div>
         <div class="role lead">Lead designer + mentor</div>
         <p>Mentored a first-year. Former lead, then team chief, oversaw the design.</p>
       </div>
-      <div class="col" data-gen="g2s" style="--c:#8b5cf6">
+      <div class="col" data-gen="g2s" style="--c:#e31937">
         <div class="when now"><i></i>Fall 2026 → now</div>
         <div class="car">In design</div>
         <div class="role arch">Architecture · guidance · review</div>
         <p>Designed by my mentee and the HV lead.</p>
       </div>
-      <div class="col ref" data-gen="ref" style="--c:#8d929c">
+      <div class="col ref" data-gen="ref" style="--c:#5c5c5c">
         <div class="when"><i></i>Benchmark</div>
         <div class="car">Commercial unit</div>
         <div class="role shadow">Same spec, dual SiC</div>
@@ -101,7 +101,7 @@
     </div>
 
     <aside class="notes">
-      Top: all four inverters to scale. Bottom: the timeline. 2024–25 I was BMS lead, shadowing the Gen 1 IGBT. Fall 2025 I designed Gen 2 IGBT (Sep–Nov) and tested it in January. Spring 2026 Gen 1 SiC Dual: design Feb–Mar, bring-up Mar–Jun, mentoring a first-year, with the former inverter lead (team chief at the time) overseeing. Now Gen 2 SiC is designed by that mentee and the HV lead; I own architecture, guidance and review. All three built units are shown as the inverter on its cold plate, no enclosure or busbars: Gen 1 IGBT 2.9 L (with DC link cap and current sensors), Gen 2 IGBT 2.7 L, Gen 1 SiC Dual 2.0 L while driving two motors. Gen 2 SiC is boards only so far (0.65 L). The industry reference is a packaged unit, 1.2 L.
+      Top: all four inverters to scale. Bottom: the timeline. 2024–25 I was BMS lead, shadowing the Gen 1 IGBT. Fall 2025 I designed Gen 2 IGBT (Sep–Nov) and tested it in January. Spring 2026 Gen 1 SiC Dual: design Feb–Mar, bring-up Mar–Jun, mentoring a first-year, with the former inverter lead (team chief at the time) overseeing. Now Gen 2 SiC is designed by that mentee and the HV lead; I own architecture, guidance and review. All three built units are shown as the inverter on its cold plate, no enclosure or busbars: Gen 1 IGBT 2.9 L (with DC link cap and current sensors), Gen 2 IGBT 2.0 L, Gen 1 SiC Dual 1.5 L while driving two motors. Gen 2 SiC is boards only so far (0.65 L). The industry reference is a packaged unit, 1.2 L.
     </aside>
   </section>
 
@@ -352,6 +352,6 @@
 <div id="notes"></div>
 <div id="loader"><div class="ring"></div><span>loading CAD…</span></div>
 
-<script type="module" src="js/main.js?v=20261204224705"></script>
+<script type="module" src="js/main.js?v=20261204225111"></script>
 </body>
 </html>

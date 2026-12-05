@@ -29,13 +29,13 @@ function drawMotor(canvas, t, mode, heat) {
     const a0 = Math.PI * 1.05 + (i / 90) * Math.PI * 0.9, a1 = a0 + Math.PI * 0.9 / 90 + 0.002;
     const flick = hv ? 0.75 + 0.25 * Math.sin(t * 9 + i * 0.7) * Math.sin(t * 4.3 + i * 0.31) : 1;
     const k = H * flick;
-    const col = `rgb(${Math.round(70 + 185 * k)},${Math.round(78 + 52 * k)},${Math.round(95 - 50 * k)})`;
+    const col = `rgb(${Math.round(80 + 147 * k)},${Math.round(80 - 55 * k)},${Math.round(84 - 29 * k)})`;
     g.beginPath(); g.arc(cx, cy, sR, a0, a1); g.lineWidth = sW; g.strokeStyle = col; g.stroke();
   }
   if (hv && H > 0.05) {
     g.save(); g.globalCompositeOperation = 'lighter';
     const grd = g.createRadialGradient(cx, cy - sR, 0, cx, cy - sR, sR * 1.1);
-    grd.addColorStop(0, `rgba(255,110,40,${0.28 * H})`); grd.addColorStop(1, 'rgba(255,110,40,0)');
+    grd.addColorStop(0, `rgba(227,25,55,${0.28 * H})`); grd.addColorStop(1, 'rgba(227,25,55,0)');
     g.fillStyle = grd; g.fillRect(0, 0, w, h);
     // eddy loops in the shield
     for (let k = 0; k < 6; k++) {
@@ -43,32 +43,32 @@ function drawMotor(canvas, t, mode, heat) {
       const x = cx + Math.cos(a) * sR, y = cy + Math.sin(a) * sR;
       g.beginPath(); g.ellipse(x, y, sW * 0.9, sW * 0.42, a + Math.PI / 2, 0, TAU);
       g.setLineDash([4 * dpr, 4 * dpr]); g.lineDashOffset = -t * 40 * (k % 2 ? 1 : -1) * dpr;
-      g.strokeStyle = `rgba(255,220,160,${0.75 * H})`; g.lineWidth = 1.4 * dpr; g.stroke();
+      g.strokeStyle = `rgba(255,170,180,${0.75 * H})`; g.lineWidth = 1.4 * dpr; g.stroke();
     }
     g.setLineDash([]); g.restore();
   }
   g.font = `${11 * dpr}px "JetBrains Mono", monospace`;
-  g.fillStyle = hv && H > 0.3 ? '#ffb27a' : '#7d8494';
+  g.fillStyle = hv && H > 0.3 ? '#ff6b7d' : '#808080';
   g.textAlign = 'center';
   g.fillText('scatter shield', cx, cy - sR - sW - 8 * dpr);
 
   // rotor ring with alternating magnets
   const rO = R * 1.12, rI = R * 0.98;
   g.beginPath(); g.arc(cx, cy, rO + R * 0.06, 0, TAU); g.arc(cx, cy, rO, 0, TAU, true);
-  g.fillStyle = '#2a2f3b'; g.fill();
+  g.fillStyle = '#2a2a2a'; g.fill();
   for (let i = 0; i < poles; i++) {
     const a0 = rot + (i / poles) * TAU + 0.03, a1 = rot + ((i + 1) / poles) * TAU - 0.03;
     g.beginPath(); g.arc(cx, cy, rO, a0, a1); g.arc(cx, cy, rI, a1, a0, true); g.closePath();
-    g.fillStyle = i % 2 ? '#c0475a' : '#3f6fc4'; g.fill();
+    g.fillStyle = i % 2 ? '#e31937' : '#8c8c8c'; g.fill();
   }
   // stator with teeth
   const st = R * 0.92;
-  g.beginPath(); g.arc(cx, cy, R * 0.45, 0, TAU); g.fillStyle = '#12151c'; g.fill();
+  g.beginPath(); g.arc(cx, cy, R * 0.45, 0, TAU); g.fillStyle = '#121212'; g.fill();
   for (let i = 0; i < 12; i++) {
     const a = (i / 12) * TAU;
     g.save(); g.translate(cx, cy); g.rotate(a);
-    g.fillStyle = '#4a5060'; g.fillRect(R * 0.45, -R * 0.07, st - R * 0.45, R * 0.14);
-    g.fillStyle = '#c98a3a'; g.fillRect(R * 0.55, -R * 0.12, R * 0.25, R * 0.24); // copper
+    g.fillStyle = '#555555'; g.fillRect(R * 0.45, -R * 0.07, st - R * 0.45, R * 0.14);
+    g.fillStyle = '#b8323f'; g.fillRect(R * 0.55, -R * 0.12, R * 0.25, R * 0.24); // copper
     g.restore();
   }
   // air-gap field: ripple only at HV
@@ -82,11 +82,11 @@ function drawMotor(canvas, t, mode, heat) {
     const x = cx + Math.cos(a) * rr, y = cy + Math.sin(a) * rr;
     i ? g.lineTo(x, y) : g.moveTo(x, y);
   }
-  g.strokeStyle = hv ? 'rgba(255,190,120,.85)' : 'rgba(120,190,255,.55)';
+  g.strokeStyle = hv ? 'rgba(255,120,135,.85)' : 'rgba(210,210,210,.55)';
   g.lineWidth = 1.2 * dpr; g.stroke(); g.restore();
 
   // rpm badge (same in both)
-  g.fillStyle = '#7d8494'; g.font = `${11 * dpr}px "JetBrains Mono", monospace`;
+  g.fillStyle = '#808080'; g.font = `${11 * dpr}px "JetBrains Mono", monospace`;
   g.fillText(hv ? 'air-gap field + switching ripple' : 'air-gap field', cx, cy + sR + 16 * dpr);
 }
 
@@ -104,13 +104,13 @@ function drawEddy(canvas, t) {
   g.save(); g.beginPath(); g.rect(px, my, pw, mh); g.clip();
   for (let k = -2; k < 8; k++) {
     const x = px + k * poleW + shift;
-    g.fillStyle = k % 2 ? '#c0475a' : '#3f6fc4';
+    g.fillStyle = k % 2 ? '#e31937' : '#8c8c8c';
     g.fillRect(x + 2, my, poleW - 4, mh);
     g.fillStyle = 'rgba(255,255,255,.85)'; g.font = `600 ${12 * dpr}px "Inter Tight", sans-serif`; g.textAlign = 'center';
     g.fillText(k % 2 ? 'S' : 'N', x + poleW / 2, my + mh / 2 + 4 * dpr);
   }
   g.restore();
-  g.fillStyle = '#7d8494'; g.font = `${11 * dpr}px "JetBrains Mono", monospace`; g.textAlign = 'left';
+  g.fillStyle = '#808080'; g.font = `${11 * dpr}px "JetBrains Mono", monospace`; g.textAlign = 'left';
   g.fillText('rotor magnets → motion', px, my + mh + 16 * dpr);
 
   // heat map on the plate: hottest at pole transitions (max dB/dt)
@@ -119,11 +119,11 @@ function drawEddy(canvas, t) {
     const x = px + (i / 24) * pw;
     const ph2 = ((x - px - shift) / poleW) * Math.PI;
     const k = Math.pow(Math.abs(Math.cos(ph2)), 2) * 0.8 + 0.2 * (0.5 + 0.5 * Math.sin(t * 12 + i));
-    img.addColorStop(i / 24, `rgba(${Math.round(60 + 195 * k)},${Math.round(66 + 60 * k)},${Math.round(80 - 40 * k)},${0.35 + 0.45 * k})`);
+    img.addColorStop(i / 24, `rgba(${Math.round(70 + 157 * k)},${Math.round(70 - 45 * k)},${Math.round(74 - 19 * k)},${0.35 + 0.45 * k})`);
   }
   g.fillStyle = img; g.fillRect(px, py, pw, ph);
-  g.strokeStyle = '#3a404d'; g.lineWidth = 1 * dpr; g.strokeRect(px, py, pw, ph);
-  g.fillStyle = '#c4c8d2'; g.fillText('conductive shield (top view)', px, py - 10 * dpr);
+  g.strokeStyle = '#3a3a3a'; g.lineWidth = 1 * dpr; g.strokeRect(px, py, pw, ph);
+  g.fillStyle = '#c4c4c4'; g.fillText('conductive shield (top view)', px, py - 10 * dpr);
 
   // eddy loops centred on pole edges, alternating direction
   for (let k = -1; k < 6; k++) {
@@ -133,7 +133,7 @@ function drawEddy(canvas, t) {
     const dir = k % 2 ? 1 : -1;
     g.beginPath(); g.ellipse(x, y, rx, ry, 0, 0, TAU);
     g.setLineDash([6 * dpr, 6 * dpr]); g.lineDashOffset = dir * t * 50 * dpr;
-    g.strokeStyle = 'rgba(255,225,170,.95)'; g.lineWidth = 1.8 * dpr; g.stroke(); g.setLineDash([]);
+    g.strokeStyle = 'rgba(255,190,198,.95)'; g.lineWidth = 1.8 * dpr; g.stroke(); g.setLineDash([]);
     // arrow head
     const a = (dir > 0 ? 1 : -1) * t * 2.5;
     const ax = x + Math.cos(a) * rx, ay = y + Math.sin(a) * ry;
@@ -141,9 +141,9 @@ function drawEddy(canvas, t) {
     const L = Math.hypot(tx, ty);
     g.save(); g.translate(ax, ay); g.rotate(Math.atan2(ty / L, tx / L));
     g.beginPath(); g.moveTo(7 * dpr, 0); g.lineTo(-5 * dpr, -5 * dpr); g.lineTo(-5 * dpr, 5 * dpr); g.closePath();
-    g.fillStyle = '#ffe1aa'; g.fill(); g.restore();
+    g.fillStyle = '#ffd0d6'; g.fill(); g.restore();
   }
-  g.fillStyle = '#ffb27a'; g.textAlign = 'right';
+  g.fillStyle = '#ff6b7d'; g.textAlign = 'right';
   g.fillText('eddy current loops → I²R heat + drag', px + pw, py - 10 * dpr);
 }
 
