@@ -1,0 +1,19 @@
+<!doctype html><html><body style="margin:0;background:transparent">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {GLTFLoader} from './vendor/addons/GLTFLoader.js';
+import {RoomEnvironment} from './vendor/addons/RoomEnvironment.js';
+const q=new URLSearchParams(location.search); const f=q.get('f');
+const W=900,H=700; const r=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true}); r.setSize(W,H); r.setClearColor(0,0); document.body.appendChild(r.domElement);
+r.toneMapping=THREE.ACESFilmicToneMapping; r.outputColorSpace=THREE.SRGBColorSpace;
+const s=new THREE.Scene(); const pm=new THREE.PMREMGenerator(r); s.environment=pm.fromScene(new RoomEnvironment(),0.04).texture;
+s.add(new THREE.DirectionalLight(0xffffff,1.6).translateX(-30).translateY(40).translateZ(60));
+const cam=new THREE.OrthographicCamera(-15,15,15*H/W,-15*H/W,0.1,500);
+new GLTFLoader().load(f,(g)=>{const o=g.scene;
+ o.traverse(m=>{if(m.isMesh){m.geometry.computeVertexNormals();m.material=new THREE.MeshStandardMaterial({vertexColors:!!m.geometry.attributes.color,color:0xffffff,metalness:0.3,roughness:0.5});}});
+ const b=new THREE.Box3().setFromObject(o); const c=b.getCenter(new THREE.Vector3()); o.position.sub(c); s.add(o);
+ const flip=q.get('flip')==='1'; const up=flip?-1:1;
+ cam.position.set(28,-38,up*42); cam.up.set(0,0,up); cam.lookAt(0,0,0);
+ r.render(s,cam); window.done=true;});
+</script></body></html>

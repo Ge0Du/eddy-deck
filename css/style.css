@@ -492,3 +492,13 @@ h2 { font-weight: 500; letter-spacing: -.02em; }
 .three.finds { grid-template-columns: 1fr 1fr 1fr; }
 section[data-title="Back to it"] h2 { max-width: none; }
 section[data-title="Back to it"] .para { margin-top: 18px; }
+
+.lcwrap { display:flex; gap: 28px; align-items:center; margin-top: 18px; }
+.lcwrap .fig.lc { margin: 0; max-height: 440px; max-width: 1020px; }
+.lcwrap .fets { display:flex; flex-direction:column; gap: 14px; width: 340px; }
+.lcwrap .fets figure { margin:0; }
+.lcwrap .fets img { display:block; height: auto; }
+.lcwrap .fets img[src*="gen1_fet"] { width: 186px; } .lcwrap .fets img[src*="gen2_fet"] { width: 220px; }
+.lcwrap .fets figcaption { font-size: 13px; color: var(--mute); margin-top: 6px; line-height:1.35; }
+.lcwrap .fets figcaption b { display:block; color:#fff; font-weight:500; font-size: 15px; }
+.lcwrap .fetnote { font-size: 12px; color: var(--mute); margin: 0; }
