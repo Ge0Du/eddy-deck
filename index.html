@@ -6,8 +6,8 @@
 <title>Eddy Currents in the Scatter Shield · NFR Inverter Team</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Roboto+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="css/style.css?v=20261205123858">
-<script type="importmap">{"imports": {"three": "./vendor/three.module.min.js?v=20261205123858", "./js/boards.js": "./js/boards.js?v=20261205123858", "./js/config.js": "./js/config.js?v=20261205123858", "./js/main.js": "./js/main.js?v=20261205123858", "./js/scene.js": "./js/scene.js?v=20261205123858", "./js/viz.js": "./js/viz.js?v=20261205123858", "./vendor/addons/BufferGeometryUtils.js": "./vendor/addons/BufferGeometryUtils.js?v=20261205123858", "./vendor/addons/GLTFLoader.js": "./vendor/addons/GLTFLoader.js?v=20261205123858", "./vendor/addons/OrbitControls.js": "./vendor/addons/OrbitControls.js?v=20261205123858", "./vendor/addons/RoomEnvironment.js": "./vendor/addons/RoomEnvironment.js?v=20261205123858", "./vendor/addons/meshopt_decoder.module.js": "./vendor/addons/meshopt_decoder.module.js?v=20261205123858"}}</script>
+<link rel="stylesheet" href="css/style.css?v=20261205124048">
+<script type="importmap">{"imports": {"three": "./vendor/three.module.min.js?v=20261205124048", "./js/boards.js": "./js/boards.js?v=20261205124048", "./js/config.js": "./js/config.js?v=20261205124048", "./js/main.js": "./js/main.js?v=20261205124048", "./js/scene.js": "./js/scene.js?v=20261205124048", "./js/viz.js": "./js/viz.js?v=20261205124048", "./vendor/addons/BufferGeometryUtils.js": "./vendor/addons/BufferGeometryUtils.js?v=20261205124048", "./vendor/addons/GLTFLoader.js": "./vendor/addons/GLTFLoader.js?v=20261205124048", "./vendor/addons/OrbitControls.js": "./vendor/addons/OrbitControls.js?v=20261205124048", "./vendor/addons/RoomEnvironment.js": "./vendor/addons/RoomEnvironment.js?v=20261205124048", "./vendor/addons/meshopt_decoder.module.js": "./vendor/addons/meshopt_decoder.module.js?v=20261205124048"}}</script>
 </head>
 <body>
 
@@ -248,9 +248,9 @@
     <div class="eyebrow in">04a · Getting it running</div>
     <h2 class="in">We switched to the resolver, and it ran</h2>
     <p class="sub in">The drive was built to run with a resolver too, so we used it to keep the car on schedule.</p>
-    <div class="vids in">
+    <div class="vids three3 in">
       <figure class="wide"><video src="vid/emrax_resolver.mp4" poster="vid/emrax_resolver.jpg" controls preload="metadata" playsinline></video><figcaption><b>1 · On an EMRAX</b>Same drive, resolver</figcaption></figure>
-      <figure class="tall"><video src="vid/low_rpm_resolver.mp4" poster="vid/low_rpm_resolver.jpg" controls preload="metadata" playsinline></video><figcaption><b>2 · Low rpm</b>Smooth where sensorless failed</figcaption></figure>
+      <figure class="wide"><video src="vid/low_rpm_resolver.mp4" poster="vid/low_rpm_resolver.jpg" controls preload="metadata" playsinline></video><figcaption><b>2 · Low rpm</b>Smooth where sensorless failed</figcaption></figure>
       <figure class="wide"><video src="vid/top_speed.mp4" poster="vid/top_speed.jpg" controls preload="metadata" playsinline></video><figcaption><b>3 · Top speed</b>At the proper voltage</figcaption></figure>
     </div>
     <div class="result step" data-step="1"><b>But</b><span>Up to speed, then we hit problems with the motor design itself. We never fully exercised the inverter before competition.</span></div>
@@ -406,7 +406,7 @@
     <aside class="notes">Be explicit about evidence levels, and name the cheapest confirmation: the ringing frequency.</aside>
   </section>
 
-  <section class="slide next" data-scene="none" data-title="Ongoing">
+  <section class="slide next" data-scene="none" data-title="Ongoing" data-hidden>
     <div class="eyebrow in">12 · What I'm working on now</div>
     <h2 class="in">Still open: making a $900 motor work</h2>
     <p class="sub in">The team runs a different motor next season. I'm continuing this myself: simulating options now, cutting parts and bench testing in January.</p>
@@ -444,7 +444,7 @@
     <aside class="notes">Open for questions. Backup slides cover the motor-shield eddy-current derivation.</aside>
   </section>
 
-  <section class="slide symptom" data-scene="none" data-title="Symptom">
+  <section class="slide symptom" data-scene="none" data-title="Symptom" data-hidden>
     <div class="eyebrow heat in">Backup · Motor shield</div>
     <h2 class="in">The scatter shield got hot.<br>Nothing was touching it.</h2>
 
@@ -481,7 +481,7 @@
   </section>
 
   <!-- ═════════════ 5 · ANALYSIS ═════════════ -->
-  <section class="slide analysis" data-scene="none" data-title="Analysis">
+  <section class="slide analysis" data-scene="none" data-title="Analysis" data-hidden>
     <div class="eyebrow heat in">Backup · Motor shield</div>
     <h2 class="in">Higher voltage meant higher speed.<br>Heat grew with speed squared.</h2>
 
@@ -520,7 +520,7 @@
   </section>
 
   <!-- ═════════════ 6 · ROOT CAUSE ═════════════ -->
-  <section class="slide rootcause" data-scene="none" data-title="Root cause">
+  <section class="slide rootcause" data-scene="none" data-title="Root cause" data-hidden>
     <div class="eyebrow heat in">Backup · Motor shield</div>
     <h2 class="in">Eddy currents from rotor leakage flux</h2>
 
@@ -583,6 +583,6 @@
 <div id="notes"></div>
 <div id="loader"><div class="ring"></div><span>loading CAD…</span></div>
 
-<script type="module" src="js/main.js?v=20261205123858"></script>
+<script type="module" src="js/main.js?v=20261205124048"></script>
 </body>
 </html>

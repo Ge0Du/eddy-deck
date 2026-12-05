@@ -2,7 +2,7 @@ import { Stage } from './scene.js';
 import { initViz } from './viz.js';
 import { GENERATIONS, CARS } from './config.js';
 
-const slides = [...document.querySelectorAll('.slide')];
+const slides = [...document.querySelectorAll('.slide:not([data-hidden])')];
 const notesEl = document.getElementById('notes');
 const progress = document.querySelector('#progress i');
 const counter = document.getElementById('counter');

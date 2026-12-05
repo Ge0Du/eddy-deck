@@ -467,6 +467,7 @@ h2 { font-weight: 500; letter-spacing: -.02em; }
 .vids figure { margin:0; }
 .vids video { display:block; height: 380px; background:#000; border-radius: 4px; }
 .vids .tall video { aspect-ratio: 9/16; } .vids .wide video { aspect-ratio: 16/9; height: auto; width: 440px; }
+.vids.three3 { align-items: flex-start; } .vids.three3 .wide video { width: 456px; }
 .vids figcaption { margin-top: 10px; font-size: 15px; color: var(--mute); line-height: 1.35; }
 .vids figcaption b { display:block; color:#fff; font-weight:500; font-size: 16px; }
 
@@ -475,3 +476,5 @@ h2 { font-weight: 500; letter-spacing: -.02em; }
 .vid1 figcaption { margin-top: 10px; font-size: 15px; color: var(--mute); }
 .vid1 figcaption b { display:block; color:#fff; font-weight:500; font-size:16px; }
 .slide .vids + .result { margin-top: 26px; }
+
+.slide[data-hidden] { display: none !important; }
