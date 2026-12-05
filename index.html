@@ -6,8 +6,8 @@
 <title>Eddy Currents in the Scatter Shield · NFR Inverter Team</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Roboto+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="css/style.css?v=20261205120057">
-<script type="importmap">{"imports": {"three": "./vendor/three.module.min.js?v=20261205120057", "./js/boards.js": "./js/boards.js?v=20261205120057", "./js/config.js": "./js/config.js?v=20261205120057", "./js/main.js": "./js/main.js?v=20261205120057", "./js/scene.js": "./js/scene.js?v=20261205120057", "./js/viz.js": "./js/viz.js?v=20261205120057", "./vendor/addons/BufferGeometryUtils.js": "./vendor/addons/BufferGeometryUtils.js?v=20261205120057", "./vendor/addons/GLTFLoader.js": "./vendor/addons/GLTFLoader.js?v=20261205120057", "./vendor/addons/OrbitControls.js": "./vendor/addons/OrbitControls.js?v=20261205120057", "./vendor/addons/RoomEnvironment.js": "./vendor/addons/RoomEnvironment.js?v=20261205120057", "./vendor/addons/meshopt_decoder.module.js": "./vendor/addons/meshopt_decoder.module.js?v=20261205120057"}}</script>
+<link rel="stylesheet" href="css/style.css?v=20261205120407">
+<script type="importmap">{"imports": {"three": "./vendor/three.module.min.js?v=20261205120407", "./js/boards.js": "./js/boards.js?v=20261205120407", "./js/config.js": "./js/config.js?v=20261205120407", "./js/main.js": "./js/main.js?v=20261205120407", "./js/scene.js": "./js/scene.js?v=20261205120407", "./js/viz.js": "./js/viz.js?v=20261205120407", "./vendor/addons/BufferGeometryUtils.js": "./vendor/addons/BufferGeometryUtils.js?v=20261205120407", "./vendor/addons/GLTFLoader.js": "./vendor/addons/GLTFLoader.js?v=20261205120407", "./vendor/addons/OrbitControls.js": "./vendor/addons/OrbitControls.js?v=20261205120407", "./vendor/addons/RoomEnvironment.js": "./vendor/addons/RoomEnvironment.js?v=20261205120407", "./vendor/addons/meshopt_decoder.module.js": "./vendor/addons/meshopt_decoder.module.js?v=20261205120407"}}</script>
 </head>
 <body>
 
@@ -326,8 +326,9 @@
   <section class="slide sl" data-scene="none" data-title="Gen 2 fix">
     <div class="eyebrow in">09 · How we fixed it on Gen 2</div>
     <h2 class="in">What I learned, and what we changed</h2>
-    <div class="two in">
-      <img class="fig" src="img/loop_compare.png" alt="Loop inductance Gen 1 vs Gen 2">
+    <div class="g3 in">
+      <figure><img class="fig" src="img/loop_gen2.png" alt="Gen 2 plane-pair switching current density"><figcaption>Gen 2: the switching current stays between the half-bridge and its nearest CeraLinks</figcaption></figure>
+      <figure><img class="fig" src="img/loop_compare.png" alt="Loop inductance Gen 1 vs Gen 2"><figcaption>Best Gen 1 half-bridge vs Gen 2</figcaption></figure>
       <div>
         <table class="cmp">
           <tr><th>Lesson</th><th>Gen 2 change</th></tr>
@@ -542,6 +543,6 @@
 <div id="notes"></div>
 <div id="loader"><div class="ring"></div><span>loading CAD…</span></div>
 
-<script type="module" src="js/main.js?v=20261205120057"></script>
+<script type="module" src="js/main.js?v=20261205120407"></script>
 </body>
 </html>
