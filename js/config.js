@@ -13,10 +13,8 @@ export const GENERATIONS = [
     car: 'NFR25',
     color: '#7fb2e5',
     model: 'models/gen1_igbt.glb',
-    // Enclosure shell only (InverterBody.STEP from the NFR25 CAD repo).
-    // Swap in a full assembly export when you have one.
-    note: 'enclosure shell',
-    dims: [314, 146, 102],
+    // Full packaged assembly (_Inverter_Assembly_NFR25 from the NFR25 CAD repo).
+    dims: null,
   },
   {
     id: 'g2i',
@@ -25,8 +23,8 @@ export const GENERATIONS = [
     years: 'Sep – Nov 2025',
     car: 'NFR26',
     color: '#4c8fe0',
-    model: 'models/gen2_igbt.glb',
-    dims: [236, 119, 62],
+    model: 'models/gen2_igbt.glb', // Rear Inverter Enclosure Assembly (NFR26)
+    dims: null,
   },
   {
     id: 'g1s',
@@ -35,8 +33,8 @@ export const GENERATIONS = [
     years: 'Feb – Jun 2026',
     car: 'NFR26',
     color: '#b89cff',
-    model: 'models/gen1_sic_dual.glb',
-    dims: [215, 113, 62],
+    model: 'models/gen1_sic_dual.glb', // front inverter assembly (NFR26)
+    dims: null,
   },
   {
     id: 'g2s',
@@ -46,7 +44,7 @@ export const GENERATIONS = [
     car: 'NFR27',
     color: '#8b5cf6',
     model: 'models/gen2_sic_dual.glb',
-    note: '×2 on NFR27',
+    note: '×2 on NFR27 · boards only',
     dims: null, // filled in automatically from the model's bounding box
   },
   {
