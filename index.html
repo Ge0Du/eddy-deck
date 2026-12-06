@@ -6,8 +6,8 @@
 <title>Tesla Optimus Panel Presentation · Du</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Roboto+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="css/style.css?v=20261206153330">
-<script type="importmap">{"imports": {"three": "./vendor/three.module.min.js?v=20261206153330", "./js/boards.js": "./js/boards.js?v=20261206153330", "./js/config.js": "./js/config.js?v=20261206153330", "./js/main.js": "./js/main.js?v=20261206153330", "./js/scene.js": "./js/scene.js?v=20261206153330", "./js/viz.js": "./js/viz.js?v=20261206153330", "./vendor/addons/BufferGeometryUtils.js": "./vendor/addons/BufferGeometryUtils.js?v=20261206153330", "./vendor/addons/GLTFLoader.js": "./vendor/addons/GLTFLoader.js?v=20261206153330", "./vendor/addons/OrbitControls.js": "./vendor/addons/OrbitControls.js?v=20261206153330", "./vendor/addons/RoomEnvironment.js": "./vendor/addons/RoomEnvironment.js?v=20261206153330", "./vendor/addons/meshopt_decoder.module.js": "./vendor/addons/meshopt_decoder.module.js?v=20261206153330"}}</script>
+<link rel="stylesheet" href="css/style.css?v=20261206153559">
+<script type="importmap">{"imports": {"three": "./vendor/three.module.min.js?v=20261206153559", "./js/boards.js": "./js/boards.js?v=20261206153559", "./js/config.js": "./js/config.js?v=20261206153559", "./js/main.js": "./js/main.js?v=20261206153559", "./js/scene.js": "./js/scene.js?v=20261206153559", "./js/viz.js": "./js/viz.js?v=20261206153559", "./vendor/addons/BufferGeometryUtils.js": "./vendor/addons/BufferGeometryUtils.js?v=20261206153559", "./vendor/addons/GLTFLoader.js": "./vendor/addons/GLTFLoader.js?v=20261206153559", "./vendor/addons/OrbitControls.js": "./vendor/addons/OrbitControls.js?v=20261206153559", "./vendor/addons/RoomEnvironment.js": "./vendor/addons/RoomEnvironment.js?v=20261206153559", "./vendor/addons/meshopt_decoder.module.js": "./vendor/addons/meshopt_decoder.module.js?v=20261206153559"}}</script>
 </head>
 <body>
 
@@ -337,15 +337,11 @@
   <section class="slide sl" data-scene="none" data-title="Why 20 kHz">
     <div class="eyebrow in">07a · Why 20 kHz, specifically</div>
     <h2 class="in">Same noise per edge, less quiet time to measure</h2>
-    <p class="sub in">One switching period near full speed. Every edge leaves the sense lines noisy for a few µs, and the controller reads the current at the yellow line.</p>
-    <img class="fig wide1 in" src="img/pwm_timeline.png" alt="One PWM period at 12.4 and 20 kHz with the noisy window after each edge">
-    <p class="fine in"><span style="color:#fff">White</span> = a switching edge · <span style="color:#e31937">red</span> = sense lines still settling (~3 µs, our estimate; measuring it is the next step) · <span style="color:#ffd23f">yellow</span> = current sample</p>
-    <div class="three lcstats in">
-      <div><b>Same noise, shorter period</b><span>Each edge causes the same disturbance at any switching frequency. At 20 kHz the period shrinks from 81 to 50 µs, so the edges crowd the sample.</span></div>
-      <div><b>Bigger voltage error</b><span>Dead time plus our slow edges is a fixed error per edge. With 1.6× as many edges per second, that error grows 1.6×, and the controller can't see it.</span></div>
-      <div><b>So we backed off</b><span>At about 12 kHz there's enough quiet time before each sample. At 20 kHz there isn't.</span></div>
-    </div>
-    <aside class="notes">Walk the picture: top bar is one period at 12.4 kHz, bottom at 20 kHz, same scale. White lines are switching edges, red is how long the sense lines stay noisy after each edge, yellow is where we sample the current. At 12.4 kHz the last edge is 4 microseconds before the sample, so the reading has settled. At 20 kHz it's 2.5 microseconds, still inside the noise. The 3 microseconds of settling is my estimate; measuring it is the next step.</aside>
+    <img class="fig e2a in" src="img/edge_to_adc.png" alt="Simulated ringing at the switch node and the delayed, stretched disturbance at the ADC">
+    <img class="fig tl in" src="img/pwm_timeline.png" alt="One PWM period at 12.4 and 20 kHz with the disturbed window after each edge">
+    <div class="result in"><b>Result</b><span>With that window, the current reading stays clean up to ~78% of full voltage at 12.4 kHz, but only ~64% at 20 kHz.</span></div>
+    <p class="fine in">One period near full speed, to scale. White = switching edge · red = disturbance at the ADC · yellow = current sample. Timing from our ringing simulation and the AMC1302 datasheet; how big the disturbance is depends on coupling, which is what the noisy calibration showed.</p>
+    <aside class="notes">Top left is our simulated turn-off: the switch node rings at about 40 MHz for about a tenth of a microsecond. But the controller doesn't see the switch node, it sees the isolated amplifier's output. Per the AMC1302 datasheet, that output lags its input by 1 to 3 microseconds and takes about 1.5 microseconds to rise or fall. So a 0.1 microsecond disturbance shows up at the ADC from about 1 to 4.5 microseconds after the edge. The bottom picture is one switching period near full speed: at 12.4 kHz the last edge is 5 microseconds before the reading, so it's already settled; at 20 kHz it's 3.1 microseconds, right inside the disturbed window. Across the speed range, 12.4 kHz reads cleanly up to about 78 percent of full voltage, 20 kHz only to about 64 percent. Also, dead time plus our slow edges is a fixed voltage error per edge, and 1.6 times the edges means 1.6 times that error.</aside>
   </section>
 
   <!-- ═════════════ 8 · WHY WE BUILT IT THIS WAY ═════════════ -->
@@ -625,6 +621,6 @@
 <div id="notes"></div>
 <div id="loader"><div class="ring"></div><span>loading CAD…</span></div>
 
-<script type="module" src="js/main.js?v=20261206153330"></script>
+<script type="module" src="js/main.js?v=20261206153559"></script>
 </body>
 </html>
