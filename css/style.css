@@ -523,3 +523,5 @@ section[data-title="Back to it"] .para { margin-top: 18px; }
 .g2big figure { margin:0; } .g2big .fig { width:100%; max-height: 500px; object-fit: contain; }
 .g2big figcaption { font-size: 14px; color: var(--mute); margin-top: 8px; }
 .g2big + .result { margin-top: 18px; }
+
+.fig.wide1 { display:block; width: 100%; max-height: 480px; object-fit: contain; margin-top: 16px; }

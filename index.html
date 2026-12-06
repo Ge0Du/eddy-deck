@@ -6,8 +6,8 @@
 <title>Why Gen 1 SiC Couldn't Switch at 20 kHz · Du</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Roboto+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="css/style.css?v=20261206140604">
-<script type="importmap">{"imports": {"three": "./vendor/three.module.min.js?v=20261206140604", "./js/boards.js": "./js/boards.js?v=20261206140604", "./js/config.js": "./js/config.js?v=20261206140604", "./js/main.js": "./js/main.js?v=20261206140604", "./js/scene.js": "./js/scene.js?v=20261206140604", "./js/viz.js": "./js/viz.js?v=20261206140604", "./vendor/addons/BufferGeometryUtils.js": "./vendor/addons/BufferGeometryUtils.js?v=20261206140604", "./vendor/addons/GLTFLoader.js": "./vendor/addons/GLTFLoader.js?v=20261206140604", "./vendor/addons/OrbitControls.js": "./vendor/addons/OrbitControls.js?v=20261206140604", "./vendor/addons/RoomEnvironment.js": "./vendor/addons/RoomEnvironment.js?v=20261206140604", "./vendor/addons/meshopt_decoder.module.js": "./vendor/addons/meshopt_decoder.module.js?v=20261206140604"}}</script>
+<link rel="stylesheet" href="css/style.css?v=20261206142157">
+<script type="importmap">{"imports": {"three": "./vendor/three.module.min.js?v=20261206142157", "./js/boards.js": "./js/boards.js?v=20261206142157", "./js/config.js": "./js/config.js?v=20261206142157", "./js/main.js": "./js/main.js?v=20261206142157", "./js/scene.js": "./js/scene.js?v=20261206142157", "./js/viz.js": "./js/viz.js?v=20261206142157", "./vendor/addons/BufferGeometryUtils.js": "./vendor/addons/BufferGeometryUtils.js?v=20261206142157", "./vendor/addons/GLTFLoader.js": "./vendor/addons/GLTFLoader.js?v=20261206142157", "./vendor/addons/OrbitControls.js": "./vendor/addons/OrbitControls.js?v=20261206142157", "./vendor/addons/RoomEnvironment.js": "./vendor/addons/RoomEnvironment.js?v=20261206142157", "./vendor/addons/meshopt_decoder.module.js": "./vendor/addons/meshopt_decoder.module.js?v=20261206142157"}}</script>
 </head>
 <body>
 
@@ -476,20 +476,16 @@
 
   <!-- ═════════════ BACKUP · AUDIO ═════════════ -->
   <section class="slide sl" data-scene="none" data-title="Backup: whine">
-    <div class="eyebrow in">Backup · Why Gen 1 whines</div>
+    <div class="eyebrow in">Backup · Why the two clips sound different</div>
     <h2 class="in">You can hear the switching frequency</h2>
-    <div class="two fsw in">
-      <figure><img class="fig" src="img/gen1_audio_fsw.png" alt="Spectrogram of the Gen 1 top-speed clip showing switching sidebands"><figcaption>Spectrum of the Gen 1 top-speed clip</figcaption></figure>
-      <div>
-        <ul class="bul">
-          <li><b>Two tones track the motor</b> at about 9.6 and 15.1 kHz: the switching frequency minus and plus twice the motor's electrical frequency</li>
-          <li>They put Gen 1's switching at <b>about 12.4 kHz</b>, inside human hearing, so the current ripple shakes the windings, the can and the capacitors audibly</li>
-          <li>Gen 2 switches at 20 kHz, so those tones sit at about 18–22 kHz, above what we hear and above what the phone records</li>
-          <li>The lower tones (2.75 kHz and up) are the motor's own magnetic noise, which scales with speed</li>
-        </ul>
-      </div>
+    <img class="fig wide1 in" src="img/audio_fsw_compare.png" alt="Spectrograms of the Gen 1 and Gen 2 clips with switching tones marked">
+    <div class="three lcstats in">
+      <div><b>Gen 1 · 12.4 kHz</b><span>Tones at 9.6 and 15.1 kHz track the motor: switching ± twice the motor's electrical frequency. Right in the middle of hearing, so it whines.</span></div>
+      <div><b>Gen 2 · 20 kHz</b><span>The same tones land at about 18.4 and 21.6 kHz: above what the phone records and at the edge of hearing. Nothing switching-related shows between 4 and 16 kHz.</span></div>
+      <div><b>What's left</b><span>The low tones on both are the motor's own magnetic noise, which scales with speed. The Gen 2 clip ran slower.</span></div>
     </div>
-    <aside class="notes">Only if asked why the clips sound different. The high whine on Gen 1 is switching noise at about 12.4 kHz. On Gen 2 it moved above hearing.</aside>
+    <p class="fine in">From the phones' audio. The phone can't confirm Gen 2's 20 kHz directly; the gaps in the Gen 2 spectrum are audio compression.</p>
+    <aside class="notes">Only if asked why the clips sound different. Gen 1's whine is switching noise at about 12.4 kHz. On Gen 2 at 20 kHz, the switching tones moved up to about 18 to 22 kHz, above what the phone records and mostly above what we hear.</aside>
   </section>
 
 
@@ -632,6 +628,6 @@
 <div id="notes"></div>
 <div id="loader"><div class="ring"></div><span>loading CAD…</span></div>
 
-<script type="module" src="js/main.js?v=20261206140604"></script>
+<script type="module" src="js/main.js?v=20261206142157"></script>
 </body>
 </html>
