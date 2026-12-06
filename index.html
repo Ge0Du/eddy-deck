@@ -6,8 +6,8 @@
 <title>Why Gen 1 SiC Couldn't Switch at 20 kHz · Du</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Roboto+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="css/style.css?v=20261206135815">
-<script type="importmap">{"imports": {"three": "./vendor/three.module.min.js?v=20261206135815", "./js/boards.js": "./js/boards.js?v=20261206135815", "./js/config.js": "./js/config.js?v=20261206135815", "./js/main.js": "./js/main.js?v=20261206135815", "./js/scene.js": "./js/scene.js?v=20261206135815", "./js/viz.js": "./js/viz.js?v=20261206135815", "./vendor/addons/BufferGeometryUtils.js": "./vendor/addons/BufferGeometryUtils.js?v=20261206135815", "./vendor/addons/GLTFLoader.js": "./vendor/addons/GLTFLoader.js?v=20261206135815", "./vendor/addons/OrbitControls.js": "./vendor/addons/OrbitControls.js?v=20261206135815", "./vendor/addons/RoomEnvironment.js": "./vendor/addons/RoomEnvironment.js?v=20261206135815", "./vendor/addons/meshopt_decoder.module.js": "./vendor/addons/meshopt_decoder.module.js?v=20261206135815"}}</script>
+<link rel="stylesheet" href="css/style.css?v=20261206140604">
+<script type="importmap">{"imports": {"three": "./vendor/three.module.min.js?v=20261206140604", "./js/boards.js": "./js/boards.js?v=20261206140604", "./js/config.js": "./js/config.js?v=20261206140604", "./js/main.js": "./js/main.js?v=20261206140604", "./js/scene.js": "./js/scene.js?v=20261206140604", "./js/viz.js": "./js/viz.js?v=20261206140604", "./vendor/addons/BufferGeometryUtils.js": "./vendor/addons/BufferGeometryUtils.js?v=20261206140604", "./vendor/addons/GLTFLoader.js": "./vendor/addons/GLTFLoader.js?v=20261206140604", "./vendor/addons/OrbitControls.js": "./vendor/addons/OrbitControls.js?v=20261206140604", "./vendor/addons/RoomEnvironment.js": "./vendor/addons/RoomEnvironment.js?v=20261206140604", "./vendor/addons/meshopt_decoder.module.js": "./vendor/addons/meshopt_decoder.module.js?v=20261206140604"}}</script>
 </head>
 <body>
 
@@ -389,21 +389,11 @@
   <section class="slide sl" data-scene="none" data-title="Gen 2 fix">
     <div class="eyebrow in">10 · How we fixed it on Gen 2</div>
     <h2 class="in">What I learned, and what we changed</h2>
-    <div class="g3 in">
+    <div class="g2big in">
       <figure><img class="fig" src="img/loop_gen2.png" alt="Gen 2 plane-pair switching current density"><figcaption>Gen 2: the switching current stays between the half-bridge and its nearest CeraLinks</figcaption></figure>
       <figure><img class="fig" src="img/loop_compare.png" alt="Loop inductance Gen 1 vs Gen 2"><figcaption>Best Gen 1 half-bridge vs Gen 2</figcaption></figure>
-      <div>
-        <table class="cmp">
-          <tr><th>Lesson</th><th>Gen 2 change</th></tr>
-          <tr><td>Check the rule we designed around</td><td>FSAE clarified at comp: EV.6.5.7 is TS vs GLV only. TS+ to TS− now follows IPC-2221A</td></tr>
-          <tr><td>Stack TS+ over TS−</td><td>6 layers, TS−/TS+ inner pairs 0.15 mm apart</td></tr>
-          <tr><td>Decouple at the switch</td><td>Bulk film cap replaced by 16 distributed CeraLinks at the half-bridges</td></tr>
-          <tr><td>Put TS+ next to TS−</td><td>Half-bridge package, TS+ and source pins side by side; shunt at the source</td></tr>
-        </table>
-        <div class="result"><b>Result</b><span>Loop ~74 nH → ~3–6 nH. Gen 2 runs at its 20 kHz design point</span></div>
-        <p class="fine">Simulated, same FET: a small loop allows a faster 2.2 Ω gate with a 496 V peak instead of 790 V, and 25 W switching loss per motor at 20 kHz vs Gen 1's 29 W at 12.4 kHz.</p>
-      </div>
     </div>
+    <div class="result in"><b>Result</b><span>Loop ~74 nH → ~3–6 nH. Gen 2 runs at its 20 kHz design point. Simulated with the same FET: the small loop allows a faster 2.2 Ω gate with a 496 V peak instead of 790 V, and 25 W switching loss per motor at 20 kHz vs Gen 1's 29 W at 12.4 kHz.</span></div>
     <p class="fine in">Gen 2 board + capacitors: plane-pair model with the real stack-up (≈0.35 nH). Vias, shunt and package are estimates; the package's internal inductance isn't in the datasheet. Designed by my mentee and the HV lead, with my architecture and review.</p>
     <aside class="notes">Each Gen 1 shortfall maps to a Gen 2 change. First, we got FSAE to clarify the spacing rule, which is what freed us to stack the planes. Then stacked planes, local CeraLinks, a package with the DC pins together. The loop drops about 20 times. With clean edges we can also use a faster gate: in simulation, same FET, 2.2 ohm gives a 496 V peak instead of 790, and switching loss at 20 kHz ends up lower than Gen 1's at 12 kHz. Gen 2 runs at its 20 kHz design point.</aside>
   </section>
@@ -642,6 +632,6 @@
 <div id="notes"></div>
 <div id="loader"><div class="ring"></div><span>loading CAD…</span></div>
 
-<script type="module" src="js/main.js?v=20261206135815"></script>
+<script type="module" src="js/main.js?v=20261206140604"></script>
 </body>
 </html>

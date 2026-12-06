@@ -518,3 +518,8 @@ section[data-title="Back to it"] .para { margin-top: 18px; }
 .f3 .bul li { margin-bottom: 6px; }
 
 .f3.f2 { grid-template-columns: 1fr auto; } .f3.f2 .vid1 video { height: 520px; }
+
+.g2big { display:grid; grid-template-columns: 1.25fr 1fr; gap: 40px; margin-top: 22px; align-items:center; }
+.g2big figure { margin:0; } .g2big .fig { width:100%; max-height: 500px; object-fit: contain; }
+.g2big figcaption { font-size: 14px; color: var(--mute); margin-top: 8px; }
+.g2big + .result { margin-top: 18px; }
