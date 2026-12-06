@@ -6,8 +6,8 @@
 <title>Tesla Optimus Panel Presentation · Du</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Roboto+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="css/style.css?v=20261206152233">
-<script type="importmap">{"imports": {"three": "./vendor/three.module.min.js?v=20261206152233", "./js/boards.js": "./js/boards.js?v=20261206152233", "./js/config.js": "./js/config.js?v=20261206152233", "./js/main.js": "./js/main.js?v=20261206152233", "./js/scene.js": "./js/scene.js?v=20261206152233", "./js/viz.js": "./js/viz.js?v=20261206152233", "./vendor/addons/BufferGeometryUtils.js": "./vendor/addons/BufferGeometryUtils.js?v=20261206152233", "./vendor/addons/GLTFLoader.js": "./vendor/addons/GLTFLoader.js?v=20261206152233", "./vendor/addons/OrbitControls.js": "./vendor/addons/OrbitControls.js?v=20261206152233", "./vendor/addons/RoomEnvironment.js": "./vendor/addons/RoomEnvironment.js?v=20261206152233", "./vendor/addons/meshopt_decoder.module.js": "./vendor/addons/meshopt_decoder.module.js?v=20261206152233"}}</script>
+<link rel="stylesheet" href="css/style.css?v=20261206153330">
+<script type="importmap">{"imports": {"three": "./vendor/three.module.min.js?v=20261206153330", "./js/boards.js": "./js/boards.js?v=20261206153330", "./js/config.js": "./js/config.js?v=20261206153330", "./js/main.js": "./js/main.js?v=20261206153330", "./js/scene.js": "./js/scene.js?v=20261206153330", "./js/viz.js": "./js/viz.js?v=20261206153330", "./vendor/addons/BufferGeometryUtils.js": "./vendor/addons/BufferGeometryUtils.js?v=20261206153330", "./vendor/addons/GLTFLoader.js": "./vendor/addons/GLTFLoader.js?v=20261206153330", "./vendor/addons/OrbitControls.js": "./vendor/addons/OrbitControls.js?v=20261206153330", "./vendor/addons/RoomEnvironment.js": "./vendor/addons/RoomEnvironment.js?v=20261206153330", "./vendor/addons/meshopt_decoder.module.js": "./vendor/addons/meshopt_decoder.module.js?v=20261206153330"}}</script>
 </head>
 <body>
 
@@ -336,19 +336,16 @@
   <!-- ═════════════ 7a · WHY 20 kHz ═════════════ -->
   <section class="slide sl" data-scene="none" data-title="Why 20 kHz">
     <div class="eyebrow in">07a · Why 20 kHz, specifically</div>
-    <h2 class="in">Same damage per edge, less time between edges</h2>
-    <div class="two fsw in">
-      <figure><img class="fig" src="img/pwm_window.png" alt="Clean time before each current sample vs applied voltage at 12.4 and 20 kHz"><figcaption>Worst case over a motor cycle, sampling at the centre of the zero vector</figcaption></figure>
-      <div>
-        <ul class="bul">
-          <li><b>Less clean time to sample.</b> A period is 50 µs at 20 kHz vs 81 µs at 12.4 kHz. At high speed, the current sample lands closer to the last edge. If the sense path needs ~3 µs to settle, 20 kHz runs out of clean time at about 75% voltage; 12.4 kHz at about 85%.</li>
-          <li><b>Bigger voltage error.</b> Dead time plus our slow edges is a fixed time per edge where the real voltage differs from the command. The error scales with switching frequency: 1.6× at 20 kHz.</li>
-          <li><b>More glitches.</b> 1.6× more edges per second, each one a chance to disturb a sample or a fault input.</li>
-        </ul>
-        <p class="fine">The 1–3 µs settling time is an estimate. Measuring it on Gen 1 is the next step.</p>
-      </div>
+    <h2 class="in">Same noise per edge, less quiet time to measure</h2>
+    <p class="sub in">One switching period near full speed. Every edge leaves the sense lines noisy for a few µs, and the controller reads the current at the yellow line.</p>
+    <img class="fig wide1 in" src="img/pwm_timeline.png" alt="One PWM period at 12.4 and 20 kHz with the noisy window after each edge">
+    <p class="fine in"><span style="color:#fff">White</span> = a switching edge · <span style="color:#e31937">red</span> = sense lines still settling (~3 µs, our estimate; measuring it is the next step) · <span style="color:#ffd23f">yellow</span> = current sample</p>
+    <div class="three lcstats in">
+      <div><b>Same noise, shorter period</b><span>Each edge causes the same disturbance at any switching frequency. At 20 kHz the period shrinks from 81 to 50 µs, so the edges crowd the sample.</span></div>
+      <div><b>Bigger voltage error</b><span>Dead time plus our slow edges is a fixed error per edge. With 1.6× as many edges per second, that error grows 1.6×, and the controller can't see it.</span></div>
+      <div><b>So we backed off</b><span>At about 12 kHz there's enough quiet time before each sample. At 20 kHz there isn't.</span></div>
     </div>
-    <aside class="notes">Why the frequency mattered. The overshoot per edge doesn't depend on switching frequency, but the time between edges does. At 20 kHz, near full voltage, the current sample sits within a couple of microseconds of the last edge, about when the sense path is still recovering. The voltage error from dead time and slow edges also grows with frequency. Be clear that the settling time is an estimate.</aside>
+    <aside class="notes">Walk the picture: top bar is one period at 12.4 kHz, bottom at 20 kHz, same scale. White lines are switching edges, red is how long the sense lines stay noisy after each edge, yellow is where we sample the current. At 12.4 kHz the last edge is 4 microseconds before the sample, so the reading has settled. At 20 kHz it's 2.5 microseconds, still inside the noise. The 3 microseconds of settling is my estimate; measuring it is the next step.</aside>
   </section>
 
   <!-- ═════════════ 8 · WHY WE BUILT IT THIS WAY ═════════════ -->
@@ -628,6 +625,6 @@
 <div id="notes"></div>
 <div id="loader"><div class="ring"></div><span>loading CAD…</span></div>
 
-<script type="module" src="js/main.js?v=20261206152233"></script>
+<script type="module" src="js/main.js?v=20261206153330"></script>
 </body>
 </html>
