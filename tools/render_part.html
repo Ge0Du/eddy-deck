@@ -9,11 +9,11 @@ const W=900,H=700; const r=new THREE.WebGLRenderer({antialias:true,alpha:true,pr
 r.toneMapping=THREE.ACESFilmicToneMapping; r.outputColorSpace=THREE.SRGBColorSpace;
 const s=new THREE.Scene(); const pm=new THREE.PMREMGenerator(r); s.environment=pm.fromScene(new RoomEnvironment(),0.04).texture;
 s.add(new THREE.DirectionalLight(0xffffff,1.6).translateX(-30).translateY(40).translateZ(60));
-const cam=new THREE.OrthographicCamera(-15,15,15*H/W,-15*H/W,0.1,500);
+const S=+(q.get('s')||15); const cam=new THREE.OrthographicCamera(-S,S,S*H/W,-S*H/W,0.1,2000);
 new GLTFLoader().load(f,(g)=>{const o=g.scene;
  o.traverse(m=>{if(m.isMesh){m.geometry.computeVertexNormals();m.material=new THREE.MeshStandardMaterial({vertexColors:!!m.geometry.attributes.color,color:0xffffff,metalness:0.3,roughness:0.5});}});
  const b=new THREE.Box3().setFromObject(o); const c=b.getCenter(new THREE.Vector3()); o.position.sub(c); s.add(o);
  const flip=q.get('flip')==='1'; const up=flip?-1:1;
- cam.position.set(28,-38,up*42); cam.up.set(0,0,up); cam.lookAt(0,0,0);
+ cam.position.set(28*S/15,-38*S/15,up*42*S/15); cam.up.set(0,0,up); cam.lookAt(0,0,0);
  r.render(s,cam); window.done=true;});
 </script></body></html>

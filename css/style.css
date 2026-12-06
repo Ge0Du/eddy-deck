@@ -529,3 +529,10 @@ section[data-title="Back to it"] .para { margin-top: 18px; }
 .fig.e2a { display:block; width: 100%; max-height: 200px; object-fit: contain; margin-top: 10px; }
 .fig.tl { display:block; width: 100%; max-height: 330px; object-fit: contain; margin-top: 4px; }
 section[data-title="Why 20 kHz"] .result { margin-top: 6px; }
+
+.why2 { display:grid; grid-template-columns: 1fr 1fr; gap: 48px; margin-top: 26px; }
+.why2 .card { border-left: 2px solid var(--red); padding-left: 22px; }
+.why2 img { display:block; height: 330px; max-width: 100%; object-fit: contain; margin-bottom: 16px; }
+.why2 b { display:block; font-size: 24px; font-weight: 500; color:#fff; margin-bottom: 10px; }
+.why2 p { font-size: 16px; color: #bdbdbd; line-height: 1.5; margin: 0 0 8px; }
+.why2 em { font-style: normal; color: #fff; font-weight: 500; }

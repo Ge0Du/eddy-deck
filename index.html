@@ -6,8 +6,8 @@
 <title>Tesla Optimus Panel Presentation · Du</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Roboto+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="css/style.css?v=20261206153559">
-<script type="importmap">{"imports": {"three": "./vendor/three.module.min.js?v=20261206153559", "./js/boards.js": "./js/boards.js?v=20261206153559", "./js/config.js": "./js/config.js?v=20261206153559", "./js/main.js": "./js/main.js?v=20261206153559", "./js/scene.js": "./js/scene.js?v=20261206153559", "./js/viz.js": "./js/viz.js?v=20261206153559", "./vendor/addons/BufferGeometryUtils.js": "./vendor/addons/BufferGeometryUtils.js?v=20261206153559", "./vendor/addons/GLTFLoader.js": "./vendor/addons/GLTFLoader.js?v=20261206153559", "./vendor/addons/OrbitControls.js": "./vendor/addons/OrbitControls.js?v=20261206153559", "./vendor/addons/RoomEnvironment.js": "./vendor/addons/RoomEnvironment.js?v=20261206153559", "./vendor/addons/meshopt_decoder.module.js": "./vendor/addons/meshopt_decoder.module.js?v=20261206153559"}}</script>
+<link rel="stylesheet" href="css/style.css?v=20261206154610">
+<script type="importmap">{"imports": {"three": "./vendor/three.module.min.js?v=20261206154610", "./js/boards.js": "./js/boards.js?v=20261206154610", "./js/config.js": "./js/config.js?v=20261206154610", "./js/main.js": "./js/main.js?v=20261206154610", "./js/scene.js": "./js/scene.js?v=20261206154610", "./js/viz.js": "./js/viz.js?v=20261206154610", "./vendor/addons/BufferGeometryUtils.js": "./vendor/addons/BufferGeometryUtils.js?v=20261206154610", "./vendor/addons/GLTFLoader.js": "./vendor/addons/GLTFLoader.js?v=20261206154610", "./vendor/addons/OrbitControls.js": "./vendor/addons/OrbitControls.js?v=20261206154610", "./vendor/addons/RoomEnvironment.js": "./vendor/addons/RoomEnvironment.js?v=20261206154610", "./vendor/addons/meshopt_decoder.module.js": "./vendor/addons/meshopt_decoder.module.js?v=20261206154610"}}</script>
 </head>
 <body>
 
@@ -272,7 +272,7 @@
   </section>
 
   <!-- ═════════════ 5 · WHY IT FAILED ═════════════ -->
-  <section class="slide sl" data-scene="none" data-title="Why it failed">
+  <section class="slide sl" data-scene="none" data-title="Why it failed" data-hidden>
     <div class="eyebrow in">05 · Why it failed</div>
     <h2 class="in">Discrete SiC made the switching loop our problem</h2>
     <div class="two in">
@@ -298,7 +298,7 @@
 
   <!-- ═════════════ 6 · WHERE IT FELL SHORT ═════════════ -->
   <section class="slide sl" data-scene="none" data-title="Shortfall">
-    <div class="eyebrow in">06 · Where the design fell short</div>
+    <div class="eyebrow in">05 · Where the design fell short</div>
     <h2 class="in">69 nH in the switching loop, extracted from our own layout</h2>
     <img class="fig in" src="img/loop_gen1.png" alt="Simulated high-frequency current flow on the Gen 1 power board, top and bottom copper">
     <div class="three in">
@@ -312,7 +312,7 @@
 
   <!-- ═════════════ 7 · CONSEQUENCE ═════════════ -->
   <section class="slide sl" data-scene="none" data-title="Consequence">
-    <div class="eyebrow in">07 · What that did</div>
+    <div class="eyebrow in">06 · What that did</div>
     <h2 class="in">Every turn-off rings for about 100 ns</h2>
     <div class="two wide in">
       <img class="fig" src="img/dpt_gen1.png" alt="Simulated turn-off at 432 V and 504 V, 85 A">
@@ -334,7 +334,7 @@
   </section>
 
   <!-- ═════════════ 7a · WHY 20 kHz ═════════════ -->
-  <section class="slide sl" data-scene="none" data-title="Why 20 kHz">
+  <section class="slide sl" data-scene="none" data-title="Why 20 kHz" data-hidden>
     <div class="eyebrow in">07a · Why 20 kHz, specifically</div>
     <h2 class="in">Same noise per edge, less quiet time to measure</h2>
     <img class="fig e2a in" src="img/edge_to_adc.png" alt="Simulated ringing at the switch node and the delayed, stretched disturbance at the ADC">
@@ -346,21 +346,28 @@
 
   <!-- ═════════════ 8 · WHY WE BUILT IT THIS WAY ═════════════ -->
   <section class="slide sl" data-scene="none" data-title="Original choices">
-    <div class="eyebrow in">08 · Why we built it this way</div>
+    <div class="eyebrow in">07 · Why we built it this way</div>
     <h2 class="in">Each choice made sense at the time</h2>
-    <table class="cmp dec in">
-      <tr><th>Decision</th><th>Why we made it</th><th>What it cost us</th></tr>
-      <tr><td>2-layer, 2 mm board, TS+ and TS− side by side</td><td>FSAE EV.6.5.7 keeps TS and GLV in separate areas of a shared board, 4 mm apart under coating at 300–600 V. We applied that 4 mm through the board too, and between TS+ and TS− as well (up to 600 V apart). So we put TS+ and TS− in side-by-side regions instead of stacking them</td><td>No stacked TS+/TS− pair: 2.5 nH per square instead of ~0.2</td></tr>
-      <tr><td>One bulk film capacitor, no local decoupling</td><td><span class="tbd">packaging under the driver's legs, simplicity?</span></td><td>17 nH of capacitor ESL plus a long path, in every loop</td></tr>
-      <tr><td>Discrete FETs in a line on the underside</td><td><span class="tbd">top-side cooling onto one cold plate?</span></td><td>TS+ and TS− terminals 38 mm apart</td></tr>
-      <tr><td>Carried over IGBT-era layout habits</td><td><span class="tbd">first SiC design, Feb–Mar design window</span></td><td>Didn't budget the loop for SiC edge rates</td></tr>
-    </table>
-    <aside class="notes">Be honest about the trade-offs. The biggest one was how we read the spacing rule. FSAE EV.6.5.7 says TS and GLV on the same board need separate, marked areas, with spacing by voltage: at 300 to 600 V that's 12.7 mm over a bare surface, 9.5 mm through a cut in the board, or 4 mm under conformal coating. We took the 4 mm to apply through the layers as well, and we also applied it between TS+ and TS−, because they're up to 600 V apart. That's why TS+ and TS− sit in side-by-side regions on Gen 1 instead of being stacked. At comp last year FSAE clarified the rule only covers TS vs GLV, so Gen 2 spaces TS+ to TS− per IPC-2221A.</aside>
+    <div class="why2 in">
+      <div class="card">
+        <img src="img/gen1_sidebyside.png" alt="Gen 1 layout with TS+ and TS- in separate side-by-side regions and the FETs in a line">
+        <b>TS+ and TS− side by side, FETs in a line</b>
+        <p><em>Why:</em> we read FSAE's 4 mm GLV-to-HV separation as applying between TS+ and TS− too, and through the board. So the copper pours stayed in separate regions, and the discretes sat in a line between them.</p>
+        <p><em>Cost:</em> no stacked TS+/TS− pair, and TS+ and TS− ends 38 mm apart.</p>
+      </div>
+      <div class="card">
+        <img src="img/gen1_cap_vs_fets.png" alt="The bulk film capacitor next to the two discrete FETs, same scale">
+        <b>One bulk film cap, no local decoupling</b>
+        <p><em>Why:</em> we sized the DC link for bulk capacitance and ripple, the IGBT way, and didn't yet appreciate how much loop inductance matters with SiC edges.</p>
+        <p><em>Cost:</em> 17 nH of capacitor ESL plus a ~100 mm path, in every switching loop.</p>
+      </div>
+    </div>
+    <aside class="notes">Two choices drove the loop. Left: we read FSAE's 4 mm GLV-to-HV separation rule as applying between TS+ and TS− as well, and through the board, so the TS+ and TS− pours stayed in separate side-by-side regions and the discrete FETs sat in a line between them. That's the same root cause for both: no stacking, and terminals 38 mm apart. At comp last year FSAE clarified the rule only covers TS vs GLV. Right: the DC link was one big film cap, the bulk cap on the right next to the two FETs at the same scale. We sized it for capacitance and ripple, the way you would for IGBTs, and didn't yet appreciate how much loop inductance matters with SiC.</aside>
   </section>
 
   <!-- ═════════════ 9 · LAYOUT COMPARE ═════════════ -->
   <section class="slide sl" data-scene="none" data-title="Layout compare">
-    <div class="eyebrow in">09 · Layout, Gen 1 vs Gen 2</div>
+    <div class="eyebrow in">08 · Layout, Gen 1 vs Gen 2</div>
     <h2 class="in">Same job, different layout</h2>
     <div class="lcwrap in">
       <img class="fig lc" src="img/layout_compare.png" alt="Gen 1 and Gen 2 power-board layouts side by side, same scale">
@@ -380,7 +387,7 @@
 
   <!-- ═════════════ 9 · GEN 2 ═════════════ -->
   <section class="slide sl" data-scene="none" data-title="Gen 2 fix">
-    <div class="eyebrow in">10 · How we fixed it on Gen 2</div>
+    <div class="eyebrow in">09 · How we fixed it on Gen 2</div>
     <h2 class="in">What I learned, and what we changed</h2>
     <div class="g2big in">
       <figure><img class="fig" src="img/loop_gen2.png" alt="Gen 2 plane-pair switching current density"><figcaption>Gen 2: the switching current stays between the half-bridge and its nearest CeraLinks</figcaption></figure>
@@ -393,7 +400,7 @@
 
   <!-- ═════════════ 10a · GEN 2 SENSORLESS ═════════════ -->
   <section class="slide sl" data-scene="none" data-title="Gen 2 at 20 kHz">
-    <div class="eyebrow in">10a · The result</div>
+    <div class="eyebrow in">09a · The result</div>
     <h2 class="in">Gen 2 runs at 20 kHz, at pack voltage</h2>
     <div class="vids ba2 in">
       <figure class="wide"><video src="vid/top_speed.mp4" poster="vid/top_speed.jpg" controls preload="metadata" playsinline></video><figcaption><b>Before · Gen 1 SiC</b>About 12.4 kHz, resolver. Audible switching whine</figcaption></figure>
@@ -405,7 +412,7 @@
 
   <!-- ═════════════ 10 · VALIDATION ═════════════ -->
   <section class="slide sl" data-scene="none" data-title="Validation">
-    <div class="eyebrow in">11 · Closing the loop</div>
+    <div class="eyebrow in">10 · Closing the loop</div>
     <h2 class="in">What's measured, what's simulated, what's next</h2>
     <div class="two in">
       <table class="cmp">
@@ -621,6 +628,6 @@
 <div id="notes"></div>
 <div id="loader"><div class="ring"></div><span>loading CAD…</span></div>
 
-<script type="module" src="js/main.js?v=20261206153559"></script>
+<script type="module" src="js/main.js?v=20261206154610"></script>
 </body>
 </html>
