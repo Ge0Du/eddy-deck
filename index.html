@@ -6,8 +6,8 @@
 <title>Why Gen 1 SiC Couldn't Switch at 20 kHz · Du</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Roboto+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="css/style.css?v=20261206135746">
-<script type="importmap">{"imports": {"three": "./vendor/three.module.min.js?v=20261206135746", "./js/boards.js": "./js/boards.js?v=20261206135746", "./js/config.js": "./js/config.js?v=20261206135746", "./js/main.js": "./js/main.js?v=20261206135746", "./js/scene.js": "./js/scene.js?v=20261206135746", "./js/viz.js": "./js/viz.js?v=20261206135746", "./vendor/addons/BufferGeometryUtils.js": "./vendor/addons/BufferGeometryUtils.js?v=20261206135746", "./vendor/addons/GLTFLoader.js": "./vendor/addons/GLTFLoader.js?v=20261206135746", "./vendor/addons/OrbitControls.js": "./vendor/addons/OrbitControls.js?v=20261206135746", "./vendor/addons/RoomEnvironment.js": "./vendor/addons/RoomEnvironment.js?v=20261206135746", "./vendor/addons/meshopt_decoder.module.js": "./vendor/addons/meshopt_decoder.module.js?v=20261206135746"}}</script>
+<link rel="stylesheet" href="css/style.css?v=20261206135815">
+<script type="importmap">{"imports": {"three": "./vendor/three.module.min.js?v=20261206135815", "./js/boards.js": "./js/boards.js?v=20261206135815", "./js/config.js": "./js/config.js?v=20261206135815", "./js/main.js": "./js/main.js?v=20261206135815", "./js/scene.js": "./js/scene.js?v=20261206135815", "./js/viz.js": "./js/viz.js?v=20261206135815", "./vendor/addons/BufferGeometryUtils.js": "./vendor/addons/BufferGeometryUtils.js?v=20261206135815", "./vendor/addons/GLTFLoader.js": "./vendor/addons/GLTFLoader.js?v=20261206135815", "./vendor/addons/OrbitControls.js": "./vendor/addons/OrbitControls.js?v=20261206135815", "./vendor/addons/RoomEnvironment.js": "./vendor/addons/RoomEnvironment.js?v=20261206135815", "./vendor/addons/meshopt_decoder.module.js": "./vendor/addons/meshopt_decoder.module.js?v=20261206135815"}}</script>
 </head>
 <body>
 
@@ -219,7 +219,7 @@
   <section class="slide sl" data-scene="none" data-title="Failure">
     <div class="eyebrow heat in">04 · Where Gen 1 fell short</div>
     <h2 class="in">Gen 1 SiC couldn't run at its 20 kHz design point</h2>
-    <div class="f3 in">
+    <div class="f3 f2 in">
       <div>
         <h4 class="hl">Designed for</h4>
         <ul class="bul">
@@ -239,9 +239,8 @@
         </ul>
       </div>
       <figure class="vid1"><video src="vid/sensorless_struggle.mp4" poster="vid/sensorless_struggle.jpg" controls preload="metadata" playsinline></video><figcaption><b>Gen 1 SiC, stuttering</b>Click to play with sound</figcaption></figure>
-      <figure class="spec"><img src="img/gen1_audio_fsw.png" alt="Spectrogram of the Gen 1 top-speed clip showing switching sidebands"><figcaption><b>How we know it ended up at ~12.4 kHz</b>The switching tones in our own top-speed video</figcaption></figure>
     </div>
-    <aside class="notes">Gen 1 SiC was designed to switch at 20 kHz; the thermal and ripple numbers assumed it. At 20 kHz it stuttered and wouldn't run, so we kept stepping the switching frequency down until it ran, at about 12 kHz. The tell was calibration: the current and voltage readings were very noisy, even in VESC's own calibration, so noise was getting into the sense lines. You can hear where we ended up: our top-speed video has tones at about 9.6 and 15.1 kHz, the switching frequency minus and plus twice the motor's electrical frequency, which puts switching at about 12.4 kHz. Running at 12 kHz cost us ripple, noise and control bandwidth.</aside>
+    <aside class="notes">Gen 1 SiC was designed to switch at 20 kHz; the thermal and ripple numbers assumed it. At 20 kHz it stuttered and wouldn't run, so we kept stepping the switching frequency down until it ran, at about 12 kHz. The tell was calibration: the current and voltage readings were very noisy, even in VESC's own calibration, so noise was getting into the sense lines. Running at 12 kHz cost us ripple, noise and control bandwidth.</aside>
   </section>
 
   <!-- ═════════════ 4a · RESOLVER ═════════════ -->
@@ -485,6 +484,25 @@
     <aside class="notes">Open for questions. Backup slides cover the motor-shield eddy-current derivation.</aside>
   </section>
 
+  <!-- ═════════════ BACKUP · AUDIO ═════════════ -->
+  <section class="slide sl" data-scene="none" data-title="Backup: whine">
+    <div class="eyebrow in">Backup · Why Gen 1 whines</div>
+    <h2 class="in">You can hear the switching frequency</h2>
+    <div class="two fsw in">
+      <figure><img class="fig" src="img/gen1_audio_fsw.png" alt="Spectrogram of the Gen 1 top-speed clip showing switching sidebands"><figcaption>Spectrum of the Gen 1 top-speed clip</figcaption></figure>
+      <div>
+        <ul class="bul">
+          <li><b>Two tones track the motor</b> at about 9.6 and 15.1 kHz: the switching frequency minus and plus twice the motor's electrical frequency</li>
+          <li>They put Gen 1's switching at <b>about 12.4 kHz</b>, inside human hearing, so the current ripple shakes the windings, the can and the capacitors audibly</li>
+          <li>Gen 2 switches at 20 kHz, so those tones sit at about 18–22 kHz, above what we hear and above what the phone records</li>
+          <li>The lower tones (2.75 kHz and up) are the motor's own magnetic noise, which scales with speed</li>
+        </ul>
+      </div>
+    </div>
+    <aside class="notes">Only if asked why the clips sound different. The high whine on Gen 1 is switching noise at about 12.4 kHz. On Gen 2 it moved above hearing.</aside>
+  </section>
+
+
   <section class="slide symptom" data-scene="none" data-title="Symptom" data-hidden>
     <div class="eyebrow heat in">Backup · Motor shield</div>
     <h2 class="in">The scatter shield got hot.<br>Nothing was touching it.</h2>
@@ -624,6 +642,6 @@
 <div id="notes"></div>
 <div id="loader"><div class="ring"></div><span>loading CAD…</span></div>
 
-<script type="module" src="js/main.js?v=20261206135746"></script>
+<script type="module" src="js/main.js?v=20261206135815"></script>
 </body>
 </html>

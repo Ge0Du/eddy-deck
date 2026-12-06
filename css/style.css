@@ -516,3 +516,5 @@ section[data-title="Back to it"] .para { margin-top: 18px; }
 .f3 .spec { margin:0; width: 520px; } .f3 .spec img { width: 100%; display:block; }
 .f3 figcaption { font-size: 14px; color: var(--mute); margin-top: 8px; } .f3 figcaption b { display:block; color:#fff; font-weight:500; font-size:15px; }
 .f3 .bul li { margin-bottom: 6px; }
+
+.f3.f2 { grid-template-columns: 1fr auto; } .f3.f2 .vid1 video { height: 520px; }
