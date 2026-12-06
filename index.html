@@ -6,8 +6,8 @@
 <title>Tesla Optimus Panel Presentation · Du</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Roboto+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="css/style.css?v=20261206145502">
-<script type="importmap">{"imports": {"three": "./vendor/three.module.min.js?v=20261206145502", "./js/boards.js": "./js/boards.js?v=20261206145502", "./js/config.js": "./js/config.js?v=20261206145502", "./js/main.js": "./js/main.js?v=20261206145502", "./js/scene.js": "./js/scene.js?v=20261206145502", "./js/viz.js": "./js/viz.js?v=20261206145502", "./vendor/addons/BufferGeometryUtils.js": "./vendor/addons/BufferGeometryUtils.js?v=20261206145502", "./vendor/addons/GLTFLoader.js": "./vendor/addons/GLTFLoader.js?v=20261206145502", "./vendor/addons/OrbitControls.js": "./vendor/addons/OrbitControls.js?v=20261206145502", "./vendor/addons/RoomEnvironment.js": "./vendor/addons/RoomEnvironment.js?v=20261206145502", "./vendor/addons/meshopt_decoder.module.js": "./vendor/addons/meshopt_decoder.module.js?v=20261206145502"}}</script>
+<link rel="stylesheet" href="css/style.css?v=20261206152233">
+<script type="importmap">{"imports": {"three": "./vendor/three.module.min.js?v=20261206152233", "./js/boards.js": "./js/boards.js?v=20261206152233", "./js/config.js": "./js/config.js?v=20261206152233", "./js/main.js": "./js/main.js?v=20261206152233", "./js/scene.js": "./js/scene.js?v=20261206152233", "./js/viz.js": "./js/viz.js?v=20261206152233", "./vendor/addons/BufferGeometryUtils.js": "./vendor/addons/BufferGeometryUtils.js?v=20261206152233", "./vendor/addons/GLTFLoader.js": "./vendor/addons/GLTFLoader.js?v=20261206152233", "./vendor/addons/OrbitControls.js": "./vendor/addons/OrbitControls.js?v=20261206152233", "./vendor/addons/RoomEnvironment.js": "./vendor/addons/RoomEnvironment.js?v=20261206152233", "./vendor/addons/meshopt_decoder.module.js": "./vendor/addons/meshopt_decoder.module.js?v=20261206152233"}}</script>
 </head>
 <body>
 
@@ -299,15 +299,15 @@
   <!-- ═════════════ 6 · WHERE IT FELL SHORT ═════════════ -->
   <section class="slide sl" data-scene="none" data-title="Shortfall">
     <div class="eyebrow in">06 · Where the design fell short</div>
-    <h2 class="in">74 nH in the switching loop, extracted from our own layout</h2>
+    <h2 class="in">69 nH in the switching loop, extracted from our own layout</h2>
     <img class="fig in" src="img/loop_gen1.png" alt="Simulated high-frequency current flow on the Gen 1 power board, top and bottom copper">
     <div class="three in">
       <div><b>17 nH</b><span>the one bulk DC-link capacitor (TDK datasheet)</span></div>
-      <div><b>57 nH</b><span>board copper + FET pair, extracted</span></div>
+      <div><b>52 nH</b><span>board copper + FET pair, extracted in FastHenry</span></div>
       <div><b>Shortfalls</b><span>TS+ and TS− side by side, not stacked · one bulk capacitor far from the FETs · FETs in a line, TS+ and TS− ends 38 mm apart</span></div>
     </div>
-    <p class="fine in">Best half-bridge shown. Nets traced from the Gerbers and netlist; partial-element (PEEC) solve of the 2-layer board, checked against the parallel-plate case.</p>
-    <aside class="notes">I extracted the loop from our own Gerbers. Arrows are the simulated high-frequency current: TS+ detours around the TS− pour, so the loop encloses a lot of area. 74 nH for the best half-bridge.</aside>
+    <p class="fine in">Best half-bridge shown. Nets traced from the Gerbers and drill file; inductance extracted in FastHenry (MIT's open-source solver), converged at a 1 mm mesh and checked against a parallel-plate case. Current map from an earlier solve of the same layout.</p>
+    <aside class="notes">I extracted the loop from our own Gerbers. Arrows are the simulated high-frequency current: TS+ detours around the TS− pour, so the loop encloses a lot of area. 69 nH for the best half-bridge.</aside>
   </section>
 
   <!-- ═════════════ 7 · CONSEQUENCE ═════════════ -->
@@ -319,8 +319,8 @@
       <div>
         <table class="cmp">
           <tr><th>Bus, 85 A switched</th><th>Peak V<sub>DS</sub></th></tr>
-          <tr><td>432 V nominal</td><td>790 V · +83%</td></tr>
-          <tr><td>504 V full charge</td><td class="hot">867 V · +72%</td></tr>
+          <tr><td>432 V nominal</td><td>773 V · +79%</td></tr>
+          <tr><td>504 V full charge</td><td class="hot">849 V · +68%</td></tr>
         </table>
         <ul class="bul">
           <li>Ringing at <b>~40 MHz</b>, settling in about 100 ns</li>
@@ -330,7 +330,7 @@
         <p class="fine">SIMULATION (ngspice double-pulse test). FET model fitted to the datasheet; reproduces its switching energies within ~15–25%.</p>
       </div>
     </div>
-    <aside class="notes">Simulated double-pulse test with the extracted 74 nH: about 70 percent overshoot over the bus and about 40 MHz ringing for roughly 100 ns after every edge. That's the noise source in the mechanism on the previous slide.</aside>
+    <aside class="notes">Simulated double-pulse test with the extracted 69 nH: about 70 percent overshoot over the bus and about 40 MHz ringing for roughly 100 ns after every edge. That's the noise source in the mechanism on the previous slide.</aside>
   </section>
 
   <!-- ═════════════ 7a · WHY 20 kHz ═════════════ -->
@@ -382,7 +382,7 @@
       <div><b>Bulk → distributed</b><span>One bulk film capacitor replaced by 16 multilayer ceramic CeraLinks spread along the bridges</span></div>
     </div>
     <p class="fine in">Both boards at the same scale, copper from the Gerbers. Gen 1: left inverter half, best half-bridge (U) outlined. Overlap counts TS+ on one layer directly over TS− on the next.</p>
-    <aside class="notes">Walk left to right. Gen 1: TS+ and TS− sit next to each other on both layers, almost never on top of each other, and the FETs are about 100 mm from the one bulk capacitor. Gen 2: the inner layers are TS+/TS− plane pairs 0.15 mm apart, so half the TS+ area has TS− right under it, and every half-bridge has CeraLinks about 10 mm away. That's the whole difference between 74 nH and a few nH.</aside>
+    <aside class="notes">Walk left to right. Gen 1: TS+ and TS− sit next to each other on both layers, almost never on top of each other, and the FETs are about 100 mm from the one bulk capacitor. Gen 2: the inner layers are TS+/TS− plane pairs 0.15 mm apart, so half the TS+ area has TS− right under it, and every half-bridge has CeraLinks about 10 mm away. That's the whole difference between 69 nH and a few nH.</aside>
   </section>
 
   <!-- ═════════════ 9 · GEN 2 ═════════════ -->
@@ -393,9 +393,9 @@
       <figure><img class="fig" src="img/loop_gen2.png" alt="Gen 2 plane-pair switching current density"><figcaption>Gen 2: the switching current stays between the half-bridge and its nearest CeraLinks</figcaption></figure>
       <figure><img class="fig" src="img/loop_compare.png" alt="Loop inductance Gen 1 vs Gen 2"><figcaption>Best Gen 1 half-bridge vs Gen 2</figcaption></figure>
     </div>
-    <div class="result in"><b>Result</b><span>Loop ~74 nH → ~3–6 nH. Gen 2 runs at its 20 kHz design point. Simulated with the same FET: the small loop allows a faster 2.2 Ω gate with a 496 V peak instead of 790 V, and 25 W switching loss per motor at 20 kHz vs Gen 1's 29 W at 12.4 kHz.</span></div>
-    <p class="fine in">Gen 2 board + capacitors: plane-pair model with the real stack-up (≈0.35 nH). Vias, shunt and package are estimates; the package's internal inductance isn't in the datasheet. Designed by my mentee and the HV lead, with my architecture and review.</p>
-    <aside class="notes">Each Gen 1 shortfall maps to a Gen 2 change. First, we got FSAE to clarify the spacing rule, which is what freed us to stack the planes. Then stacked planes, local CeraLinks, a package with the DC pins together. The loop drops about 20 times. With clean edges we can also use a faster gate: in simulation, same FET, 2.2 ohm gives a 496 V peak instead of 790, and switching loss at 20 kHz ends up lower than Gen 1's at 12 kHz. Gen 2 runs at its 20 kHz design point.</aside>
+    <div class="result in"><b>Result</b><span>Loop ~69 nH → ~5 nH. Gen 2 runs at its 20 kHz design point. Simulated with the same FET: the small loop allows a faster 2.2 Ω gate with a 496 V peak instead of 773 V, and 25 W switching loss per motor at 20 kHz vs Gen 1's 29 W at 12.4 kHz.</span></div>
+    <p class="fine in">Gen 2: FastHenry on all 6 layers with vias, the shunt and 16 CeraLinks (~2 nH ESL each): 2.5 nH. The FET package isn't in the datasheet, so it's a 2–4 nH estimate. Current map from an earlier plane-pair solve. Designed by my mentee and the HV lead, with my architecture and review.</p>
+    <aside class="notes">Each Gen 1 shortfall maps to a Gen 2 change. First, we got FSAE to clarify the spacing rule, which is what freed us to stack the planes. Then stacked planes, local CeraLinks, a package with the DC pins together. The loop drops about 20 times. With clean edges we can also use a faster gate: in simulation, same FET, 2.2 ohm gives a 496 V peak instead of 773, and switching loss at 20 kHz ends up lower than Gen 1's at 12 kHz. Gen 2 runs at its 20 kHz design point.</aside>
   </section>
 
   <!-- ═════════════ 10a · GEN 2 SENSORLESS ═════════════ -->
@@ -420,7 +420,7 @@
         <tr><td>Noisy current and voltage calibration on Gen 1</td><td>Observed (VESC calibration)</td></tr>
         <tr><td>Gen 1 ended up at about 12.4 kHz</td><td>Measured (audio of test video)</td></tr>
         <tr><td>Gen 2 runs at 20 kHz, pack voltage</td><td>Observed (video)</td></tr>
-        <tr><td>Loop 74 nH → few nH</td><td>Extracted from layout</td></tr>
+        <tr><td>Loop ~69 nH → ~5 nH</td><td>Extracted from layout (FastHenry)</td></tr>
         <tr><td>Overshoot, ringing, switching loss</td><td>Simulated</td></tr>
         <tr><td>That noise came from the switching loop</td><td class="hot">Strong hypothesis</td></tr>
       </table>
@@ -428,7 +428,7 @@
         <ul class="bul">
           <li><b>Calibration noise</b> on Gen 2 vs Gen 1, and Gen 1 at 12 vs 20 kHz</li>
           <li><b>Sense-amp settling</b> after an edge, on a scope</li>
-          <li><b>Ringing frequency:</b> ~40 MHz on Gen 1 confirms the 74 nH</li>
+          <li><b>Ringing frequency:</b> ~40 MHz on Gen 1 confirms the ~69 nH</li>
           <li><b>Double-pulse test</b> against the simulation</li>
         </ul>
         <p class="para">Lesson: with wide-bandgap devices the switching loop is a requirement from day one. Budget it, extract it, keep the sensing away from it.</p>
@@ -628,6 +628,6 @@
 <div id="notes"></div>
 <div id="loader"><div class="ring"></div><span>loading CAD…</span></div>
 
-<script type="module" src="js/main.js?v=20261206145502"></script>
+<script type="module" src="js/main.js?v=20261206152233"></script>
 </body>
 </html>
