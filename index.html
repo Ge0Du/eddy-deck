@@ -6,8 +6,8 @@
 <title>Tesla Optimus Panel Presentation · Du</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Roboto+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="css/style.css?v=20261206154610">
-<script type="importmap">{"imports": {"three": "./vendor/three.module.min.js?v=20261206154610", "./js/boards.js": "./js/boards.js?v=20261206154610", "./js/config.js": "./js/config.js?v=20261206154610", "./js/main.js": "./js/main.js?v=20261206154610", "./js/scene.js": "./js/scene.js?v=20261206154610", "./js/viz.js": "./js/viz.js?v=20261206154610", "./vendor/addons/BufferGeometryUtils.js": "./vendor/addons/BufferGeometryUtils.js?v=20261206154610", "./vendor/addons/GLTFLoader.js": "./vendor/addons/GLTFLoader.js?v=20261206154610", "./vendor/addons/OrbitControls.js": "./vendor/addons/OrbitControls.js?v=20261206154610", "./vendor/addons/RoomEnvironment.js": "./vendor/addons/RoomEnvironment.js?v=20261206154610", "./vendor/addons/meshopt_decoder.module.js": "./vendor/addons/meshopt_decoder.module.js?v=20261206154610"}}</script>
+<link rel="stylesheet" href="css/style.css?v=20261206155818">
+<script type="importmap">{"imports": {"three": "./vendor/three.module.min.js?v=20261206155818", "./js/boards.js": "./js/boards.js?v=20261206155818", "./js/config.js": "./js/config.js?v=20261206155818", "./js/main.js": "./js/main.js?v=20261206155818", "./js/scene.js": "./js/scene.js?v=20261206155818", "./js/viz.js": "./js/viz.js?v=20261206155818", "./vendor/addons/BufferGeometryUtils.js": "./vendor/addons/BufferGeometryUtils.js?v=20261206155818", "./vendor/addons/GLTFLoader.js": "./vendor/addons/GLTFLoader.js?v=20261206155818", "./vendor/addons/OrbitControls.js": "./vendor/addons/OrbitControls.js?v=20261206155818", "./vendor/addons/RoomEnvironment.js": "./vendor/addons/RoomEnvironment.js?v=20261206155818", "./vendor/addons/meshopt_decoder.module.js": "./vendor/addons/meshopt_decoder.module.js?v=20261206155818"}}</script>
 </head>
 <body>
 
@@ -371,9 +371,13 @@
     <h2 class="in">Same job, different layout</h2>
     <div class="lcwrap in">
       <img class="fig lc" src="img/layout_compare.png" alt="Gen 1 and Gen 2 power-board layouts side by side, same scale">
-      <div class="fets">
-        <figure><img src="img/gen1_fet.png" alt="Gen 1 discrete SiC FET"><figcaption><b>Gen 1 · discrete FET, ×2 per half-bridge</b>Drain tab on one end, source pins on the other</figcaption></figure>
-        <figure><img src="img/gen2_fet.png" alt="Gen 2 half-bridge package"><figcaption><b>Gen 2 · one half-bridge package</b>TS+ and TS− pins side by side on one edge</figcaption></figure>
+      <div class="fets cmp2">
+        <div class="rowlbl">Switches</div>
+        <figure><img src="img/gen1_fet.png" style="width:118px" alt="Gen 1 discrete FET"><figcaption><b>Gen 1</b>2 discretes</figcaption></figure>
+        <figure><img src="img/gen2_fet.png" style="width:139px" alt="Gen 2 half-bridge package"><figcaption><b>Gen 2</b>1 half-bridge</figcaption></figure>
+        <div class="rowlbl">DC link</div>
+        <figure><img src="img/gen1_dclink.png" style="width:160px" alt="Gen 1 bulk film capacitor"><figcaption><b>Gen 1</b>1 bulk film cap</figcaption></figure>
+        <figure><img src="img/gen2_dclink.png" style="width:120px" alt="Gen 2 CeraLink capacitors"><figcaption><b>Gen 2</b>16 CeraLinks, 8 per side (one side shown)</figcaption></figure>
       </div>
     </div>
     <div class="three in lcstats">
@@ -628,6 +632,6 @@
 <div id="notes"></div>
 <div id="loader"><div class="ring"></div><span>loading CAD…</span></div>
 
-<script type="module" src="js/main.js?v=20261206154610"></script>
+<script type="module" src="js/main.js?v=20261206155818"></script>
 </body>
 </html>
