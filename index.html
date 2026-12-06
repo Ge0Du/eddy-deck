@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Why Gen 1 SiC Couldn't Run Sensorless · Du</title>
+<title>Why Gen 1 SiC Couldn't Switch at 20 kHz · Du</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Roboto+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="css/style.css?v=20261205151648">
-<script type="importmap">{"imports": {"three": "./vendor/three.module.min.js?v=20261205151648", "./js/boards.js": "./js/boards.js?v=20261205151648", "./js/config.js": "./js/config.js?v=20261205151648", "./js/main.js": "./js/main.js?v=20261205151648", "./js/scene.js": "./js/scene.js?v=20261205151648", "./js/viz.js": "./js/viz.js?v=20261205151648", "./vendor/addons/BufferGeometryUtils.js": "./vendor/addons/BufferGeometryUtils.js?v=20261205151648", "./vendor/addons/GLTFLoader.js": "./vendor/addons/GLTFLoader.js?v=20261205151648", "./vendor/addons/OrbitControls.js": "./vendor/addons/OrbitControls.js?v=20261205151648", "./vendor/addons/RoomEnvironment.js": "./vendor/addons/RoomEnvironment.js?v=20261205151648", "./vendor/addons/meshopt_decoder.module.js": "./vendor/addons/meshopt_decoder.module.js?v=20261205151648"}}</script>
+<link rel="stylesheet" href="css/style.css?v=20261206134430">
+<script type="importmap">{"imports": {"three": "./vendor/three.module.min.js?v=20261206134430", "./js/boards.js": "./js/boards.js?v=20261206134430", "./js/config.js": "./js/config.js?v=20261206134430", "./js/main.js": "./js/main.js?v=20261206134430", "./js/scene.js": "./js/scene.js?v=20261206134430", "./js/viz.js": "./js/viz.js?v=20261206134430", "./vendor/addons/BufferGeometryUtils.js": "./vendor/addons/BufferGeometryUtils.js?v=20261206134430", "./vendor/addons/GLTFLoader.js": "./vendor/addons/GLTFLoader.js?v=20261206134430", "./vendor/addons/OrbitControls.js": "./vendor/addons/OrbitControls.js?v=20261206134430", "./vendor/addons/RoomEnvironment.js": "./vendor/addons/RoomEnvironment.js?v=20261206134430", "./vendor/addons/meshopt_decoder.module.js": "./vendor/addons/meshopt_decoder.module.js?v=20261206134430"}}</script>
 </head>
 <body>
 
@@ -20,7 +20,7 @@
   <!-- ═════════════ 0 · COVER ═════════════ -->
   <section class="slide cover" data-scene="none" data-title="Cover">
     <div class="tag in">Tesla panel · prep</div>
-    <h1 class="in">Why our first SiC inverter<br>couldn't run sensorless</h1>
+    <h1 class="in">Why our first SiC inverter<br>couldn't switch at 20 kHz</h1>
     <div class="byline in"><span>Du</span><span class="dot"></span><span>Northwestern Formula Racing</span><span class="dot"></span><span>Dec 2026</span></div>
     <div class="hint in">← → change slides · drag to rotate the 3D · scroll to zoom · N for notes</div>
     <aside class="notes">
@@ -217,58 +217,59 @@
   <!-- ═════════════ 4 · THE SYMPTOM ═════════════ -->
   <!-- ═════════════ 4 · GEN 1 FAILED ═════════════ -->
   <section class="slide sl" data-scene="none" data-title="Failure">
-    <div class="eyebrow heat in">04 · Where Gen 1 failed</div>
-    <h2 class="in">Gen 1 SiC couldn't run sensorless at low speed</h2>
-    <div class="two vidrow in">
+    <div class="eyebrow heat in">04 · Where Gen 1 fell short</div>
+    <h2 class="in">Gen 1 SiC couldn't run at its 20 kHz design point</h2>
+    <div class="f3 in">
       <div>
-        <h4 class="hl">What we saw</h4>
+        <h4 class="hl">Designed for</h4>
         <ul class="bul">
-          <li>Couldn't start the motor, and it stuttered when it tried</li>
-          <li>31 V bus, 1 A current limit</li>
+          <li>20 kHz switching, sized for thermals and current ripple</li>
         </ul>
-        <h4 class="hl">Tried first</h4>
+        <h4 class="hl">What happened</h4>
         <ul class="bul">
-          <li>Recalculated the observer gains, then pushed them up and down</li>
-          <li>Re-measured the motor parameters</li>
-          <li>Neither fixed it</li>
+          <li>At 20 kHz it stuttered and wouldn't run</li>
+          <li>We kept dropping the switching frequency until it ran, at about 12 kHz</li>
+          <li>Current and voltage calibration was very noisy, even in VESC's own calibration: noise was getting into the sense lines</li>
         </ul>
-        <h4 class="hl">Why sensorless</h4>
+        <h4 class="hl">What 12 kHz cost us</h4>
         <ul class="bul">
-          <li>Easier to set up at the time</li>
-          <li>The resolver's motor shield guard wasn't ready yet</li>
+          <li>About 1.6× the current ripple of the design</li>
+          <li>An audible switching whine</li>
+          <li>Fewer current samples per motor cycle</li>
         </ul>
       </div>
-      <figure class="vid1"><video src="vid/sensorless_struggle.mp4" poster="vid/sensorless_struggle.jpg" controls preload="metadata" playsinline></video><figcaption><b>Gen 1 SiC, sensorless</b>Struggling to run. Click to play with sound</figcaption></figure>
+      <figure class="vid1"><video src="vid/sensorless_struggle.mp4" poster="vid/sensorless_struggle.jpg" controls preload="metadata" playsinline></video><figcaption><b>Gen 1 SiC, stuttering</b>Click to play with sound</figcaption></figure>
+      <figure class="spec"><img src="img/gen1_audio_fsw.png" alt="Spectrogram of the Gen 1 top-speed clip showing switching sidebands"><figcaption><b>How we know it ended up at ~12.4 kHz</b>The switching tones in our own top-speed video</figcaption></figure>
     </div>
-    <aside class="notes">Play the clip. This is Gen 1 SiC Dual running sensorless at 31 V with a 1 A current limit. It can't start the motor and stutters when it tries. We ran sensorless because it was easier to set up, and the resolver's motor shield guard wasn't ready yet. We went after the firmware first: recalculated the observer gains, tried them higher and lower, and re-measured the motor parameters. None of it fixed it.</aside>
+    <aside class="notes">Gen 1 SiC was designed to switch at 20 kHz; the thermal and ripple numbers assumed it. At 20 kHz it stuttered and wouldn't run, so we kept stepping the switching frequency down until it ran, at about 12 kHz. The tell was calibration: the current and voltage readings were very noisy, even in VESC's own calibration, so noise was getting into the sense lines. You can hear where we ended up: our top-speed video has tones at about 9.6 and 15.1 kHz, the switching frequency minus and plus twice the motor's electrical frequency, which puts switching at about 12.4 kHz. Running at 12 kHz cost us ripple, noise and control bandwidth.</aside>
   </section>
 
   <!-- ═════════════ 4a · RESOLVER ═════════════ -->
   <section class="slide sl" data-scene="none" data-title="Resolver">
     <div class="eyebrow in">04a · Getting it running</div>
-    <h2 class="in">We switched to the resolver, and it ran</h2>
-    <p class="sub in">The drive was built to run with a resolver too, so we used it to keep the car on schedule.</p>
+    <h2 class="in">At 12 kHz, it ran</h2>
+    <p class="sub in">On the resolver at about 12 kHz, we got it up to speed.</p>
     <div class="vids three3 in">
       <figure class="wide"><video src="vid/emrax_resolver.mp4" poster="vid/emrax_resolver.jpg" controls preload="metadata" playsinline></video><figcaption><b>1 · On an EMRAX</b>Same drive, resolver</figcaption></figure>
-      <figure class="wide"><video src="vid/low_rpm_resolver.mp4" poster="vid/low_rpm_resolver.jpg" controls preload="metadata" playsinline></video><figcaption><b>2 · Low rpm</b>Smooth where sensorless failed</figcaption></figure>
-      <figure class="wide"><video src="vid/top_speed.mp4" poster="vid/top_speed.jpg" controls preload="metadata" playsinline></video><figcaption><b>3 · Top speed</b>At the proper voltage</figcaption></figure>
+      <figure class="wide"><video src="vid/low_rpm_resolver.mp4" poster="vid/low_rpm_resolver.jpg" controls preload="metadata" playsinline></video><figcaption><b>2 · Low rpm</b>Our motor, resolver</figcaption></figure>
+      <figure class="wide"><video src="vid/top_speed.mp4" poster="vid/top_speed.jpg" controls preload="metadata" playsinline></video><figcaption><b>3 · Top speed</b>At the proper voltage. Listen for the whine</figcaption></figure>
     </div>
     <div class="result step" data-step="1"><b>But</b><span>Up to speed, then we hit problems with the motor design itself. We never fully exercised the inverter before competition.</span></div>
-    <aside class="notes">With the resolver the same hardware runs: first on an EMRAX, then our motor at low rpm, then up to top speed at the proper voltage. Then the motor itself gave us trouble, so the inverter never got a full workout before comp.</aside>
+    <aside class="notes">At about 12 kHz it runs: first on an EMRAX, then our motor at low rpm, then up to top speed at the proper voltage. In the top-speed clip you can hear the high-pitched switching whine. Then the motor itself gave us trouble, so the inverter never got a full workout before comp.</aside>
   </section>
 
   <!-- ═════════════ 4b · BACK TO THE ROOT CAUSE ═════════════ -->
   <section class="slide sl" data-scene="none" data-title="Back to it">
     <div class="eyebrow in">04b · After competition</div>
-    <h2 class="in">The sensorless problem kept bugging me</h2>
-    <p class="para in">So I dug into how SiC power stages are meant to be architected. A lot of what we'd done on Gen 1 was working against us.</p>
+    <h2 class="in">Why couldn't it switch at 20 kHz?</h2>
+    <p class="para in">That kept bugging me after comp. Before we designed Gen 2, I dug into how SiC power stages are meant to be architected. A lot of what we'd done on Gen 1 was working against us.</p>
     <div class="three finds in">
       <div class="step" data-step="1"><em>Gen 1 → Gen 2</em><b>Half-bridge package, not two discretes</b><span>Both FETs share one package, so the switching loop inside it is far smaller than across two separate parts.</span></div>
       <div class="step" data-step="2"><em>Gen 1 → Gen 2</em><b>TS+ and TS− on the same side</b><span>Gen 1's discretes put TS+ and TS− at opposite ends, 38 mm apart. The half-bridge has them side by side, so the loop stays tight.</span></div>
       <div class="step" data-step="3"><em>Gen 1 → Gen 2</em><b>Stacked planes, caps at the switch</b><span>TS+ directly over TS−, and the bulk film cap replaced by ceramic capacitors right next to each half-bridge.</span></div>
     </div>
     <p class="fine in step" data-step="3">Next: what those choices actually cost, measured from the Gen 1 layout.</p>
-    <aside class="notes">After comp the sensorless issue kept bugging me, so before we started Gen 2 I went deep on SiC power-stage architecture. What I found was that a lot of our Gen 1 choices were faulty for SiC. First, two discrete FETs instead of a half-bridge package: the half-bridge keeps the switching loop inside one package. Second, the discretes put TS+ and TS− at far ends; the half-bridge has them on the same side, so the loop is small. Third, side-by-side copper and one bulk cap, instead of stacked planes and caps at the switch. The next slides put numbers on it.</aside>
+    <aside class="notes">After comp, not being able to run at 20 kHz kept bugging me, so before we started Gen 2 I went deep on SiC power-stage architecture. What I found was that a lot of our Gen 1 choices were faulty for SiC. First, two discrete FETs instead of a half-bridge package: the half-bridge keeps the switching loop inside one package. Second, the discretes put TS+ and TS− at far ends; the half-bridge has them on the same side, so the loop is small. Third, side-by-side copper and one bulk cap, instead of stacked planes and caps at the switch. The next slides put numbers on it.</aside>
   </section>
 
   <!-- ═════════════ 5 · WHY IT FAILED ═════════════ -->
@@ -288,12 +289,12 @@
       </table>
     </div>
     <div class="chain sm in">
-      <div><b>Large loop + fast edges</b><span>strong ringing after every edge</span></div><i>→</i>
-      <div><b>Coupling</b><span>common-mode transients into the isolated sense amplifiers, ground bounce</span></div><i>→</i>
-      <div><b>Corrupted samples</b><span>current and voltage the observer integrates</span></div><i>→</i>
-      <div class="hot"><b>Fails at low speed</b><span>back-EMF is only a few volts, so the errors win</span></div>
+      <div><b>Large loop + fast edges</b><span>overshoot and ringing at every edge</span></div><i>→</i>
+      <div><b>Noise in the sense lines</b><span>what we saw in calibration; the sense path takes µs to settle</span></div><i>→</i>
+      <div><b>Worse at 20 kHz</b><span>less clean time before each sample, 1.6× more edges, bigger voltage error</span></div><i>→</i>
+      <div class="hot"><b>Control degrades</b><span>so we dropped to about 12 kHz</span></div>
     </div>
-    <aside class="notes">The mechanism. Moving from IGBT modules to discrete SiC made the switching loop ours, and edges got several times faster. Strong ringing couples into the isolated sense amplifiers; the observer integrates corrupted measurements; at low speed the back-EMF signal is tiny, so the errors dominate. This chain is the analysis; the ringing-frequency measurement would confirm it.</aside>
+    <aside class="notes">The mechanism. Moving from IGBT modules to discrete SiC made the switching loop ours, and edges got several times faster. Every edge overshoots and rings, and that couples into the isolated current and voltage sensing, which then needs a few microseconds to settle. Each edge does the same damage at any switching frequency, but at 20 kHz there's less time between edges, there are 1.6 times as many of them, and the dead-time voltage error is 1.6 times bigger. So the feedback the controller relies on gets worse, and we had to back off to about 12 kHz. The next slides quantify the loop and the edge.</aside>
   </section>
 
   <!-- ═════════════ 6 · WHERE IT FELL SHORT ═════════════ -->
@@ -331,6 +332,24 @@
       </div>
     </div>
     <aside class="notes">Simulated double-pulse test with the extracted 74 nH: about 70 percent overshoot over the bus and about 40 MHz ringing for roughly 100 ns after every edge. That's the noise source in the mechanism on the previous slide.</aside>
+  </section>
+
+  <!-- ═════════════ 7a · WHY 20 kHz ═════════════ -->
+  <section class="slide sl" data-scene="none" data-title="Why 20 kHz">
+    <div class="eyebrow in">07a · Why 20 kHz, specifically</div>
+    <h2 class="in">Same damage per edge, less time between edges</h2>
+    <div class="two fsw in">
+      <figure><img class="fig" src="img/pwm_window.png" alt="Clean time before each current sample vs applied voltage at 12.4 and 20 kHz"><figcaption>Worst case over a motor cycle, sampling at the centre of the zero vector</figcaption></figure>
+      <div>
+        <ul class="bul">
+          <li><b>Less clean time to sample.</b> A period is 50 µs at 20 kHz vs 81 µs at 12.4 kHz. At high speed, the current sample lands closer to the last edge. If the sense path needs ~3 µs to settle, 20 kHz runs out of clean time at about 75% voltage; 12.4 kHz at about 85%.</li>
+          <li><b>Bigger voltage error.</b> Dead time plus our slow edges is a fixed time per edge where the real voltage differs from the command. The error scales with switching frequency: 1.6× at 20 kHz.</li>
+          <li><b>More glitches.</b> 1.6× more edges per second, each one a chance to disturb a sample or a fault input.</li>
+        </ul>
+        <p class="fine">The 1–3 µs settling time is an estimate. Measuring it on Gen 1 is the next step.</p>
+      </div>
+    </div>
+    <aside class="notes">Why the frequency mattered. The overshoot per edge doesn't depend on switching frequency, but the time between edges does. At 20 kHz, near full voltage, the current sample sits within a couple of microseconds of the last edge, about when the sense path is still recovering. The voltage error from dead time and slow edges also grows with frequency. Be clear that the settling time is an estimate.</aside>
   </section>
 
   <!-- ═════════════ 8 · WHY WE BUILT IT THIS WAY ═════════════ -->
@@ -380,25 +399,26 @@
           <tr><td>Check the rule we designed around</td><td>FSAE clarified at comp: EV.6.5.7 is TS vs GLV only. TS+ to TS− now follows IPC-2221A</td></tr>
           <tr><td>Stack TS+ over TS−</td><td>6 layers, TS−/TS+ inner pairs 0.15 mm apart</td></tr>
           <tr><td>Decouple at the switch</td><td>Bulk film cap replaced by 16 distributed CeraLinks at the half-bridges</td></tr>
-          <tr><td>Put DC+ next to DC−</td><td>Dual-MOSFET package, DC+ and source pins side by side; shunt at the source</td></tr>
+          <tr><td>Put TS+ next to TS−</td><td>Half-bridge package, TS+ and source pins side by side; shunt at the source</td></tr>
         </table>
-        <div class="result"><b>Result</b><span>Loop ~74 nH → ~3–6 nH. Gen 2 runs sensorless at pack voltage</span></div>
+        <div class="result"><b>Result</b><span>Loop ~74 nH → ~3–6 nH. Gen 2 runs at its 20 kHz design point</span></div>
+        <p class="fine">Simulated, same FET: a small loop allows a faster 2.2 Ω gate with a 496 V peak instead of 790 V, and 25 W switching loss per motor at 20 kHz vs Gen 1's 29 W at 12.4 kHz.</p>
       </div>
     </div>
     <p class="fine in">Gen 2 board + capacitors: plane-pair model with the real stack-up (≈0.35 nH). Vias, shunt and package are estimates; the package's internal inductance isn't in the datasheet. Designed by my mentee and the HV lead, with my architecture and review.</p>
-    <aside class="notes">Each Gen 1 shortfall maps to a Gen 2 change. First, we got FSAE to clarify the spacing rule, which is what freed us to stack the planes. Then stacked planes, local CeraLinks, a package with the DC pins together. The loop drops about 20 times, and sensorless became much easier on the new hardware.</aside>
+    <aside class="notes">Each Gen 1 shortfall maps to a Gen 2 change. First, we got FSAE to clarify the spacing rule, which is what freed us to stack the planes. Then stacked planes, local CeraLinks, a package with the DC pins together. The loop drops about 20 times. With clean edges we can also use a faster gate: in simulation, same FET, 2.2 ohm gives a 496 V peak instead of 790, and switching loss at 20 kHz ends up lower than Gen 1's at 12 kHz. Gen 2 runs at its 20 kHz design point.</aside>
   </section>
 
   <!-- ═════════════ 10a · GEN 2 SENSORLESS ═════════════ -->
-  <section class="slide sl" data-scene="none" data-title="Gen 2 sensorless">
+  <section class="slide sl" data-scene="none" data-title="Gen 2 at 20 kHz">
     <div class="eyebrow in">10a · The result</div>
-    <h2 class="in">Gen 2 runs sensorless at pack voltage</h2>
-    <div class="vids ba in">
-      <figure class="tall"><video src="vid/sensorless_struggle.mp4" poster="vid/sensorless_struggle.jpg" controls preload="metadata" playsinline></video><figcaption><b>Before · Gen 1 SiC</b>Sensorless, struggling to run</figcaption></figure>
+    <h2 class="in">Gen 2 runs at 20 kHz, at pack voltage</h2>
+    <div class="vids ba2 in">
+      <figure class="wide"><video src="vid/top_speed.mp4" poster="vid/top_speed.jpg" controls preload="metadata" playsinline></video><figcaption><b>Before · Gen 1 SiC</b>About 12.4 kHz, resolver. Audible switching whine</figcaption></figure>
       <i class="arrow">→</i>
-      <figure class="wide"><video src="vid/gen2_sensorless.mp4" poster="vid/gen2_sensorless.jpg" controls preload="metadata" playsinline></video><figcaption><b>After · Gen 2 SiC</b>Sensorless at pack voltage</figcaption></figure>
+      <figure class="wide"><video src="vid/gen2_sensorless.mp4" poster="vid/gen2_sensorless.jpg" controls preload="metadata" playsinline></video><figcaption><b>After · Gen 2 SiC</b>20 kHz, sensorless, pack voltage</figcaption></figure>
     </div>
-    <aside class="notes">Same control approach, new power stage. Gen 1 couldn't hold the motor sensorless; Gen 2, with the switching loop cut from about 74 nH to a few nH, runs sensorless at full pack voltage. Play the Gen 1 clip briefly as a reminder, then the Gen 2 clip.</aside>
+    <aside class="notes">Gen 1 at about 12 kHz, with the switching whine. Gen 2 at its 20 kHz design point, at pack voltage, and even running sensorless. With a few nH of loop, each edge is clean enough that 20 kHz works.</aside>
   </section>
 
   <!-- ═════════════ 10 · VALIDATION ═════════════ -->
@@ -407,21 +427,25 @@
     <h2 class="in">What's measured, what's simulated, what's next</h2>
     <div class="two in">
       <table class="cmp">
-        <tr><td>Gen 1 sensorless failure; Gen 2 runs sensorless at pack voltage</td><td>Observed (video)</td></tr>
+        <tr><td>Gen 1 stuttered at 20 kHz; ran at about 12 kHz</td><td>Observed (video, bench)</td></tr>
+        <tr><td>Noisy current and voltage calibration on Gen 1</td><td>Observed (VESC calibration)</td></tr>
+        <tr><td>Gen 1 ended up at about 12.4 kHz</td><td>Measured (audio of test video)</td></tr>
+        <tr><td>Gen 2 runs at 20 kHz, pack voltage</td><td>Observed (video)</td></tr>
         <tr><td>Loop 74 nH → few nH</td><td>Extracted from layout</td></tr>
-        <tr><td>Overshoot and ~40 MHz ringing</td><td>Simulated</td></tr>
-        <tr><td>Ringing corrupts the sense channels</td><td class="hot">Hypothesis</td></tr>
+        <tr><td>Overshoot, ringing, switching loss</td><td>Simulated</td></tr>
+        <tr><td>That noise came from the switching loop</td><td class="hot">Strong hypothesis</td></tr>
       </table>
       <div>
         <ul class="bul">
-          <li><b>Ringing frequency</b> on a scope: ~40 MHz on Gen 1 confirms the 74 nH</li>
-          <li><b>Sense output at the ADC pin</b> with PWM edges, Gen 1 vs Gen 2</li>
+          <li><b>Calibration noise</b> on Gen 2 vs Gen 1, and Gen 1 at 12 vs 20 kHz</li>
+          <li><b>Sense-amp settling</b> after an edge, on a scope</li>
+          <li><b>Ringing frequency:</b> ~40 MHz on Gen 1 confirms the 74 nH</li>
           <li><b>Double-pulse test</b> against the simulation</li>
         </ul>
         <p class="para">Lesson: with wide-bandgap devices the switching loop is a requirement from day one. Budget it, extract it, keep the sensing away from it.</p>
       </div>
     </div>
-    <aside class="notes">Be explicit about evidence levels, and name the cheapest confirmation: the ringing frequency.</aside>
+    <aside class="notes">Be explicit about evidence levels. The switching frequency is measured from our own audio; the mechanism linking the loop to the 20 kHz problem is still a hypothesis. The cheapest confirmation is logging phase-current noise at 12 and 20 kHz on both boards.</aside>
   </section>
 
   <section class="slide next" data-scene="none" data-title="Ongoing" data-hidden>
@@ -600,6 +624,6 @@
 <div id="notes"></div>
 <div id="loader"><div class="ring"></div><span>loading CAD…</span></div>
 
-<script type="module" src="js/main.js?v=20261205151648"></script>
+<script type="module" src="js/main.js?v=20261206134430"></script>
 </body>
 </html>

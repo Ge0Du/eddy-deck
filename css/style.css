@@ -502,3 +502,17 @@ section[data-title="Back to it"] .para { margin-top: 18px; }
 .lcwrap .fets figcaption { font-size: 13px; color: var(--mute); margin-top: 6px; line-height:1.35; }
 .lcwrap .fets figcaption b { display:block; color:#fff; font-weight:500; font-size: 15px; }
 .lcwrap .fetnote { font-size: 12px; color: var(--mute); margin: 0; }
+
+.two.fsw { grid-template-columns: 1fr 1.05fr; align-items: start; gap: 48px; }
+.two.fsw figure { margin: 0; } .two.fsw .fig { max-height: 470px; width: 100%; object-fit: contain; }
+.two.fsw figcaption { font-size: 14px; color: var(--mute); margin-top: 8px; }
+.two.fsw .bul li { margin-bottom: 10px; }
+.vids.ba2 { margin-top: 50px; gap: 30px; }
+.vids.ba2 .wide video { width: 640px; }
+.vids.ba2 .arrow { font-style: normal; color: var(--red); font-size: 34px; }
+
+.f3 { display:grid; grid-template-columns: 1fr auto auto; gap: 32px; align-items:start; margin-top: 24px; }
+.f3 .vid1 video { height: 440px; }
+.f3 .spec { margin:0; width: 520px; } .f3 .spec img { width: 100%; display:block; }
+.f3 figcaption { font-size: 14px; color: var(--mute); margin-top: 8px; } .f3 figcaption b { display:block; color:#fff; font-weight:500; font-size:15px; }
+.f3 .bul li { margin-bottom: 6px; }
