@@ -6,8 +6,8 @@
 <title>Tesla Optimus Panel Presentation · Du</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Roboto+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="css/style.css?v=20261206161032">
-<script type="importmap">{"imports": {"three": "./vendor/three.module.min.js?v=20261206161032", "./js/boards.js": "./js/boards.js?v=20261206161032", "./js/config.js": "./js/config.js?v=20261206161032", "./js/main.js": "./js/main.js?v=20261206161032", "./js/scene.js": "./js/scene.js?v=20261206161032", "./js/viz.js": "./js/viz.js?v=20261206161032", "./vendor/addons/BufferGeometryUtils.js": "./vendor/addons/BufferGeometryUtils.js?v=20261206161032", "./vendor/addons/GLTFLoader.js": "./vendor/addons/GLTFLoader.js?v=20261206161032", "./vendor/addons/OrbitControls.js": "./vendor/addons/OrbitControls.js?v=20261206161032", "./vendor/addons/RoomEnvironment.js": "./vendor/addons/RoomEnvironment.js?v=20261206161032", "./vendor/addons/meshopt_decoder.module.js": "./vendor/addons/meshopt_decoder.module.js?v=20261206161032"}}</script>
+<link rel="stylesheet" href="css/style.css?v=20261206162253">
+<script type="importmap">{"imports": {"three": "./vendor/three.module.min.js?v=20261206162253", "./js/boards.js": "./js/boards.js?v=20261206162253", "./js/config.js": "./js/config.js?v=20261206162253", "./js/main.js": "./js/main.js?v=20261206162253", "./js/scene.js": "./js/scene.js?v=20261206162253", "./js/viz.js": "./js/viz.js?v=20261206162253", "./vendor/addons/BufferGeometryUtils.js": "./vendor/addons/BufferGeometryUtils.js?v=20261206162253", "./vendor/addons/GLTFLoader.js": "./vendor/addons/GLTFLoader.js?v=20261206162253", "./vendor/addons/OrbitControls.js": "./vendor/addons/OrbitControls.js?v=20261206162253", "./vendor/addons/RoomEnvironment.js": "./vendor/addons/RoomEnvironment.js?v=20261206162253", "./vendor/addons/meshopt_decoder.module.js": "./vendor/addons/meshopt_decoder.module.js?v=20261206162253"}}</script>
 </head>
 <body>
 
@@ -97,7 +97,7 @@
       </div>
       <div class="col" data-gen="g2s" style="--c:#e31937">
         <div class="when now"><i></i>Fall 2026 → now</div>
-        <div class="car">In design</div>
+        <div class="car">Bring-up and testing</div>
         <div class="role arch">Architecture · guidance · review</div>
         <p>Designed by my mentee with guidance from me and the current HV Lead.</p>
       </div>
@@ -261,14 +261,8 @@
   <section class="slide sl" data-scene="none" data-title="Back to it">
     <div class="eyebrow in">04b · After competition</div>
     <h2 class="in">Why couldn't it switch at 20 kHz?</h2>
-    <p class="para in">That kept bugging me after comp. Before we designed Gen 2, I dug into how SiC power stages are meant to be architected. A lot of what we'd done on Gen 1 was working against us.</p>
-    <div class="three finds in">
-      <div class="step" data-step="1"><em>Gen 1 → Gen 2</em><b>Half-bridge package, not two discretes</b><span>Both FETs share one package, so the switching loop inside it is far smaller than across two separate parts.</span></div>
-      <div class="step" data-step="2"><em>Gen 1 → Gen 2</em><b>TS+ and TS− on the same side</b><span>Gen 1's discretes put TS+ and TS− at opposite ends, 38 mm apart. The half-bridge has them side by side, so the loop stays tight.</span></div>
-      <div class="step" data-step="3"><em>Gen 1 → Gen 2</em><b>Stacked planes, caps at the switch</b><span>TS+ directly over TS−, and the bulk film cap replaced by ceramic capacitors right next to each half-bridge.</span></div>
-    </div>
-    <p class="fine in step" data-step="3">Next: what those choices actually cost, measured from the Gen 1 layout.</p>
-    <aside class="notes">After comp, not being able to run at 20 kHz kept bugging me, so before we started Gen 2 I went deep on SiC power-stage architecture. What I found was that a lot of our Gen 1 choices were faulty for SiC. First, two discrete FETs instead of a half-bridge package: the half-bridge keeps the switching loop inside one package. Second, the discretes put TS+ and TS− at far ends; the half-bridge has them on the same side, so the loop is small. Third, side-by-side copper and one bulk cap, instead of stacked planes and caps at the switch. The next slides put numbers on it.</aside>
+    <p class="para in big">That kept bugging me after comp. Before we designed Gen 2, I dug into how SiC power stages are meant to be built, and went back to our Gen 1 layout to measure it.</p>
+    <aside class="notes">After comp, not being able to run at 20 kHz kept bugging me. Before we started Gen 2, I read up on how SiC power stages are supposed to be laid out and went back to our own Gen 1 layout with that lens. The next slide is what I found.</aside>
   </section>
 
   <!-- ═════════════ 5 · WHY IT FAILED ═════════════ -->
@@ -632,6 +626,6 @@
 <div id="notes"></div>
 <div id="loader"><div class="ring"></div><span>loading CAD…</span></div>
 
-<script type="module" src="js/main.js?v=20261206161032"></script>
+<script type="module" src="js/main.js?v=20261206162253"></script>
 </body>
 </html>
