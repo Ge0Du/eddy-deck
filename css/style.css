@@ -542,3 +542,6 @@ section[data-title="Why 20 kHz"] .result { margin-top: 6px; }
 .lcwrap .fets.cmp2 img { display:block; height:auto; }
 
 .para.big { font-size: 26px; line-height: 1.5; max-width: 1100px; margin-top: 30px; color: #d6d6d6; }
+
+.fig.gb { display:block; width: 100%; max-height: 430px; object-fit: contain; margin-top: 8px; }
+section[data-title="Sense ground"] .lcstats b { font-size: 22px; }

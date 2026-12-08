@@ -6,8 +6,8 @@
 <title>Tesla Optimus Panel Presentation · Du</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Roboto+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="css/style.css?v=20261206163057">
-<script type="importmap">{"imports": {"three": "./vendor/three.module.min.js?v=20261206163057", "./js/boards.js": "./js/boards.js?v=20261206163057", "./js/config.js": "./js/config.js?v=20261206163057", "./js/main.js": "./js/main.js?v=20261206163057", "./js/scene.js": "./js/scene.js?v=20261206163057", "./js/viz.js": "./js/viz.js?v=20261206163057", "./vendor/addons/BufferGeometryUtils.js": "./vendor/addons/BufferGeometryUtils.js?v=20261206163057", "./vendor/addons/GLTFLoader.js": "./vendor/addons/GLTFLoader.js?v=20261206163057", "./vendor/addons/OrbitControls.js": "./vendor/addons/OrbitControls.js?v=20261206163057", "./vendor/addons/RoomEnvironment.js": "./vendor/addons/RoomEnvironment.js?v=20261206163057", "./vendor/addons/meshopt_decoder.module.js": "./vendor/addons/meshopt_decoder.module.js?v=20261206163057"}}</script>
+<link rel="stylesheet" href="css/style.css?v=20261207211634">
+<script type="importmap">{"imports": {"three": "./vendor/three.module.min.js?v=20261207211634", "./js/boards.js": "./js/boards.js?v=20261207211634", "./js/config.js": "./js/config.js?v=20261207211634", "./js/main.js": "./js/main.js?v=20261207211634", "./js/scene.js": "./js/scene.js?v=20261207211634", "./js/viz.js": "./js/viz.js?v=20261207211634", "./vendor/addons/BufferGeometryUtils.js": "./vendor/addons/BufferGeometryUtils.js?v=20261207211634", "./vendor/addons/GLTFLoader.js": "./vendor/addons/GLTFLoader.js?v=20261207211634", "./vendor/addons/OrbitControls.js": "./vendor/addons/OrbitControls.js?v=20261207211634", "./vendor/addons/RoomEnvironment.js": "./vendor/addons/RoomEnvironment.js?v=20261207211634", "./vendor/addons/meshopt_decoder.module.js": "./vendor/addons/meshopt_decoder.module.js?v=20261207211634"}}</script>
 </head>
 <body>
 
@@ -49,17 +49,17 @@
       <div class="about in">
         <h4>Northwestern Formula Racing <small>Power Electronics Lead · 2023 – Present</small></h4>
         <ul>
-          <li><b>Traction Inverters</b><span>Rear 90 kW IGBT Inverter: 10% Lower Power Loss, 20% Smaller Package</span><span>New 66 kW Dual SiC Inverter For The Front Hub Motors, Then Oversaw Its Second Iteration: 23% Smaller</span></li>
-          <li><b>Battery Systems</b><span>Led Several Iterations Of The Custom HV BMS, With A New Cell Balancing And Charging Algorithm</span></li>
-          <li><b>Vehicle Architecture</b><span>How The HV System Fits Together Across The Car</span></li>
+          <li><b>Traction Inverters</b><span>Rear 90 kW IGBT inverter: 10% lower power loss, 20% smaller package</span><span>New 66 kW dual SiC inverter for the front hub motors, then oversaw its second iteration: 23% smaller</span></li>
+          <li><b>Battery Systems</b><span>Led several iterations of the custom HV BMS, with a new cell balancing and charging algorithm</span></li>
+          <li><b>Vehicle Architecture</b><span>How the HV system fits together across the car</span></li>
         </ul>
       </div>
       <div class="jobs in">
         <h4>Internships <small>2025 – 2026</small></h4>
         <ul>
-          <li><b>Tesla Optimus</b><small>Actuator Manufacturing Test Software · Fall 2026</small><span>Manufacturing Test For Optimus Actuators</span></li>
-          <li><b>Blue Origin</b><small>Electrical Power Systems · Summer 2026</small><span>Mission-Cycle Power And Fault Simulation, Architected A Power System Variant For A New Mission, Rebalanced Power Channels To Just Under 100% Use</span></li>
-          <li><b>EVgo</b><small>Embedded Systems · Compliance, Safety &amp; Interop · 2025</small><span>Control Pilot And Temperature Test Board, IMD Isolation Tester: Up To 60% Faster Charger Testing. C++ V2G Logger Triggered On J1772 Plug State</span></li>
+          <li><b>Tesla Optimus</b><small>Actuator Manufacturing Test Software · Fall 2026</small><span>Manufacturing test for Optimus actuators</span></li>
+          <li><b>Blue Origin</b><small>Electrical Power Systems · Summer 2026</small><span>Mission-cycle power and fault simulation, architected a power system variant for a new mission, rebalanced power channels to just under 100% use</span></li>
+          <li><b>EVgo</b><small>Embedded Systems · Compliance, Safety &amp; Interop · 2025</small><span>Control pilot and temperature test board, IMD isolation tester: up to 60% faster charger testing. C++ V2G logger triggered on J1772 plug state</span></li>
         </ul>
       </div>
     </div>
@@ -261,8 +261,8 @@
   <section class="slide sl" data-scene="none" data-title="Back to it">
     <div class="eyebrow in">04b · After competition</div>
     <h2 class="in">Why couldn't it switch at 20 kHz?</h2>
-    <p class="para in big">That kept bugging me after comp. Before we designed Gen 2, I dug into how SiC power stages are meant to be built, and went back to our Gen 1 layout to measure it.</p>
-    <aside class="notes">After comp, not being able to run at 20 kHz kept bugging me. Before we started Gen 2, I read up on how SiC power stages are supposed to be laid out and went back to our own Gen 1 layout with that lens. The next slide is what I found.</aside>
+    <p class="para in big">That kept bugging me after comp. The clue was the noisy calibration, so I traced how the current and voltage sensing is referenced, back into the power stage.</p>
+    <aside class="notes">After comp, not being able to run at 20 kHz kept bugging me. The clue was the calibration: the sense readings were noisy even with nothing happening. So I traced how the sensing is referenced, back into the power stage.</aside>
   </section>
 
   <!-- ═════════════ 5 · WHY IT FAILED ═════════════ -->
@@ -290,9 +290,23 @@
     <aside class="notes">The mechanism. Moving from IGBT modules to discrete SiC made the switching loop ours, and edges got several times faster. Every edge overshoots and rings, and that couples into the isolated current and voltage sensing, which then needs a few microseconds to settle. Each edge does the same damage at any switching frequency, but at 20 kHz there's less time between edges, there are 1.6 times as many of them, and the dead-time voltage error is 1.6 times bigger. So the feedback the controller relies on gets worse, and we had to back off to about 12 kHz. The next slides quantify the loop and the edge.</aside>
   </section>
 
+  <!-- ═════════════ 5 · SENSE GROUND ═════════════ -->
+  <section class="slide sl" data-scene="none" data-title="Sense ground">
+    <div class="eyebrow heat in">05 · Where the noise gets in</div>
+    <h2 class="in">The sensing straddles the switching loop</h2>
+    <img class="fig gb in" src="img/ground_bounce.png" alt="Simplified schematic: the divider returns to TS-, the AMC1311 is referenced to the low-side source, with part of the switching loop between them">
+    <div class="three lcstats in">
+      <div><b>Two different grounds</b><span>The divider returns to TS−. The AMC1311 measures against the low-side source, shared by all three phases.</span></div>
+      <div><b>Part of the loop sits between them</b><span>At every edge, L·di/dt across it lands on the amplifier input, not divided down. About 3 V per nH.</span></div>
+      <div><b>So: how big is that loop?</b><span>The bigger the loop, the bigger the bounce, and 20 kHz has 1.6× the edges. Next: measure it.</span></div>
+    </div>
+    <p class="fine in">From the Gen 1 power and driver board schematics. Bounce estimated from the simulated turn-off di/dt (~3 A/ns); a scope measurement is the next step.</p>
+    <aside class="notes">Tracing the sensing: each phase voltage is a divider from the phase node to TS−, into an AMC1311. But the AMC1311 doesn't measure against TS− at the divider. Its ground is the low-side source net, which on our driver board is shared by all three phases and the DC-bus sensor. Between those two points is the FET's source lead and the TS− copper, which is part of the switching loop. At every edge, L times di/dt across that piece shows up right at the amplifier input, without the 1-in-301 divider. At about 3 amps per nanosecond, that's roughly 3 volts per nanohenry. That explains noisy readings, even in calibration, and it gets worse at 20 kHz with 1.6 times the edges. Which raised the real question: how big is our loop?</aside>
+  </section>
+
   <!-- ═════════════ 6 · WHERE IT FELL SHORT ═════════════ -->
   <section class="slide sl" data-scene="none" data-title="Shortfall">
-    <div class="eyebrow in">05 · Where the design fell short</div>
+    <div class="eyebrow in">06 · How big is the loop</div>
     <h2 class="in">69 nH in the switching loop, extracted from our own layout</h2>
     <img class="fig in" src="img/loop_gen1.png" alt="Simulated high-frequency current flow on the Gen 1 power board, top and bottom copper">
     <div class="three in">
@@ -306,7 +320,7 @@
 
   <!-- ═════════════ 7 · CONSEQUENCE ═════════════ -->
   <section class="slide sl" data-scene="none" data-title="Consequence">
-    <div class="eyebrow in">06 · What that did</div>
+    <div class="eyebrow in">07 · What that did</div>
     <h2 class="in">Every turn-off rings for about 100 ns</h2>
     <div class="two wide in">
       <img class="fig" src="img/dpt_gen1.png" alt="Simulated turn-off at 432 V and 504 V, 85 A">
@@ -361,7 +375,7 @@
 
   <!-- ═════════════ 9 · LAYOUT COMPARE ═════════════ -->
   <section class="slide sl" data-scene="none" data-title="Layout compare">
-    <div class="eyebrow in">07 · Layout, Gen 1 vs Gen 2</div>
+    <div class="eyebrow in">08 · Layout, Gen 1 vs Gen 2</div>
     <h2 class="in">Same job, different layout</h2>
     <div class="lcwrap in">
       <img class="fig lc" src="img/layout_compare.png" alt="Gen 1 and Gen 2 power-board layouts side by side, same scale">
@@ -385,7 +399,7 @@
 
   <!-- ═════════════ 9 · GEN 2 ═════════════ -->
   <section class="slide sl" data-scene="none" data-title="Gen 2 fix">
-    <div class="eyebrow in">08 · How we fixed it on Gen 2</div>
+    <div class="eyebrow in">09 · How we fixed it on Gen 2</div>
     <h2 class="in">What I learned, and what we changed</h2>
     <div class="g2big in">
       <figure><img class="fig" src="img/loop_gen2.png" alt="Gen 2 plane-pair switching current density"><figcaption>Gen 2: the switching current stays between the half-bridge and its nearest CeraLinks</figcaption></figure>
@@ -398,7 +412,7 @@
 
   <!-- ═════════════ 10a · GEN 2 SENSORLESS ═════════════ -->
   <section class="slide sl" data-scene="none" data-title="Gen 2 at 20 kHz">
-    <div class="eyebrow in">08a · The result</div>
+    <div class="eyebrow in">09a · The result</div>
     <h2 class="in">Gen 2 runs at 20 kHz, at pack voltage</h2>
     <div class="vids ba2 in">
       <figure class="wide"><video src="vid/top_speed.mp4" poster="vid/top_speed.jpg" controls preload="metadata" playsinline></video><figcaption><b>Before · Gen 1 SiC</b>About 12.4 kHz, resolver. Audible switching whine</figcaption></figure>
@@ -410,7 +424,7 @@
 
   <!-- ═════════════ 10 · VALIDATION ═════════════ -->
   <section class="slide sl" data-scene="none" data-title="Validation">
-    <div class="eyebrow in">09 · Closing the loop</div>
+    <div class="eyebrow in">10 · Closing the loop</div>
     <h2 class="in">What's measured, what's simulated, what's next</h2>
     <div class="two in">
       <table class="cmp">
@@ -626,6 +640,6 @@
 <div id="notes"></div>
 <div id="loader"><div class="ring"></div><span>loading CAD…</span></div>
 
-<script type="module" src="js/main.js?v=20261206163057"></script>
+<script type="module" src="js/main.js?v=20261207211634"></script>
 </body>
 </html>
