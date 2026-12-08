@@ -6,8 +6,8 @@
 <title>Tesla Optimus Panel Presentation · Du</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Roboto+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="css/style.css?v=20261207211634">
-<script type="importmap">{"imports": {"three": "./vendor/three.module.min.js?v=20261207211634", "./js/boards.js": "./js/boards.js?v=20261207211634", "./js/config.js": "./js/config.js?v=20261207211634", "./js/main.js": "./js/main.js?v=20261207211634", "./js/scene.js": "./js/scene.js?v=20261207211634", "./js/viz.js": "./js/viz.js?v=20261207211634", "./vendor/addons/BufferGeometryUtils.js": "./vendor/addons/BufferGeometryUtils.js?v=20261207211634", "./vendor/addons/GLTFLoader.js": "./vendor/addons/GLTFLoader.js?v=20261207211634", "./vendor/addons/OrbitControls.js": "./vendor/addons/OrbitControls.js?v=20261207211634", "./vendor/addons/RoomEnvironment.js": "./vendor/addons/RoomEnvironment.js?v=20261207211634", "./vendor/addons/meshopt_decoder.module.js": "./vendor/addons/meshopt_decoder.module.js?v=20261207211634"}}</script>
+<link rel="stylesheet" href="css/style.css?v=20261207223833">
+<script type="importmap">{"imports": {"three": "./vendor/three.module.min.js?v=20261207223833", "./js/boards.js": "./js/boards.js?v=20261207223833", "./js/config.js": "./js/config.js?v=20261207223833", "./js/main.js": "./js/main.js?v=20261207223833", "./js/scene.js": "./js/scene.js?v=20261207223833", "./js/viz.js": "./js/viz.js?v=20261207223833", "./vendor/addons/BufferGeometryUtils.js": "./vendor/addons/BufferGeometryUtils.js?v=20261207223833", "./vendor/addons/GLTFLoader.js": "./vendor/addons/GLTFLoader.js?v=20261207223833", "./vendor/addons/OrbitControls.js": "./vendor/addons/OrbitControls.js?v=20261207223833", "./vendor/addons/RoomEnvironment.js": "./vendor/addons/RoomEnvironment.js?v=20261207223833", "./vendor/addons/meshopt_decoder.module.js": "./vendor/addons/meshopt_decoder.module.js?v=20261207223833"}}</script>
 </head>
 <body>
 
@@ -218,50 +218,48 @@
   <!-- ═════════════ 4 · GEN 1 FAILED ═════════════ -->
   <section class="slide sl" data-scene="none" data-title="Failure">
     <div class="eyebrow heat in">04 · Where Gen 1 fell short</div>
-    <h2 class="in">Gen 1 SiC couldn't run at its 20 kHz design point</h2>
+    <h2 class="in">Gen 1 SiC "didn't" work</h2>
     <div class="f3 f2 in">
       <div>
         <h4 class="hl">Designed for</h4>
         <ul class="bul">
           <li>20 kHz switching, sized for thermals and current ripple</li>
         </ul>
-        <h4 class="hl">What happened</h4>
+        <h4 class="hl">Bad voltage offsets</h4>
         <ul class="bul">
-          <li>At 20 kHz it stuttered and wouldn't run</li>
-          <li>We kept dropping the switching frequency until it ran, at about 12 kHz</li>
-          <li>Current and voltage calibration was very noisy, even in VESC's own calibration: noise was getting into the sense lines</li>
+          <li>Current and voltage calibration was very noisy, even in VESC's own calibration</li>
+          <li>Something was getting into the sense lines</li>
         </ul>
-        <h4 class="hl">What 12 kHz cost us</h4>
+        <h4 class="hl">Poor sensorless control at high switching frequency</h4>
         <ul class="bul">
-          <li>About 1.6× the current ripple of the design</li>
-          <li>An audible switching whine</li>
-          <li>Fewer current samples per motor cycle</li>
+          <li>At 20 kHz the motor stuttered and wouldn't run sensorless</li>
+          <li>The higher the switching frequency, the worse it got</li>
         </ul>
       </div>
-      <figure class="vid1"><video src="vid/sensorless_struggle.mp4" poster="vid/sensorless_struggle.jpg" controls preload="metadata" playsinline></video><figcaption><b>Gen 1 SiC, stuttering</b>Click to play with sound</figcaption></figure>
+      <figure class="vid1"><video src="vid/sensorless_struggle.mp4" poster="vid/sensorless_struggle.jpg" controls preload="metadata" playsinline></video><figcaption><b>Gen 1 SiC, sensorless, stuttering</b>Click to play with sound</figcaption></figure>
     </div>
-    <aside class="notes">Gen 1 SiC was designed to switch at 20 kHz; the thermal and ripple numbers assumed it. At 20 kHz it stuttered and wouldn't run, so we kept stepping the switching frequency down until it ran, at about 12 kHz. The tell was calibration: the current and voltage readings were very noisy, even in VESC's own calibration, so noise was getting into the sense lines. Running at 12 kHz cost us ripple, noise and control bandwidth.</aside>
+    <aside class="notes">Gen 1 SiC was designed to switch at 20 kHz; the thermal and ripple numbers assumed it. And it "didn't" work. Two symptoms. First, bad voltage offsets: the current and voltage calibration was very noisy, even in VESC's own calibration, so something was getting into the sense lines. Second, poor sensorless control at high switching frequency: at 20 kHz it stuttered and wouldn't run, and it got worse the higher we went. Play the clip.</aside>
   </section>
 
   <!-- ═════════════ 4a · RESOLVER ═════════════ -->
   <section class="slide sl" data-scene="none" data-title="Resolver">
     <div class="eyebrow in">04a · Getting it running</div>
-    <h2 class="in">At 12 kHz, it ran</h2>
-    <p class="sub in">On the resolver at about 12 kHz, we got it up to speed.</p>
+    <h2 class="in">How we got it working</h2>
+    <p class="sub in">We stepped the switching frequency down until it ran, at about 12 kHz, and used the resolver instead of sensorless. That got it up to speed, at the cost of 1.6× the ripple, an audible whine and less control bandwidth.</p>
     <div class="vids three3 in">
       <figure class="wide"><video src="vid/emrax_resolver.mp4" poster="vid/emrax_resolver.jpg" controls preload="metadata" playsinline></video><figcaption><b>1 · On an EMRAX</b>Same drive, resolver</figcaption></figure>
       <figure class="wide"><video src="vid/low_rpm_resolver.mp4" poster="vid/low_rpm_resolver.jpg" controls preload="metadata" playsinline></video><figcaption><b>2 · Low rpm</b>Our motor, resolver</figcaption></figure>
       <figure class="wide"><video src="vid/top_speed.mp4" poster="vid/top_speed.jpg" controls preload="metadata" playsinline></video><figcaption><b>3 · Top speed</b>At the proper voltage. Listen for the whine</figcaption></figure>
     </div>
     <div class="result step" data-step="1"><b>But</b><span>Up to speed, then we hit problems with the motor design itself. We never fully exercised the inverter before competition.</span></div>
-    <aside class="notes">At about 12 kHz it runs: first on an EMRAX, then our motor at low rpm, then up to top speed at the proper voltage. In the top-speed clip you can hear the high-pitched switching whine. Then the motor itself gave us trouble, so the inverter never got a full workout before comp.</aside>
+    <aside class="notes">We stepped the switching frequency down until it ran, at about 12 kHz, on the resolver instead of sensorless. First on an EMRAX, then our motor at low rpm, then up to top speed at the proper voltage. In the top-speed clip you can hear the high-pitched switching whine. Then the motor itself gave us trouble, so the inverter never got a full workout before comp.</aside>
   </section>
 
   <!-- ═════════════ 4b · BACK TO THE ROOT CAUSE ═════════════ -->
   <section class="slide sl" data-scene="none" data-title="Back to it">
     <div class="eyebrow in">04b · After competition</div>
-    <h2 class="in">Why couldn't it switch at 20 kHz?</h2>
-    <p class="para in big">That kept bugging me after comp. The clue was the noisy calibration, so I traced how the current and voltage sensing is referenced, back into the power stage.</p>
+    <h2 class="in">So what was the core issue?</h2>
+    <p class="para in big">It ran, but on a workaround. After comp that kept bugging me. The clue was the noisy calibration, so I traced how the current and voltage sensing is referenced, back into the power stage.</p>
     <aside class="notes">After comp, not being able to run at 20 kHz kept bugging me. The clue was the calibration: the sense readings were noisy even with nothing happening. So I traced how the sensing is referenced, back into the power stage.</aside>
   </section>
 
@@ -640,6 +638,6 @@
 <div id="notes"></div>
 <div id="loader"><div class="ring"></div><span>loading CAD…</span></div>
 
-<script type="module" src="js/main.js?v=20261207211634"></script>
+<script type="module" src="js/main.js?v=20261207223833"></script>
 </body>
 </html>
