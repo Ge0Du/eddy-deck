@@ -6,8 +6,8 @@
 <title>Tesla Optimus Panel Presentation · Du</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Roboto+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="css/style.css?v=20261207223833">
-<script type="importmap">{"imports": {"three": "./vendor/three.module.min.js?v=20261207223833", "./js/boards.js": "./js/boards.js?v=20261207223833", "./js/config.js": "./js/config.js?v=20261207223833", "./js/main.js": "./js/main.js?v=20261207223833", "./js/scene.js": "./js/scene.js?v=20261207223833", "./js/viz.js": "./js/viz.js?v=20261207223833", "./vendor/addons/BufferGeometryUtils.js": "./vendor/addons/BufferGeometryUtils.js?v=20261207223833", "./vendor/addons/GLTFLoader.js": "./vendor/addons/GLTFLoader.js?v=20261207223833", "./vendor/addons/OrbitControls.js": "./vendor/addons/OrbitControls.js?v=20261207223833", "./vendor/addons/RoomEnvironment.js": "./vendor/addons/RoomEnvironment.js?v=20261207223833", "./vendor/addons/meshopt_decoder.module.js": "./vendor/addons/meshopt_decoder.module.js?v=20261207223833"}}</script>
+<link rel="stylesheet" href="css/style.css?v=20261207224003">
+<script type="importmap">{"imports": {"three": "./vendor/three.module.min.js?v=20261207224003", "./js/boards.js": "./js/boards.js?v=20261207224003", "./js/config.js": "./js/config.js?v=20261207224003", "./js/main.js": "./js/main.js?v=20261207224003", "./js/scene.js": "./js/scene.js?v=20261207224003", "./js/viz.js": "./js/viz.js?v=20261207224003", "./vendor/addons/BufferGeometryUtils.js": "./vendor/addons/BufferGeometryUtils.js?v=20261207224003", "./vendor/addons/GLTFLoader.js": "./vendor/addons/GLTFLoader.js?v=20261207224003", "./vendor/addons/OrbitControls.js": "./vendor/addons/OrbitControls.js?v=20261207224003", "./vendor/addons/RoomEnvironment.js": "./vendor/addons/RoomEnvironment.js?v=20261207224003", "./vendor/addons/meshopt_decoder.module.js": "./vendor/addons/meshopt_decoder.module.js?v=20261207224003"}}</script>
 </head>
 <body>
 
@@ -22,10 +22,7 @@
     <div class="tag in">Tesla panel · prep</div>
     <h1 class="in">Tesla Optimus<br>Panel Presentation</h1>
     <div class="byline in"><span>Du</span><span class="dot"></span><span>Northwestern Formula Racing</span><span class="dot"></span><span>Dec 2026</span></div>
-    <div class="hint in">← → change slides · drag to rotate the 3D · scroll to zoom · N for notes</div>
-    <aside class="notes">
-      Intro: who I am and the inverter team, then the problem we are going to walk through.
-    </aside>
+    <div class="hint in">← → change slides · drag to rotate the 3D · scroll to zoom</div>
   </section>
 
   <!-- ═════════════ INTRO ═════════════ -->
@@ -63,9 +60,6 @@
         </ul>
       </div>
     </div>
-    <aside class="notes">
-      Quick intro: EE at Northwestern, graduating June 2027. On Northwestern Formula Racing: took the 90 kW rear IGBT inverter forward (10% lower loss, 20% smaller), designed the 66 kW dual SiC front inverter and oversaw its second iteration (23% smaller), and led the HV BMS before that. Internships: Tesla Optimus actuator manufacturing test software this fall; Blue Origin electrical power systems this summer (mission-cycle power and fault simulation, power-channel allocation); EVgo in 2025 (charger test hardware, IMD tester, V2G logging). Then: context on the team and hardware, and the eddy-current problem from symptom to root cause.
-    </aside>
   </section>
 
   <!-- ═════════════ 1 · TEAM + HARDWARE (one slide, no steps) ═════════════ -->
@@ -109,9 +103,6 @@
       </div>
     </div>
 
-    <aside class="notes">
-      Top: all four inverters to scale. Bottom: the timeline. 2024–25 I was BMS lead, shadowing the Gen 1 IGBT. Fall 2025 I designed Gen 2 IGBT (Sep–Nov) and tested it in January. Spring 2026 Gen 1 SiC Dual: design Feb–Mar, bring-up Mar–Jun, mentoring a first-year, with the former inverter lead (team chief at the time) overseeing. Now Gen 2 SiC is designed by that mentee and the HV lead; I own architecture, guidance and review. All three built units are shown as the inverter on its cold plate, no enclosure or busbars: Gen 1 IGBT 2.9 L (with DC link cap and current sensors), Gen 2 IGBT 2.0 L, Gen 1 SiC Dual 1.5 L while driving two motors. Gen 2 SiC is boards only so far (0.65 L). The industry reference is a packaged unit, 1.2 L.
-    </aside>
   </section>
 
   <!-- ═════════════ 3 · PLACEMENT IN THE CAR ═════════════ -->
@@ -124,9 +115,6 @@
       <span class="step" data-step="1"></span>
       <span class="step" data-step="2"></span>
     </div>
-    <aside class="notes">
-      One step per car. NFR25: Gen 1 IGBT at the rear driving a single motor. NFR26: Gen 1 SiC Dual up front between the front wheels under the driver's legs for the front hub motors, plus Gen 2 IGBT at the rear. NFR27: four hub motors, so two Gen 2 SiC Duals, front and rear. The move to hub motors is what put a rotating outrunner next to a metal scatter shield, which is where the problem comes from.
-    </aside>
   </section>
 
   <!-- ═════════════ GEN 1 SiC DUAL · SYSTEM ARCHITECTURE ═════════════ -->
@@ -164,9 +152,6 @@
       <div class="out"><span>→ front-left hub motor</span><span>→ front-right hub motor</span></div>
     </div>
 
-    <aside class="notes">
-      The Gen 1 SiC Dual is two complete inverters sharing one power board and DC link. Each motor channel has its own control board (STM32F405, resolver-to-digital converter, CAN, analog front end) and its own gate driver board. The isolation barrier sits on the driver board: gate drivers, current and voltage sensing all cross it. The power board carries both three-phase SiC bridges, the phase shunts, sense dividers and the DC link.
-    </aside>
   </section>
 
   <!-- ═════════════ POWER BOARD DEEP DIVE ═════════════ -->
@@ -181,7 +166,6 @@
       <li class="blk" data-step="4"><b>Desaturation and gate pull-downs</b><span>S1M diode + 11 kΩ from each drain to the driver’s DESAT pin for short-circuit detection; 10 kΩ gate pull-down holds each FET off unpowered.</span></li>
       <li class="blk" data-step="5"><b>DC link and terminals</b><span>Film capacitors and M5 TS+ / TS− studs shared by both bridges; each motor’s U/V/W leave on M5 lugs at opposite edges.</span></li>
     </ol>
-    <aside class="notes">Walk the power board block by block: the SiC FETs, phase shunts, sense dividers, desat network, DC link and terminals. The two bridges are rotated 180° from each other so each motor's phase outputs come out at its own edge.</aside>
   </section>
 
   <!-- ═════════════ DRIVER BOARD DEEP DIVE ═════════════ -->
@@ -196,7 +180,6 @@
       <li class="blk" data-step="4"><b>Isolated voltage and temperature</b><span>4 × AMC1311 for the DC bus and U/V/W, plus one for the power-stage NTC. Differential outputs run to the control board.</span></li>
       <li class="blk" data-step="5"><b>Fault combining</b><span>SN74HCS11 ANDs the six driver fault lines into one FLT to the MCU; one shared SD line shuts all six drivers down.</span></li>
     </ol>
-    <aside class="notes">The driver board is where GLV meets the tractive system. Every gate drive and every measurement crosses the barrier here: 1ED3491 drivers with their own isolated +15/−5 V supplies, AMC1302 for phase current, AMC1311 for voltage and temperature, and a single combined fault line back to the MCU.</aside>
   </section>
 
   <!-- ═════════════ CONTROL BOARD DEEP DIVE ═════════════ -->
@@ -211,7 +194,6 @@
       <li class="blk" data-step="4"><b>Power</b><span>LM74700 ideal-diode reverse protection and an SMBJ18A TVS on GLV in; LM3488 boost to 12 V for the gate drivers; TSR 1-2450 buck module to 5 V and a 3.3 V LDO.</span></li>
       <li class="blk" data-step="5"><b>Comms</b><span>TJA1051 CAN with ESD and common-mode choke; USB with ESD protection.</span></li>
     </ol>
-    <aside class="notes">The control board runs the motor control loop. STM32F405, resolver-to-digital converter for rotor position, a seven-channel analog front end conditioning the isolated measurements, its own power tree including the 12 V rail for the gate drivers, and CAN to the vehicle.</aside>
   </section>
 
   <!-- ═════════════ 4 · THE SYMPTOM ═════════════ -->
@@ -238,7 +220,6 @@
       </div>
       <figure class="vid1"><video src="vid/sensorless_struggle.mp4" poster="vid/sensorless_struggle.jpg" controls preload="metadata" playsinline></video><figcaption><b>Gen 1 SiC, sensorless, stuttering</b>Click to play with sound</figcaption></figure>
     </div>
-    <aside class="notes">Gen 1 SiC was designed to switch at 20 kHz; the thermal and ripple numbers assumed it. And it "didn't" work. Two symptoms. First, bad voltage offsets: the current and voltage calibration was very noisy, even in VESC's own calibration, so something was getting into the sense lines. Second, poor sensorless control at high switching frequency: at 20 kHz it stuttered and wouldn't run, and it got worse the higher we went. Play the clip.</aside>
   </section>
 
   <!-- ═════════════ 4a · RESOLVER ═════════════ -->
@@ -252,7 +233,6 @@
       <figure class="wide"><video src="vid/top_speed.mp4" poster="vid/top_speed.jpg" controls preload="metadata" playsinline></video><figcaption><b>3 · Top speed</b>At the proper voltage. Listen for the whine</figcaption></figure>
     </div>
     <div class="result step" data-step="1"><b>But</b><span>Up to speed, then we hit problems with the motor design itself. We never fully exercised the inverter before competition.</span></div>
-    <aside class="notes">We stepped the switching frequency down until it ran, at about 12 kHz, on the resolver instead of sensorless. First on an EMRAX, then our motor at low rpm, then up to top speed at the proper voltage. In the top-speed clip you can hear the high-pitched switching whine. Then the motor itself gave us trouble, so the inverter never got a full workout before comp.</aside>
   </section>
 
   <!-- ═════════════ 4b · BACK TO THE ROOT CAUSE ═════════════ -->
@@ -260,7 +240,6 @@
     <div class="eyebrow in">04b · After competition</div>
     <h2 class="in">So what was the core issue?</h2>
     <p class="para in big">It ran, but on a workaround. After comp that kept bugging me. The clue was the noisy calibration, so I traced how the current and voltage sensing is referenced, back into the power stage.</p>
-    <aside class="notes">After comp, not being able to run at 20 kHz kept bugging me. The clue was the calibration: the sense readings were noisy even with nothing happening. So I traced how the sensing is referenced, back into the power stage.</aside>
   </section>
 
   <!-- ═════════════ 5 · WHY IT FAILED ═════════════ -->
@@ -285,7 +264,6 @@
       <div><b>Worse at 20 kHz</b><span>less clean time before each sample, 1.6× more edges, bigger voltage error</span></div><i>→</i>
       <div class="hot"><b>Control degrades</b><span>so we dropped to about 12 kHz</span></div>
     </div>
-    <aside class="notes">The mechanism. Moving from IGBT modules to discrete SiC made the switching loop ours, and edges got several times faster. Every edge overshoots and rings, and that couples into the isolated current and voltage sensing, which then needs a few microseconds to settle. Each edge does the same damage at any switching frequency, but at 20 kHz there's less time between edges, there are 1.6 times as many of them, and the dead-time voltage error is 1.6 times bigger. So the feedback the controller relies on gets worse, and we had to back off to about 12 kHz. The next slides quantify the loop and the edge.</aside>
   </section>
 
   <!-- ═════════════ 5 · SENSE GROUND ═════════════ -->
@@ -299,7 +277,6 @@
       <div><b>So: how big is that loop?</b><span>The bigger the loop, the bigger the bounce, and 20 kHz has 1.6× the edges. Next: measure it.</span></div>
     </div>
     <p class="fine in">From the Gen 1 power and driver board schematics. Bounce estimated from the simulated turn-off di/dt (~3 A/ns); a scope measurement is the next step.</p>
-    <aside class="notes">Tracing the sensing: each phase voltage is a divider from the phase node to TS−, into an AMC1311. But the AMC1311 doesn't measure against TS− at the divider. Its ground is the low-side source net, which on our driver board is shared by all three phases and the DC-bus sensor. Between those two points is the FET's source lead and the TS− copper, which is part of the switching loop. At every edge, L times di/dt across that piece shows up right at the amplifier input, without the 1-in-301 divider. At about 3 amps per nanosecond, that's roughly 3 volts per nanohenry. That explains noisy readings, even in calibration, and it gets worse at 20 kHz with 1.6 times the edges. Which raised the real question: how big is our loop?</aside>
   </section>
 
   <!-- ═════════════ 6 · WHERE IT FELL SHORT ═════════════ -->
@@ -313,7 +290,6 @@
       <div><b>Shortfalls</b><span>TS+ and TS− side by side, not stacked · one bulk capacitor far from the FETs · FETs in a line, TS+ and TS− ends 38 mm apart</span></div>
     </div>
     <p class="fine in">Best half-bridge shown. Nets traced from the Gerbers and drill file; inductance extracted in FastHenry (MIT's open-source solver), converged at a 1 mm mesh and checked against a parallel-plate case. Current map from an earlier solve of the same layout.</p>
-    <aside class="notes">I extracted the loop from our own Gerbers. Arrows are the simulated high-frequency current: TS+ detours around the TS− pour, so the loop encloses a lot of area. 69 nH for the best half-bridge.</aside>
   </section>
 
   <!-- ═════════════ 7 · CONSEQUENCE ═════════════ -->
@@ -336,7 +312,6 @@
         <p class="fine">SIMULATION (ngspice double-pulse test). FET model fitted to the datasheet; reproduces its switching energies within ~15–25%.</p>
       </div>
     </div>
-    <aside class="notes">Simulated double-pulse test with the extracted 69 nH: about 70 percent overshoot over the bus and about 40 MHz ringing for roughly 100 ns after every edge. That's the noise source in the mechanism on the previous slide.</aside>
   </section>
 
   <!-- ═════════════ 7a · WHY 20 kHz ═════════════ -->
@@ -347,7 +322,6 @@
     <img class="fig tl in" src="img/pwm_timeline.png" alt="One PWM period at 12.4 and 20 kHz with the disturbed window after each edge">
     <div class="result in"><b>Result</b><span>With that window, the current reading stays clean up to ~78% of full voltage at 12.4 kHz, but only ~64% at 20 kHz.</span></div>
     <p class="fine in">One period near full speed, to scale. White = switching edge · red = disturbance at the ADC · yellow = current sample. Timing from our ringing simulation and the AMC1302 datasheet; how big the disturbance is depends on coupling, which is what the noisy calibration showed.</p>
-    <aside class="notes">Top left is our simulated turn-off: the switch node rings at about 40 MHz for about a tenth of a microsecond. But the controller doesn't see the switch node, it sees the isolated amplifier's output. Per the AMC1302 datasheet, that output lags its input by 1 to 3 microseconds and takes about 1.5 microseconds to rise or fall. So a 0.1 microsecond disturbance shows up at the ADC from about 1 to 4.5 microseconds after the edge. The bottom picture is one switching period near full speed: at 12.4 kHz the last edge is 5 microseconds before the reading, so it's already settled; at 20 kHz it's 3.1 microseconds, right inside the disturbed window. Across the speed range, 12.4 kHz reads cleanly up to about 78 percent of full voltage, 20 kHz only to about 64 percent. Also, dead time plus our slow edges is a fixed voltage error per edge, and 1.6 times the edges means 1.6 times that error.</aside>
   </section>
 
   <!-- ═════════════ 8 · WHY WE BUILT IT THIS WAY ═════════════ -->
@@ -368,7 +342,6 @@
         <p><em>Cost:</em> 17 nH of capacitor ESL plus a ~100 mm path, in every switching loop.</p>
       </div>
     </div>
-    <aside class="notes">Two choices drove the loop. Left: we read FSAE's 4 mm GLV-to-HV separation rule as applying between TS+ and TS− as well, and through the board, so the TS+ and TS− pours stayed in separate side-by-side regions and the discrete FETs sat in a line between them. That's the same root cause for both: no stacking, and terminals 38 mm apart. At comp last year FSAE clarified the rule only covers TS vs GLV. Right: the DC link was one big film cap, the bulk cap on the right next to the two FETs at the same scale. We sized it for capacitance and ripple, the way you would for IGBTs, and didn't yet appreciate how much loop inductance matters with SiC.</aside>
   </section>
 
   <!-- ═════════════ 9 · LAYOUT COMPARE ═════════════ -->
@@ -392,7 +365,6 @@
       <div><b>Bulk → distributed</b><span>One bulk film capacitor replaced by 16 multilayer ceramic CeraLinks spread along the bridges</span></div>
     </div>
     <p class="fine in">Both boards at the same scale, copper from the Gerbers. Gen 1: left inverter half, best half-bridge (U) outlined. Overlap counts TS+ on one layer directly over TS− on the next.</p>
-    <aside class="notes">Walk left to right. Gen 1: TS+ and TS− sit next to each other on both layers, almost never on top of each other, and the FETs are about 100 mm from the one bulk capacitor. Gen 2: the inner layers are TS+/TS− plane pairs 0.15 mm apart, so half the TS+ area has TS− right under it, and every half-bridge has CeraLinks about 10 mm away. That's the whole difference between 69 nH and a few nH.</aside>
   </section>
 
   <!-- ═════════════ 9 · GEN 2 ═════════════ -->
@@ -405,7 +377,6 @@
     </div>
     <div class="result in"><b>Result</b><span>Loop ~69 nH → ~5 nH. Gen 2 runs at its 20 kHz design point. Simulated with the same FET: the small loop allows a faster 2.2 Ω gate with a 496 V peak instead of 773 V, and 25 W switching loss per motor at 20 kHz vs Gen 1's 29 W at 12.4 kHz.</span></div>
     <p class="fine in">Gen 2: FastHenry on all 6 layers with vias, the shunt and 16 CeraLinks (~2 nH ESL each): 2.5 nH. The FET package isn't in the datasheet, so it's a 2–4 nH estimate. Current map from an earlier plane-pair solve. Designed by my mentee and the HV lead, with my architecture and review.</p>
-    <aside class="notes">Each Gen 1 shortfall maps to a Gen 2 change. First, we got FSAE to clarify the spacing rule, which is what freed us to stack the planes. Then stacked planes, local CeraLinks, a package with the DC pins together. The loop drops about 20 times. With clean edges we can also use a faster gate: in simulation, same FET, 2.2 ohm gives a 496 V peak instead of 773, and switching loss at 20 kHz ends up lower than Gen 1's at 12 kHz. Gen 2 runs at its 20 kHz design point.</aside>
   </section>
 
   <!-- ═════════════ 10a · GEN 2 SENSORLESS ═════════════ -->
@@ -417,7 +388,6 @@
       <i class="arrow">→</i>
       <figure class="wide"><video src="vid/gen2_sensorless.mp4" poster="vid/gen2_sensorless.jpg" controls preload="metadata" playsinline></video><figcaption><b>After · Gen 2 SiC</b>20 kHz, sensorless, pack voltage</figcaption></figure>
     </div>
-    <aside class="notes">Gen 1 at about 12 kHz, with the switching whine. Gen 2 at its 20 kHz design point, at pack voltage, and even running sensorless. With a few nH of loop, each edge is clean enough that 20 kHz works.</aside>
   </section>
 
   <!-- ═════════════ 10 · VALIDATION ═════════════ -->
@@ -444,7 +414,6 @@
         <p class="para">Lesson: with wide-bandgap devices the switching loop is a requirement from day one. Budget it, extract it, keep the sensing away from it.</p>
       </div>
     </div>
-    <aside class="notes">Be explicit about evidence levels. The switching frequency is measured from our own audio; the mechanism linking the loop to the 20 kHz problem is still a hypothesis. The cheapest confirmation is logging phase-current noise at 12 and 20 kHz on both boards.</aside>
   </section>
 
   <section class="slide next" data-scene="none" data-title="Ongoing" data-hidden>
@@ -471,17 +440,11 @@
       </ol>
     </div>
 
-    <aside class="notes">
-      This is still open. The team picked a different motor for next season, but these motors are $800–1,000 each against about $15k for a set of four hub motors, so I'd like to make them work. Right now it's simulations of what could work; I'll cut parts through SendCutSend and bench test when I'm back after my internship.
-      Options: a steel sleeve on the can keeps it out of saturation so less flux leaks out, and since it spins with the field it barely heats itself; the catch is inertia, which shows up at the wheel multiplied by the gear ratio squared. More gap: leakage dies off over roughly a pole pitch. A 1.0 mm stainless shield, the rule minimum, cuts thin-wall loss by over 100 times compared with 3 mm 6061. Stacked insulated rings break the current loops while keeping hoop strength. Electrically, MTPA and field weakening help a bit, but the drag costs torque rather than voltage, so the mechanical fixes do the real work.
-      Test plan: map the field, try a shim-stock sleeve, then measure drag from q-axis current with each shield.
-    </aside>
   </section>
 
   <section class="slide sl thanks" data-scene="none" data-title="Thanks">
     <div class="eyebrow in">Thank you</div>
     <h2 class="in">Questions?</h2>
-    <aside class="notes">Open for questions. Backup slides cover the motor-shield eddy-current derivation.</aside>
   </section>
 
   <!-- ═════════════ BACKUP · AUDIO ═════════════ -->
@@ -495,7 +458,6 @@
       <div><b>What's left</b><span>The low tones on both are the motor's own magnetic noise, which scales with speed. The Gen 2 clip ran slower.</span></div>
     </div>
     <p class="fine in">From the phones' audio. The phone can't confirm Gen 2's 20 kHz directly; the gaps in the Gen 2 spectrum are audio compression.</p>
-    <aside class="notes">Only if asked why the clips sound different. Gen 1's whine is switching noise at about 12.4 kHz. On Gen 2 at 20 kHz, the switching tones moved up to about 18 to 22 kHz, above what the phone records and mostly above what we hear.</aside>
   </section>
 
 
@@ -530,9 +492,6 @@
       <b>Why there's a shield at all:</b> we tested a <em>$800–1,000 outrunner</em> (MA-3D 15 kW, rewound for 600 V) as a cheaper alternative to FSAE hub motors at about <em>$15k for a set of four</em>. An outrunner's magnets spin on the outside, so the rules require a metal scatter shield millimetres from them.
     </div>
 
-    <aside class="notes">
-      Bench spin testing on the MA-3D outrunner, rewound for 600 V. As we raised the bus voltage the scatter shield got hot, and we found no evidence of rubbing between the can and the shield. Fill in the actual test numbers. The context: these motors are $800–1,000 each against roughly $15k for a set of four hub motors, which is why it's worth solving. Being an outrunner, the rules require a metal scatter shield right next to the spinning magnets.
-    </aside>
   </section>
 
   <!-- ═════════════ 5 · ANALYSIS ═════════════ -->
@@ -569,9 +528,6 @@
       <div class="check step" data-step="3"><i>3</i><div><b>Rotor leakage flux → eddy currents</b><span>Fits the f² growth and the geometry</span></div><em class="ok">leading</em></div>
     </div>
 
-    <aside class="notes">
-      The bench tests ran at a 2 A current limit with no load, so the motor spun up until its back-EMF met the bus voltage: about 33 rpm per volt. Higher voltage simply meant higher speed. Eddy loss in a thin conductor grows with frequency squared, and the frequency the shield sees is set by rpm times 7 pole pairs, so going from 100 V to 300 V is about 9 times the heat. Rubbing is ruled out: no witness marks. PWM ripple also scales with voltage, so it's not fully ruled out yet: the test is to change switching frequency at a fixed speed. The leading explanation is magnet flux leaking through the rotor can into the shield.
-    </aside>
   </section>
 
   <!-- ═════════════ 6 · ROOT CAUSE ═════════════ -->
@@ -622,9 +578,6 @@
       A thin outrunner can saturates and lets magnet flux leak outward. The stationary shield, millimetres away, sees that flux alternating at <b>f = rpm/60 × 7</b>, and loss grows with f².
     </div>
 
-    <aside class="notes">
-      Faraday plus Lenz: changing flux through a conductor drives circulating currents, which heat it and push back on the rotor as drag. In an outrunner, the steel can is the magnets' return path. Hobby cans are thin, so they likely saturate and flux leaks out toward the shield. At 10k rpm with 7 pole pairs the shield sees about 1.17 kHz. Use the slider: at that frequency the skin depth in 6061 is about 3 mm, the same as the shield, which is the worst case. Switch to stainless at 1 mm and t/δ drops to under 0.1.
-    </aside>
   </section>
 
   <!-- ═════════════ 7 · ONGOING ═════════════ -->
@@ -635,9 +588,8 @@
   <div id="progress"><i></i></div>
   <div id="counter"></div>
 </nav>
-<div id="notes"></div>
 <div id="loader"><div class="ring"></div><span>loading CAD…</span></div>
 
-<script type="module" src="js/main.js?v=20261207223833"></script>
+<script type="module" src="js/main.js?v=20261207224003"></script>
 </body>
 </html>

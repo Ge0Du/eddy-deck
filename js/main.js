@@ -3,7 +3,6 @@ import { initViz } from './viz.js';
 import { GENERATIONS, CARS } from './config.js';
 
 const slides = [...document.querySelectorAll('.slide:not([data-hidden])')];
-const notesEl = document.getElementById('notes');
 const progress = document.querySelector('#progress i');
 const counter = document.getElementById('counter');
 const maxStep = (s) => Math.max(0, ...[...s.querySelectorAll('[data-step]')].map((e) => +e.dataset.step));
@@ -90,7 +89,6 @@ function render(prevIndex) {
   const n = slides.length;
   progress.style.width = ((cur + (maxStep(s) ? step / (maxStep(s) + 1) : 0)) / (n - 1)) * 100 + '%';
   counter.textContent = `${String(cur + 1).padStart(2, '0')} / ${String(n).padStart(2, '0')}`;
-  notesEl.textContent = s.querySelector('.notes')?.textContent.trim() || '';
   history.replaceState(null, '', `#${cur + 1}${step ? '.' + step : ''}`);
 }
 
@@ -112,7 +110,6 @@ addEventListener('keydown', (e) => {
   else if (['ArrowLeft', 'PageUp'].includes(k)) { e.preventDefault(); prev(); }
   else if (k === 'Home') go(0);
   else if (k === 'End') go(slides.length - 1);
-  else if (k === 'n' || k === 'N') document.body.classList.toggle('show-notes');
   else if (k === 'c' || k === 'C') document.body.classList.toggle('clean');
   else if (k === 'f' || k === 'F') (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen());
 });
