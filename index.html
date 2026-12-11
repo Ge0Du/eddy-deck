@@ -6,8 +6,8 @@
 <title>Tesla Optimus Panel Presentation · Du</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Roboto+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="css/style.css?v=20261210234233">
-<script type="importmap">{"imports": {"three": "./vendor/three.module.min.js?v=20261210234233", "./js/boards.js": "./js/boards.js?v=20261210234233", "./js/config.js": "./js/config.js?v=20261210234233", "./js/main.js": "./js/main.js?v=20261210234233", "./js/scene.js": "./js/scene.js?v=20261210234233", "./js/viz.js": "./js/viz.js?v=20261210234233", "./vendor/addons/BufferGeometryUtils.js": "./vendor/addons/BufferGeometryUtils.js?v=20261210234233", "./vendor/addons/GLTFLoader.js": "./vendor/addons/GLTFLoader.js?v=20261210234233", "./vendor/addons/OrbitControls.js": "./vendor/addons/OrbitControls.js?v=20261210234233", "./vendor/addons/RoomEnvironment.js": "./vendor/addons/RoomEnvironment.js?v=20261210234233", "./vendor/addons/meshopt_decoder.module.js": "./vendor/addons/meshopt_decoder.module.js?v=20261210234233"}}</script>
+<link rel="stylesheet" href="css/style.css?v=20261210234940">
+<script type="importmap">{"imports": {"three": "./vendor/three.module.min.js?v=20261210234940", "./js/boards.js": "./js/boards.js?v=20261210234940", "./js/config.js": "./js/config.js?v=20261210234940", "./js/main.js": "./js/main.js?v=20261210234940", "./js/scene.js": "./js/scene.js?v=20261210234940", "./js/viz.js": "./js/viz.js?v=20261210234940", "./vendor/addons/BufferGeometryUtils.js": "./vendor/addons/BufferGeometryUtils.js?v=20261210234940", "./vendor/addons/GLTFLoader.js": "./vendor/addons/GLTFLoader.js?v=20261210234940", "./vendor/addons/OrbitControls.js": "./vendor/addons/OrbitControls.js?v=20261210234940", "./vendor/addons/RoomEnvironment.js": "./vendor/addons/RoomEnvironment.js?v=20261210234940", "./vendor/addons/meshopt_decoder.module.js": "./vendor/addons/meshopt_decoder.module.js?v=20261210234940"}}</script>
 </head>
 <body>
 
@@ -384,7 +384,7 @@
     <div class="eyebrow in">09a · Same test, Gen 2 loop</div>
     <h2 class="in">Overshoot drops from +79% to +15%</h2>
     <div class="two wide in">
-      <img class="fig" src="img/dpt_gen2.png" alt="Simulated turn-off with the Gen 2 loop at 432 V and 504 V, 85 A">
+      <img class="fig" src="img/dpt_gen2.png" alt="Simulated turn-off with the Gen 2 loop at 432 V and 504 V, 85 A, with Gen 1 at 504 V overlaid">
       <div>
         <table class="cmp">
           <tr><th>Bus, 85 A switched</th><th>Gen 1 · 69 nH</th><th>Gen 2 · ~5 nH</th></tr>
@@ -392,9 +392,9 @@
           <tr><td>504 V full charge</td><td class="hot">849 V · +68%</td><td>569 V · +13%</td></tr>
         </table>
         <ul class="bul">
-          <li>Ringing moves from <b>~40 MHz</b> to <b>~150 MHz</b>, with a fraction of the amplitude</li>
+          <li>Ringing moves from <b>~40 MHz</b> to <b>~150 MHz</b>, about <b>5× smaller</b>. The sense filtering cuts 150 MHz ~4× harder</li>
           <li>And that's with a faster <b>2.2 Ω</b> gate (Gen 1: 6.8 Ω)</li>
-          <li>Same axes as the Gen 1 plot</li>
+          <li>It damps more slowly in the sim (a few volts after 200 ns); real parts' losses at 150 MHz should shorten that</li>
         </ul>
         <p class="fine">SIMULATION (ngspice double-pulse test). Same FET model, DC-link capacitance and test as Gen 1; only the loop (2.5 nH extracted + 2–4 nH package estimate) and gate resistor change. At Gen 1's 6.8 Ω gate the Gen 2 peaks are 469 V and 542 V.</p>
       </div>
@@ -612,6 +612,6 @@
 </nav>
 <div id="loader"><div class="ring"></div><span>loading CAD…</span></div>
 
-<script type="module" src="js/main.js?v=20261210234233"></script>
+<script type="module" src="js/main.js?v=20261210234940"></script>
 </body>
 </html>
