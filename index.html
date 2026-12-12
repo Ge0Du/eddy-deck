@@ -6,8 +6,8 @@
 <title>Tesla Optimus Panel Presentation · Du</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Roboto+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="css/style.css?v=20261212110611">
-<script type="importmap">{"imports": {"three": "./vendor/three.module.min.js?v=20261212110611", "./js/boards.js": "./js/boards.js?v=20261212110611", "./js/config.js": "./js/config.js?v=20261212110611", "./js/main.js": "./js/main.js?v=20261212110611", "./js/scene.js": "./js/scene.js?v=20261212110611", "./js/viz.js": "./js/viz.js?v=20261212110611", "./vendor/addons/BufferGeometryUtils.js": "./vendor/addons/BufferGeometryUtils.js?v=20261212110611", "./vendor/addons/GLTFLoader.js": "./vendor/addons/GLTFLoader.js?v=20261212110611", "./vendor/addons/OrbitControls.js": "./vendor/addons/OrbitControls.js?v=20261212110611", "./vendor/addons/RoomEnvironment.js": "./vendor/addons/RoomEnvironment.js?v=20261212110611", "./vendor/addons/meshopt_decoder.module.js": "./vendor/addons/meshopt_decoder.module.js?v=20261212110611"}}</script>
+<link rel="stylesheet" href="css/style.css?v=20261212110707">
+<script type="importmap">{"imports": {"three": "./vendor/three.module.min.js?v=20261212110707", "./js/boards.js": "./js/boards.js?v=20261212110707", "./js/config.js": "./js/config.js?v=20261212110707", "./js/main.js": "./js/main.js?v=20261212110707", "./js/scene.js": "./js/scene.js?v=20261212110707", "./js/viz.js": "./js/viz.js?v=20261212110707", "./vendor/addons/BufferGeometryUtils.js": "./vendor/addons/BufferGeometryUtils.js?v=20261212110707", "./vendor/addons/GLTFLoader.js": "./vendor/addons/GLTFLoader.js?v=20261212110707", "./vendor/addons/OrbitControls.js": "./vendor/addons/OrbitControls.js?v=20261212110707", "./vendor/addons/RoomEnvironment.js": "./vendor/addons/RoomEnvironment.js?v=20261212110707", "./vendor/addons/meshopt_decoder.module.js": "./vendor/addons/meshopt_decoder.module.js?v=20261212110707"}}</script>
 </head>
 <body>
 
@@ -470,7 +470,7 @@
     <h2 class="in">What I'd tell myself before Gen 1</h2>
     <div class="lessons four in">
       <div><em>Design</em><b>Simulate and validate before hardware goes out</b><span>Extracting the loop in FastHenry and running a double-pulse sim would have shown 69 nH before the boards went out.</span></div>
-      <div><em>Design</em><b>New technology, new rules</b><span>SiC switches much faster than our IGBTs. Layout habits that were fine for IGBTs at 12 kHz weren't fine anymore.</span></div>
+      <div><em>Design</em><b>Understand the requirements deeply</b><span>We picked 20 kHz for thermals and ripple, but didn't work out what it demanded of the layout: a small loop and clean time to sample.</span></div>
       <div><em>Design</em><b>Mind the inductance in your ground references</b><span>A sense reference that shares copper with the switching loop sees L·di/dt at every edge. Route the reference; don't just connect it.</span></div>
       <div><em>Process</em><b>Clarify, don't assume</b><span>We assumed FSAE's 4 mm GLV-to-HV rule applied between TS+ and TS−. One question to the officials changed the whole layout.</span></div>
     </div>
@@ -624,6 +624,6 @@
 </nav>
 <div id="loader"><div class="ring"></div><span>loading CAD…</span></div>
 
-<script type="module" src="js/main.js?v=20261212110611"></script>
+<script type="module" src="js/main.js?v=20261212110707"></script>
 </body>
 </html>
