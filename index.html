@@ -6,8 +6,8 @@
 <title>Tesla Optimus Panel Presentation · Du</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Roboto+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="css/style.css?v=20261212141428">
-<script type="importmap">{"imports": {"three": "./vendor/three.module.min.js?v=20261212141428", "./js/boards.js": "./js/boards.js?v=20261212141428", "./js/config.js": "./js/config.js?v=20261212141428", "./js/main.js": "./js/main.js?v=20261212141428", "./js/scene.js": "./js/scene.js?v=20261212141428", "./js/viz.js": "./js/viz.js?v=20261212141428", "./vendor/addons/BufferGeometryUtils.js": "./vendor/addons/BufferGeometryUtils.js?v=20261212141428", "./vendor/addons/GLTFLoader.js": "./vendor/addons/GLTFLoader.js?v=20261212141428", "./vendor/addons/OrbitControls.js": "./vendor/addons/OrbitControls.js?v=20261212141428", "./vendor/addons/RoomEnvironment.js": "./vendor/addons/RoomEnvironment.js?v=20261212141428", "./vendor/addons/meshopt_decoder.module.js": "./vendor/addons/meshopt_decoder.module.js?v=20261212141428"}}</script>
+<link rel="stylesheet" href="css/style.css?v=20261212141551">
+<script type="importmap">{"imports": {"three": "./vendor/three.module.min.js?v=20261212141551", "./js/boards.js": "./js/boards.js?v=20261212141551", "./js/config.js": "./js/config.js?v=20261212141551", "./js/main.js": "./js/main.js?v=20261212141551", "./js/scene.js": "./js/scene.js?v=20261212141551", "./js/viz.js": "./js/viz.js?v=20261212141551", "./vendor/addons/BufferGeometryUtils.js": "./vendor/addons/BufferGeometryUtils.js?v=20261212141551", "./vendor/addons/GLTFLoader.js": "./vendor/addons/GLTFLoader.js?v=20261212141551", "./vendor/addons/OrbitControls.js": "./vendor/addons/OrbitControls.js?v=20261212141551", "./vendor/addons/RoomEnvironment.js": "./vendor/addons/RoomEnvironment.js?v=20261212141551", "./vendor/addons/meshopt_decoder.module.js": "./vendor/addons/meshopt_decoder.module.js?v=20261212141551"}}</script>
 </head>
 <body>
 
@@ -146,7 +146,7 @@
 
       <div class="card pwr">
         <header><b>Power board</b><em>shared</em></header>
-        <div class="chips hv"><span>2 × 3-phase bridge</span><span>12 × SCT011HU75G3AG SiC</span><span>Kelvin shunts</span><span>DC link</span></div>
+        <div class="chips hv"><span>2 × 3-phase bridge</span><span>12 × SiC MOSFETs</span><span>Kelvin shunts</span><span>DC link</span></div>
       </div>
 
       <div class="out"><span>→ front-left hub motor</span><span>→ front-right hub motor</span></div>
@@ -160,7 +160,7 @@
     <h2 class="in">Two SiC bridges, one DC link</h2>
     <p class="sub in">215 × 113 mm · both motor channels · → through each block · drag to rotate</p>
     <ol class="blks in">
-      <li class="blk" data-step="1"><b>SiC half-bridges</b><span>12 × ST SCT011HU75G3AG, six per motor. Separate Kelvin source pin keeps load current out of the gate loop. Mounted on the underside.</span></li>
+      <li class="blk" data-step="1"><b>SiC half-bridges</b><span>12 SiC MOSFETs, six per motor. Separate Kelvin source pin keeps load current out of the gate loop. Mounted on the underside.</span></li>
       <li class="blk" data-step="2"><b>Phase current shunts</b><span>4-terminal Kelvin shunt in each phase output (U, V, W), read by an isolated AMC1302 on the driver board.</span></li>
       <li class="blk" data-step="3"><b>Voltage sense dividers</b><span>3 × 1 MΩ + 10 kΩ (≈ 301 : 1) on the DC bus and each phase, into an isolated AMC1311.</span></li>
       <li class="blk" data-step="4"><b>Desaturation and gate pull-downs</b><span>S1M diode + 11 kΩ from each drain to the driver’s DESAT pin for short-circuit detection; 10 kΩ gate pull-down holds each FET off unpowered.</span></li>
@@ -614,6 +614,6 @@
 </nav>
 <div id="loader"><div class="ring"></div><span>loading CAD…</span></div>
 
-<script type="module" src="js/main.js?v=20261212141428"></script>
+<script type="module" src="js/main.js?v=20261212141551"></script>
 </body>
 </html>
