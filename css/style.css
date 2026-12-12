@@ -553,3 +553,6 @@ section[data-title="Sense ground"] .lcstats b { font-size: 22px; }
 .lessons em { display:block; font-style:normal; font-size:12px; letter-spacing:.18em; text-transform:uppercase; color:var(--mute); margin-bottom:10px; }
 .lessons b { display:block; font-size:26px; font-weight:500; margin-bottom:10px; }
 .lessons span { font-size:16px; color:#b5b5b5; line-height:1.5; }
+.lessons.four { grid-template-columns:repeat(2,1fr); gap:40px 64px; max-width:1300px; }
+.lessons.four > div:nth-child(-n+3) { border-left-color: var(--red); }
+.lessons.four > div:nth-child(4) { border-left-color: #5c5c5c; }
