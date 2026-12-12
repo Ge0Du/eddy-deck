@@ -6,8 +6,8 @@
 <title>Tesla Optimus Panel Presentation · Du</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Roboto+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="css/style.css?v=20261212124312">
-<script type="importmap">{"imports": {"three": "./vendor/three.module.min.js?v=20261212124312", "./js/boards.js": "./js/boards.js?v=20261212124312", "./js/config.js": "./js/config.js?v=20261212124312", "./js/main.js": "./js/main.js?v=20261212124312", "./js/scene.js": "./js/scene.js?v=20261212124312", "./js/viz.js": "./js/viz.js?v=20261212124312", "./vendor/addons/BufferGeometryUtils.js": "./vendor/addons/BufferGeometryUtils.js?v=20261212124312", "./vendor/addons/GLTFLoader.js": "./vendor/addons/GLTFLoader.js?v=20261212124312", "./vendor/addons/OrbitControls.js": "./vendor/addons/OrbitControls.js?v=20261212124312", "./vendor/addons/RoomEnvironment.js": "./vendor/addons/RoomEnvironment.js?v=20261212124312", "./vendor/addons/meshopt_decoder.module.js": "./vendor/addons/meshopt_decoder.module.js?v=20261212124312"}}</script>
+<link rel="stylesheet" href="css/style.css?v=20261212124347">
+<script type="importmap">{"imports": {"three": "./vendor/three.module.min.js?v=20261212124347", "./js/boards.js": "./js/boards.js?v=20261212124347", "./js/config.js": "./js/config.js?v=20261212124347", "./js/main.js": "./js/main.js?v=20261212124347", "./js/scene.js": "./js/scene.js?v=20261212124347", "./js/viz.js": "./js/viz.js?v=20261212124347", "./vendor/addons/BufferGeometryUtils.js": "./vendor/addons/BufferGeometryUtils.js?v=20261212124347", "./vendor/addons/GLTFLoader.js": "./vendor/addons/GLTFLoader.js?v=20261212124347", "./vendor/addons/OrbitControls.js": "./vendor/addons/OrbitControls.js?v=20261212124347", "./vendor/addons/RoomEnvironment.js": "./vendor/addons/RoomEnvironment.js?v=20261212124347", "./vendor/addons/meshopt_decoder.module.js": "./vendor/addons/meshopt_decoder.module.js?v=20261212124347"}}</script>
 </head>
 <body>
 
@@ -368,7 +368,7 @@
       <figure><img class="fig" src="img/loop_gen2.png" alt="Gen 2 plane-pair switching current density"><figcaption>Gen 2: the switching current stays between the half-bridge and its nearest CeraLinks</figcaption></figure>
       <figure><img class="fig" src="img/loop_compare.png" alt="Loop inductance Gen 1 vs Gen 2"><figcaption>Best Gen 1 half-bridge vs Gen 2</figcaption></figure>
     </div>
-    <div class="result in"><b>Result</b><span>Loop ~69 nH → ~5 nH. Gen 2 runs at its 20 kHz design point. Simulated with the same FET: the small loop allows a faster 2.2 Ω gate with a 496 V peak instead of 773 V, and 25 W switching loss per motor at 20 kHz vs Gen 1's 29 W at 12.4 kHz.</span></div>
+    <div class="result in"><b>Result</b><span>Loop ~69 nH → ~5 nH. Gen 2 runs at its 20 kHz design point. Simulated with the same FET: the small loop allows a faster 2.2 Ω gate with a 496 V peak instead of 773 V, and 25 W switching loss per motor at 20 kHz vs Gen 1's 28 W at 12 kHz.</span></div>
     <p class="fine in">Gen 2: FastHenry on all 6 layers with vias, the shunt and 16 CeraLinks (~2 nH ESL each): 2.5 nH. The FET package isn't in the datasheet, so it's a 2–4 nH estimate.</p>
   </section>
 
@@ -399,7 +399,7 @@
     <div class="eyebrow in">09b · The result</div>
     <h2 class="in">Gen 2 runs at 20 kHz, at pack voltage</h2>
     <div class="vids ba2 in">
-      <figure class="wide"><video src="vid/top_speed.mp4" poster="vid/top_speed.jpg" controls preload="metadata" playsinline></video><figcaption><b>Before · Gen 1 SiC</b>About 12.4 kHz, resolver. Audible switching whine</figcaption></figure>
+      <figure class="wide"><video src="vid/top_speed.mp4" poster="vid/top_speed.jpg" controls preload="metadata" playsinline></video><figcaption><b>Before · Gen 1 SiC</b>About 12 kHz, resolver. Audible switching whine</figcaption></figure>
       <i class="arrow">→</i>
       <figure class="wide"><video src="vid/gen2_sensorless.mp4" poster="vid/gen2_sensorless.jpg" controls preload="metadata" playsinline></video><figcaption><b>After · Gen 2 SiC</b>20 kHz, sensorless, pack voltage</figcaption></figure>
     </div>
@@ -616,6 +616,6 @@
 </nav>
 <div id="loader"><div class="ring"></div><span>loading CAD…</span></div>
 
-<script type="module" src="js/main.js?v=20261212124312"></script>
+<script type="module" src="js/main.js?v=20261212124347"></script>
 </body>
 </html>
