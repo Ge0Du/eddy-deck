@@ -6,8 +6,8 @@
 <title>Tesla Optimus Panel Presentation · Du</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Roboto+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="css/style.css?v=20261212122830">
-<script type="importmap">{"imports": {"three": "./vendor/three.module.min.js?v=20261212122830", "./js/boards.js": "./js/boards.js?v=20261212122830", "./js/config.js": "./js/config.js?v=20261212122830", "./js/main.js": "./js/main.js?v=20261212122830", "./js/scene.js": "./js/scene.js?v=20261212122830", "./js/viz.js": "./js/viz.js?v=20261212122830", "./vendor/addons/BufferGeometryUtils.js": "./vendor/addons/BufferGeometryUtils.js?v=20261212122830", "./vendor/addons/GLTFLoader.js": "./vendor/addons/GLTFLoader.js?v=20261212122830", "./vendor/addons/OrbitControls.js": "./vendor/addons/OrbitControls.js?v=20261212122830", "./vendor/addons/RoomEnvironment.js": "./vendor/addons/RoomEnvironment.js?v=20261212122830", "./vendor/addons/meshopt_decoder.module.js": "./vendor/addons/meshopt_decoder.module.js?v=20261212122830"}}</script>
+<link rel="stylesheet" href="css/style.css?v=20261212122900">
+<script type="importmap">{"imports": {"three": "./vendor/three.module.min.js?v=20261212122900", "./js/boards.js": "./js/boards.js?v=20261212122900", "./js/config.js": "./js/config.js?v=20261212122900", "./js/main.js": "./js/main.js?v=20261212122900", "./js/scene.js": "./js/scene.js?v=20261212122900", "./js/viz.js": "./js/viz.js?v=20261212122900", "./vendor/addons/BufferGeometryUtils.js": "./vendor/addons/BufferGeometryUtils.js?v=20261212122900", "./vendor/addons/GLTFLoader.js": "./vendor/addons/GLTFLoader.js?v=20261212122900", "./vendor/addons/OrbitControls.js": "./vendor/addons/OrbitControls.js?v=20261212122900", "./vendor/addons/RoomEnvironment.js": "./vendor/addons/RoomEnvironment.js?v=20261212122900", "./vendor/addons/meshopt_decoder.module.js": "./vendor/addons/meshopt_decoder.module.js?v=20261212122900"}}</script>
 </head>
 <body>
 
@@ -226,12 +226,11 @@
   <section class="slide sl" data-scene="none" data-title="Resolver">
     <div class="eyebrow in">04a · Getting it running</div>
     <h2 class="in">How we got it working</h2>
-    <p class="sub in">On a known-good EMRAX with the resolver, 20 kHz still stuttered, so it wasn't our motor or the observer. Stepping down to about 12 kHz fixed it, sensorless and on the resolver, all the way to top speed. The cost: 1.6× the ripple, an audible whine and less control bandwidth.</p>
     <div class="vids four4 in">
-      <figure class="wide"><video src="vid/emrax_resolver.mp4" poster="vid/emrax_resolver.jpg" controls preload="metadata" playsinline></video><figcaption><b>1 · On an EMRAX</b>Same drive, resolver</figcaption></figure>
-      <figure class="sq"><video src="vid/sensorless_12k.mp4" poster="vid/sensorless_12k.jpg" controls loop preload="metadata" playsinline></video><figcaption><b>2 · Sensorless, 12 kHz</b>Our motor, 31 V</figcaption></figure>
-      <figure class="wide"><video src="vid/low_rpm_resolver.mp4" poster="vid/low_rpm_resolver.jpg" controls preload="metadata" playsinline></video><figcaption><b>3 · Low rpm</b>Our motor, resolver</figcaption></figure>
-      <figure class="wide"><video src="vid/top_speed.mp4" poster="vid/top_speed.jpg" controls preload="metadata" playsinline></video><figcaption><b>4 · Top speed</b>At the proper voltage. Listen for the whine</figcaption></figure>
+      <figure class="wide"><video src="vid/emrax_resolver.mp4" poster="vid/emrax_resolver.jpg" controls preload="metadata" playsinline></video><figcaption><b>1 · On an EMRAX</b></figcaption></figure>
+      <figure class="sq"><video src="vid/sensorless_12k.mp4" poster="vid/sensorless_12k.jpg" controls loop preload="metadata" playsinline></video><figcaption><b>2 · Sensorless, 12 kHz</b></figcaption></figure>
+      <figure class="wide"><video src="vid/low_rpm_resolver.mp4" poster="vid/low_rpm_resolver.jpg" controls preload="metadata" playsinline></video><figcaption><b>3 · Low rpm</b></figcaption></figure>
+      <figure class="wide"><video src="vid/top_speed.mp4" poster="vid/top_speed.jpg" controls preload="metadata" playsinline></video><figcaption><b>4 · Top speed</b></figcaption></figure>
     </div>
     <div class="result step" data-step="1"><b>But</b><span>Up to speed, then we hit problems with the motor design itself. We never fully exercised the inverter before competition.</span></div>
   </section>
@@ -625,6 +624,6 @@
 </nav>
 <div id="loader"><div class="ring"></div><span>loading CAD…</span></div>
 
-<script type="module" src="js/main.js?v=20261212122830"></script>
+<script type="module" src="js/main.js?v=20261212122900"></script>
 </body>
 </html>
