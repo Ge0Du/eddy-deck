@@ -6,8 +6,8 @@
 <title>Tesla Optimus Panel Presentation · Du</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Roboto+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="css/style.css?v=20261212110801">
-<script type="importmap">{"imports": {"three": "./vendor/three.module.min.js?v=20261212110801", "./js/boards.js": "./js/boards.js?v=20261212110801", "./js/config.js": "./js/config.js?v=20261212110801", "./js/main.js": "./js/main.js?v=20261212110801", "./js/scene.js": "./js/scene.js?v=20261212110801", "./js/viz.js": "./js/viz.js?v=20261212110801", "./vendor/addons/BufferGeometryUtils.js": "./vendor/addons/BufferGeometryUtils.js?v=20261212110801", "./vendor/addons/GLTFLoader.js": "./vendor/addons/GLTFLoader.js?v=20261212110801", "./vendor/addons/OrbitControls.js": "./vendor/addons/OrbitControls.js?v=20261212110801", "./vendor/addons/RoomEnvironment.js": "./vendor/addons/RoomEnvironment.js?v=20261212110801", "./vendor/addons/meshopt_decoder.module.js": "./vendor/addons/meshopt_decoder.module.js?v=20261212110801"}}</script>
+<link rel="stylesheet" href="css/style.css?v=20261212122404">
+<script type="importmap">{"imports": {"three": "./vendor/three.module.min.js?v=20261212122404", "./js/boards.js": "./js/boards.js?v=20261212122404", "./js/config.js": "./js/config.js?v=20261212122404", "./js/main.js": "./js/main.js?v=20261212122404", "./js/scene.js": "./js/scene.js?v=20261212122404", "./js/viz.js": "./js/viz.js?v=20261212122404", "./vendor/addons/BufferGeometryUtils.js": "./vendor/addons/BufferGeometryUtils.js?v=20261212122404", "./vendor/addons/GLTFLoader.js": "./vendor/addons/GLTFLoader.js?v=20261212122404", "./vendor/addons/OrbitControls.js": "./vendor/addons/OrbitControls.js?v=20261212122404", "./vendor/addons/RoomEnvironment.js": "./vendor/addons/RoomEnvironment.js?v=20261212122404", "./vendor/addons/meshopt_decoder.module.js": "./vendor/addons/meshopt_decoder.module.js?v=20261212122404"}}</script>
 </head>
 <body>
 
@@ -215,10 +215,13 @@
         <h4 class="hl">Poor sensorless control at high switching frequency</h4>
         <ul class="bul">
           <li>At 20 kHz the motor stuttered and wouldn't run sensorless</li>
-          <li>The higher the switching frequency, the worse it got</li>
+          <li>Same setup at 12 kHz: it ran</li>
         </ul>
       </div>
-      <figure class="vid1"><video src="vid/sensorless_struggle.mp4" poster="vid/sensorless_struggle.jpg" controls preload="metadata" playsinline></video><figcaption><b>Gen 1 SiC, sensorless, stuttering</b>Click to play with sound</figcaption></figure>
+      <div class="vpair">
+        <figure class="vid1"><video src="vid/sensorless_struggle.mp4" poster="vid/sensorless_struggle.jpg" controls preload="metadata" playsinline></video><figcaption><b>20 kHz · stutters</b>Gen 1, sensorless, 31 V</figcaption></figure>
+        <figure class="vid1"><video src="vid/sensorless_12k.mp4" poster="vid/sensorless_12k.jpg" controls loop preload="metadata" playsinline></video><figcaption><b>12 kHz · runs</b>Same board, sensorless, 31 V</figcaption></figure>
+      </div>
     </div>
   </section>
 
@@ -624,6 +627,6 @@
 </nav>
 <div id="loader"><div class="ring"></div><span>loading CAD…</span></div>
 
-<script type="module" src="js/main.js?v=20261212110801"></script>
+<script type="module" src="js/main.js?v=20261212122404"></script>
 </body>
 </html>

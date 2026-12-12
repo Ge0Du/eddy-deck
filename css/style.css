@@ -556,3 +556,5 @@ section[data-title="Sense ground"] .lcstats b { font-size: 22px; }
 .lessons.four { grid-template-columns:repeat(2,1fr); gap:40px 64px; max-width:1300px; }
 .lessons.four > div:nth-child(-n+3) { border-left-color: var(--red); }
 .lessons.four > div:nth-child(4) { border-left-color: #5c5c5c; }
+.vpair { display:flex; gap:20px; align-items:flex-start; }
+.vpair .vid1 video { height: 480px; }
