@@ -545,3 +545,11 @@ section[data-title="Why 20 kHz"] .result { margin-top: 6px; }
 
 .fig.gb { display:block; width: 100%; max-height: 430px; object-fit: contain; margin-top: 8px; }
 section[data-title="Sense ground"] .lcstats b { font-size: 22px; }
+
+/* lessons slide */
+.lessons { display:grid; grid-template-columns:repeat(3,1fr); gap:34px 40px; margin-top:44px; }
+.lessons > div { border-left:2px solid var(--line); padding:4px 0 4px 20px; }
+.lessons > div:nth-child(-n+3) { border-left-color: var(--red); }
+.lessons em { display:block; font-style:normal; font-size:12px; letter-spacing:.18em; text-transform:uppercase; color:var(--mute); margin-bottom:10px; }
+.lessons b { display:block; font-size:26px; font-weight:500; margin-bottom:10px; }
+.lessons span { font-size:16px; color:#b5b5b5; line-height:1.5; }

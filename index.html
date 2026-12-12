@@ -6,8 +6,8 @@
 <title>Tesla Optimus Panel Presentation · Du</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Roboto+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="css/style.css?v=20261212102204">
-<script type="importmap">{"imports": {"three": "./vendor/three.module.min.js?v=20261212102204", "./js/boards.js": "./js/boards.js?v=20261212102204", "./js/config.js": "./js/config.js?v=20261212102204", "./js/main.js": "./js/main.js?v=20261212102204", "./js/scene.js": "./js/scene.js?v=20261212102204", "./js/viz.js": "./js/viz.js?v=20261212102204", "./vendor/addons/BufferGeometryUtils.js": "./vendor/addons/BufferGeometryUtils.js?v=20261212102204", "./vendor/addons/GLTFLoader.js": "./vendor/addons/GLTFLoader.js?v=20261212102204", "./vendor/addons/OrbitControls.js": "./vendor/addons/OrbitControls.js?v=20261212102204", "./vendor/addons/RoomEnvironment.js": "./vendor/addons/RoomEnvironment.js?v=20261212102204", "./vendor/addons/meshopt_decoder.module.js": "./vendor/addons/meshopt_decoder.module.js?v=20261212102204"}}</script>
+<link rel="stylesheet" href="css/style.css?v=20261212105024">
+<script type="importmap">{"imports": {"three": "./vendor/three.module.min.js?v=20261212105024", "./js/boards.js": "./js/boards.js?v=20261212105024", "./js/config.js": "./js/config.js?v=20261212105024", "./js/main.js": "./js/main.js?v=20261212105024", "./js/scene.js": "./js/scene.js?v=20261212105024", "./js/viz.js": "./js/viz.js?v=20261212105024", "./vendor/addons/BufferGeometryUtils.js": "./vendor/addons/BufferGeometryUtils.js?v=20261212105024", "./vendor/addons/GLTFLoader.js": "./vendor/addons/GLTFLoader.js?v=20261212105024", "./vendor/addons/OrbitControls.js": "./vendor/addons/OrbitControls.js?v=20261212105024", "./vendor/addons/RoomEnvironment.js": "./vendor/addons/RoomEnvironment.js?v=20261212105024", "./vendor/addons/meshopt_decoder.module.js": "./vendor/addons/meshopt_decoder.module.js?v=20261212105024"}}</script>
 </head>
 <body>
 
@@ -433,7 +433,6 @@
           <li><b>Ringing frequency:</b> ~40 MHz on Gen 1 confirms the ~69 nH</li>
           <li><b>Double-pulse test</b> against the simulation</li>
         </ul>
-        <p class="para">Lesson: with wide-bandgap devices the switching loop is a requirement from day one. Budget it, extract it, keep the sensing away from it.</p>
       </div>
     </div>
   </section>
@@ -462,6 +461,20 @@
       </ol>
     </div>
 
+  </section>
+
+  <!-- ═════════════ 11 · LESSONS ═════════════ -->
+  <section class="slide sl" data-scene="none" data-title="Lessons">
+    <div class="eyebrow in">11 · What I learned</div>
+    <h2 class="in">What I'd tell myself before Gen 1</h2>
+    <div class="lessons in">
+      <div><em>Design</em><b>The loop is a spec</b><span>With SiC, switching-loop inductance gets a number on day one, like voltage and current. Gen 1 never had one; Gen 2 did.</span></div>
+      <div><em>Design</em><b>Sensing is part of the power layout</b><span>Where the sense reference returns matters as much as which amplifier you pick. Keep it out of the switching path.</span></div>
+      <div><em>Design</em><b>Extract before you build</b><span>A FastHenry run and a double-pulse sim would have shown 69 nH before we ordered the board.</span></div>
+      <div><em>Process</em><b>A workaround isn't a fix</b><span>12 kHz and a resolver got us driving, and hid the root cause. Going back after comp is what found it.</span></div>
+      <div><em>Process</em><b>Ask about the rule</b><span>We read FSAE's 4 mm GLV-to-HV spacing as applying to TS+ and TS− too. One question to the officials freed the stacked layout.</span></div>
+      <div><em>Process</em><b>Plan the measurement</b><span>Double-pulse test and sense-amp scope shots belong in bring-up, so the story rests on data, not just simulation.</span></div>
+    </div>
   </section>
 
   <section class="slide sl thanks" data-scene="none" data-title="Thanks">
@@ -612,6 +625,6 @@
 </nav>
 <div id="loader"><div class="ring"></div><span>loading CAD…</span></div>
 
-<script type="module" src="js/main.js?v=20261212102204"></script>
+<script type="module" src="js/main.js?v=20261212105024"></script>
 </body>
 </html>
