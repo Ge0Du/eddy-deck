@@ -6,8 +6,8 @@
 <title>Tesla Optimus Panel Presentation · Du</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Roboto+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="css/style.css?v=20261212105331">
-<script type="importmap">{"imports": {"three": "./vendor/three.module.min.js?v=20261212105331", "./js/boards.js": "./js/boards.js?v=20261212105331", "./js/config.js": "./js/config.js?v=20261212105331", "./js/main.js": "./js/main.js?v=20261212105331", "./js/scene.js": "./js/scene.js?v=20261212105331", "./js/viz.js": "./js/viz.js?v=20261212105331", "./vendor/addons/BufferGeometryUtils.js": "./vendor/addons/BufferGeometryUtils.js?v=20261212105331", "./vendor/addons/GLTFLoader.js": "./vendor/addons/GLTFLoader.js?v=20261212105331", "./vendor/addons/OrbitControls.js": "./vendor/addons/OrbitControls.js?v=20261212105331", "./vendor/addons/RoomEnvironment.js": "./vendor/addons/RoomEnvironment.js?v=20261212105331", "./vendor/addons/meshopt_decoder.module.js": "./vendor/addons/meshopt_decoder.module.js?v=20261212105331"}}</script>
+<link rel="stylesheet" href="css/style.css?v=20261212110419">
+<script type="importmap">{"imports": {"three": "./vendor/three.module.min.js?v=20261212110419", "./js/boards.js": "./js/boards.js?v=20261212110419", "./js/config.js": "./js/config.js?v=20261212110419", "./js/main.js": "./js/main.js?v=20261212110419", "./js/scene.js": "./js/scene.js?v=20261212110419", "./js/viz.js": "./js/viz.js?v=20261212110419", "./vendor/addons/BufferGeometryUtils.js": "./vendor/addons/BufferGeometryUtils.js?v=20261212110419", "./vendor/addons/GLTFLoader.js": "./vendor/addons/GLTFLoader.js?v=20261212110419", "./vendor/addons/OrbitControls.js": "./vendor/addons/OrbitControls.js?v=20261212110419", "./vendor/addons/RoomEnvironment.js": "./vendor/addons/RoomEnvironment.js?v=20261212110419", "./vendor/addons/meshopt_decoder.module.js": "./vendor/addons/meshopt_decoder.module.js?v=20261212110419"}}</script>
 </head>
 <body>
 
@@ -226,7 +226,7 @@
   <section class="slide sl" data-scene="none" data-title="Resolver">
     <div class="eyebrow in">04a · Getting it running</div>
     <h2 class="in">How we got it working</h2>
-    <p class="sub in">We stepped the switching frequency down until it ran, at about 12 kHz, and used the resolver instead of sensorless. That got it up to speed, at the cost of 1.6× the ripple, an audible whine and less control bandwidth.</p>
+    <p class="sub in">We stepped the switching frequency down until it ran, at about 12 kHz, and used the resolver instead of sensorless. Even on the resolver, 20 kHz still stuttered, so it wasn't the sensorless tuning. 12 kHz got it up to speed, at the cost of 1.6× the ripple, an audible whine and less control bandwidth.</p>
     <div class="vids three3 in">
       <figure class="wide"><video src="vid/emrax_resolver.mp4" poster="vid/emrax_resolver.jpg" controls preload="metadata" playsinline></video><figcaption><b>1 · On an EMRAX</b>Same drive, resolver</figcaption></figure>
       <figure class="wide"><video src="vid/low_rpm_resolver.mp4" poster="vid/low_rpm_resolver.jpg" controls preload="metadata" playsinline></video><figcaption><b>2 · Low rpm</b>Our motor, resolver</figcaption></figure>
@@ -239,7 +239,7 @@
   <section class="slide sl" data-scene="none" data-title="Back to it">
     <div class="eyebrow in">04b · After competition</div>
     <h2 class="in">So what was the core issue?</h2>
-    <p class="para in big">It ran, but on a workaround. After comp that kept bugging me. The clue was the noisy calibration, so I traced how the current and voltage sensing is referenced, back into the power stage.</p>
+    <p class="para in big">It ran, but on a workaround. After comp that kept bugging me. The clue was the noisy calibration, so I went back into the power stage: how big is the switching loop, and how does it reach the sensing?</p>
   </section>
 
   <!-- ═════════════ 5 · WHY IT FAILED ═════════════ -->
@@ -266,22 +266,10 @@
     </div>
   </section>
 
-  <!-- ═════════════ 5 · SENSE GROUND ═════════════ -->
-  <section class="slide sl" data-scene="none" data-title="Sense ground">
-    <div class="eyebrow heat in">05 · Where the noise gets in</div>
-    <h2 class="in">The sensing straddles the switching loop</h2>
-    <img class="fig gb in" src="img/ground_bounce.png" alt="Simplified schematic: the divider returns to TS-, the AMC1311 is referenced to the low-side source, with part of the switching loop between them">
-    <div class="three lcstats in">
-      <div><b>Two different grounds</b><span>The divider returns to TS−. The AMC1311 measures against the low-side source, shared by all three phases.</span></div>
-      <div><b>Part of the loop sits between them</b><span>At every edge, L·di/dt across it lands on the amplifier input, not divided down. About 3 V per nH.</span></div>
-      <div><b>So: how big is that loop?</b><span>The bigger the loop, the bigger the bounce, and 20 kHz has 1.6× the edges. Next: measure it.</span></div>
-    </div>
-    <p class="fine in">From the Gen 1 power and driver board schematics. Bounce estimated from the simulated turn-off di/dt (~3 A/ns); a scope measurement is the next step.</p>
-  </section>
 
   <!-- ═════════════ 6 · WHERE IT FELL SHORT ═════════════ -->
   <section class="slide sl" data-scene="none" data-title="Shortfall">
-    <div class="eyebrow in">06 · How big is the loop</div>
+    <div class="eyebrow in">05 · How big is the loop</div>
     <h2 class="in">69 nH in the switching loop, extracted from our own layout</h2>
     <img class="fig in" src="img/loop_gen1.png" alt="Simulated high-frequency current flow on the Gen 1 power board, top and bottom copper">
     <div class="three in">
@@ -294,7 +282,7 @@
 
   <!-- ═════════════ 7 · CONSEQUENCE ═════════════ -->
   <section class="slide sl" data-scene="none" data-title="Consequence">
-    <div class="eyebrow in">07 · What that did</div>
+    <div class="eyebrow in">06 · What that did</div>
     <h2 class="in">Every turn-off rings for about 100 ns</h2>
     <div class="two wide in">
       <img class="fig" src="img/dpt_gen1.png" alt="Simulated turn-off at 432 V and 504 V, 85 A">
@@ -312,6 +300,19 @@
         <p class="fine">SIMULATION (ngspice double-pulse test). FET model fitted to the datasheet; reproduces its switching energies within ~15–25%.</p>
       </div>
     </div>
+  </section>
+
+  <!-- ═════════════ 5 · SENSE GROUND ═════════════ -->
+  <section class="slide sl" data-scene="none" data-title="Sense ground">
+    <div class="eyebrow heat in">07 · Where the noise gets in</div>
+    <h2 class="in">The sensing straddles the switching loop</h2>
+    <img class="fig gb in" src="img/ground_bounce.png" alt="Simplified schematic: the divider returns to TS-, the AMC1311 is referenced to the low-side source, with part of the switching loop between them">
+    <div class="three lcstats in">
+      <div><b>Two different grounds</b><span>The divider returns to TS−. The AMC1311 measures against the low-side source, shared by all three phases.</span></div>
+      <div><b>Part of the loop sits between them</b><span>At every edge, L·di/dt across it lands on the amplifier input, not divided down. About 3 V per nH.</span></div>
+      <div><b>Why 20 kHz broke it</b><span>Every edge kicks the sense chain, and 20 kHz has 1.6× the edges of 12 kHz. The bigger the loop, the bigger each kick.</span></div>
+    </div>
+    <p class="fine in">From the Gen 1 power and driver board schematics. Bounce estimated from the simulated turn-off di/dt (~3 A/ns); a scope measurement is the next step.</p>
   </section>
 
   <!-- ═════════════ 7a · WHY 20 kHz ═════════════ -->
@@ -625,6 +626,6 @@
 </nav>
 <div id="loader"><div class="ring"></div><span>loading CAD…</span></div>
 
-<script type="module" src="js/main.js?v=20261212105331"></script>
+<script type="module" src="js/main.js?v=20261212110419"></script>
 </body>
 </html>
