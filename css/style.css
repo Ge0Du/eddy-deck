@@ -618,3 +618,14 @@ h2 { font-size: 60px; max-width: 34ch; }
 .role.lead { background:#eee; }
 .col p { font-size: 16px; } .col .car { font-size: 13px; }
 .slide .bul + .hl, .bul + .hl { margin-top: 28px; }
+
+/* ═══ soft grey page instead of pure white ═══ */
+:root { --bg:#e6e6e4; --line:#cfcfcc; }
+html, body { background:#e6e6e4; }
+.slide img, img.fig { mix-blend-mode: multiply; }   /* white figure backgrounds take on the page grey */
+.blk { background: rgba(255,255,255,0.35); }
+.blk.current { background: rgba(255,255,255,0.7); }
+.card.pwr, .card.ctl, .card.drv { background: rgba(255,255,255,0.55) !important; }
+.chips span, .chips.hv span { background: rgba(255,255,255,0.6); }
+img[src*="loop_gen1"], img[src*="loop_gen2"] { mix-blend-mode: normal; border-radius: 10px; }
+.blk b { font-size: 19px; } .blk span { font-size: 16px; } .blk.current span { max-height: 160px; }

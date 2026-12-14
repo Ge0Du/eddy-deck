@@ -164,7 +164,7 @@ export class Boards {
       this.stack.visible = false;
       for (const [id, s] of Object.entries(this.single)) s.holder.visible = id === cfg.board;
       const s = this.single[cfg.board];
-      const gname = step > 0 ? cfg.groups[step - 1] : null;
+      const gname = null; // all blocks open at once; no single-group highlight
       this.setHighlight(gname ? { board: cfg.board, group: gname } : null);
       // camera: whole board stays in frame; nudge toward the active block
       const span = Math.max(s.size.x, s.size.y);
