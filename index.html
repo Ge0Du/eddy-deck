@@ -6,8 +6,8 @@
 <title>Tesla Optimus Panel Presentation · Du</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Roboto+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="css/style.css?v=20261213173628">
-<script type="importmap">{"imports": {"three": "./vendor/three.module.min.js?v=20261213173628", "./js/boards.js": "./js/boards.js?v=20261213173628", "./js/config.js": "./js/config.js?v=20261213173628", "./js/main.js": "./js/main.js?v=20261213173628", "./js/scene.js": "./js/scene.js?v=20261213173628", "./js/viz.js": "./js/viz.js?v=20261213173628", "./vendor/addons/BufferGeometryUtils.js": "./vendor/addons/BufferGeometryUtils.js?v=20261213173628", "./vendor/addons/GLTFLoader.js": "./vendor/addons/GLTFLoader.js?v=20261213173628", "./vendor/addons/OrbitControls.js": "./vendor/addons/OrbitControls.js?v=20261213173628", "./vendor/addons/RoomEnvironment.js": "./vendor/addons/RoomEnvironment.js?v=20261213173628", "./vendor/addons/meshopt_decoder.module.js": "./vendor/addons/meshopt_decoder.module.js?v=20261213173628"}}</script>
+<link rel="stylesheet" href="css/style.css?v=20261213194432">
+<script type="importmap">{"imports": {"three": "./vendor/three.module.min.js?v=20261213194432", "./js/boards.js": "./js/boards.js?v=20261213194432", "./js/config.js": "./js/config.js?v=20261213194432", "./js/main.js": "./js/main.js?v=20261213194432", "./js/scene.js": "./js/scene.js?v=20261213194432", "./js/viz.js": "./js/viz.js?v=20261213194432", "./vendor/addons/BufferGeometryUtils.js": "./vendor/addons/BufferGeometryUtils.js?v=20261213194432", "./vendor/addons/GLTFLoader.js": "./vendor/addons/GLTFLoader.js?v=20261213194432", "./vendor/addons/OrbitControls.js": "./vendor/addons/OrbitControls.js?v=20261213194432", "./vendor/addons/RoomEnvironment.js": "./vendor/addons/RoomEnvironment.js?v=20261213194432", "./vendor/addons/meshopt_decoder.module.js": "./vendor/addons/meshopt_decoder.module.js?v=20261213194432"}}</script>
 </head>
 <body>
 
@@ -302,7 +302,7 @@
   </section>
 
   <!-- ═════════════ 5 · SENSE GROUND ═════════════ -->
-  <section class="slide sl" data-scene="none" data-title="Sense ground">
+  <section class="slide sl" data-scene="none" data-hidden data-title="Sense ground">
     <div class="eyebrow heat in">07 · Where the noise gets in</div>
     <h2 class="in">The sensing straddles the switching loop</h2>
     <img class="fig gb gbbig in" src="img/ground_bounce.png" alt="Simplified schematic: the divider returns to TS-, the AMC1311 is referenced to the low-side source, with part of the switching loop between them">
@@ -340,7 +340,7 @@
 
   <!-- ═════════════ 9 · LAYOUT COMPARE ═════════════ -->
   <section class="slide sl" data-scene="none" data-title="Layout compare">
-    <div class="eyebrow in">08 · Layout, Gen 1 vs Gen 2</div>
+    <div class="eyebrow in">07 · Layout, Gen 1 vs Gen 2</div>
     <h2 class="in">Same job, different layout</h2>
     <div class="lcwrap in">
       <img class="fig lc" src="img/layout_compare.png" alt="Gen 1 and Gen 2 power-board layouts side by side, same scale">
@@ -362,7 +362,7 @@
 
   <!-- ═════════════ 9 · GEN 2 ═════════════ -->
   <section class="slide sl" data-scene="none" data-title="Gen 2 fix">
-    <div class="eyebrow in">09 · How we fixed it on Gen 2</div>
+    <div class="eyebrow in">08 · How we fixed it on Gen 2</div>
     <h2 class="in">Keep the switching current local</h2>
     <div class="g2big in">
       <figure><img class="fig" src="img/loop_gen2.png" alt="Gen 2 plane-pair switching current density"></figure>
@@ -372,7 +372,7 @@
 
   <!-- ═════════════ 9a · GEN 2 DPT ═════════════ -->
   <section class="slide sl" data-scene="none" data-title="Gen 2 DPT">
-    <div class="eyebrow in">09a · Same test, Gen 2 hardware</div>
+    <div class="eyebrow in">08a · Same test, Gen 2 hardware</div>
     <h2 class="in">Overshoot drops from +79% to +11%</h2>
     <div class="two wide in">
       <img class="fig" src="img/dpt_gen2.png" alt="Simulated turn-off of the Gen 2 hardware at 432 V and 504 V, 85 A, with Gen 1 at 504 V overlaid">
@@ -389,7 +389,7 @@
 
   <!-- ═════════════ 10a · GEN 2 SENSORLESS ═════════════ -->
   <section class="slide sl" data-scene="none" data-title="Gen 2 at 20 kHz">
-    <div class="eyebrow in">09b · The result</div>
+    <div class="eyebrow in">08b · The result</div>
     <h2 class="in">Gen 2 runs at 20 kHz, at pack voltage</h2>
     <div class="vids solo in">
       <figure class="wide"><video src="vid/gen2_sensorless.mp4" poster="vid/gen2_sensorless.jpg" controls preload="metadata" playsinline></video><figcaption><b>Gen 2 SiC</b>20 kHz, sensorless, pack voltage</figcaption></figure>
@@ -449,7 +449,7 @@
 
   <!-- ═════════════ 11 · LESSONS ═════════════ -->
   <section class="slide sl" data-scene="none" data-title="Lessons">
-    <div class="eyebrow in">10 · What I learned</div>
+    <div class="eyebrow in">09 · What I learned</div>
     <h2 class="in">What I'd tell myself before Gen 1</h2>
     <div class="lessons four in">
       <div><em>Design</em><b>Simulate and validate before hardware goes out</b><span>Extracting the loop in FastHenry and running a double-pulse sim would have shown 69 nH before the boards went out.</span></div>
@@ -607,6 +607,6 @@
 </nav>
 <div id="loader"><div class="ring"></div><span>loading CAD…</span></div>
 
-<script type="module" src="js/main.js?v=20261213173628"></script>
+<script type="module" src="js/main.js?v=20261213194432"></script>
 </body>
 </html>
