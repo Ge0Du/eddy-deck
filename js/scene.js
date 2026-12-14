@@ -52,7 +52,7 @@ export class Stage {
     this.camera.position.copy(this.cam.pos);
 
     // floor grid for the lineup
-    const grid = this.grid = new THREE.GridHelper(4000, 80, 0x262626, 0x141414);
+    const grid = this.grid = new THREE.GridHelper(4000, 80, 0xd0d0d0, 0xe8e8e8);
     grid.material.transparent = true; grid.material.opacity = 0; grid.material.depthWrite = false;
     this.scene.add(grid);
 

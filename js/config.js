@@ -11,7 +11,7 @@ export const GENERATIONS = [
     tech: 'Si IGBT · 1 motor',
     years: '2024 – 2025',
     car: 'NFR25',
-    color: '#6f6f6f',
+    color: '#b0b0b0',
     model: 'models/gen1_igbt.glb',
     // Internals of _Inverter_Assembly_NFR25 (NFR25 CAD repo): boards, cold plate, DC link cap, current sensors.
     // Enclosure walls, glands and hardware left out (KEEP filter in tools/step2glb.py).
@@ -23,7 +23,7 @@ export const GENERATIONS = [
     tech: 'Si IGBT · 1 motor',
     years: 'Sep – Nov 2025',
     car: 'NFR26',
-    color: '#a3a3a3',
+    color: '#8a8a8a',
     model: 'models/gen2_igbt.glb', // boards (Gen2_iGBT.step) on the cold plate + fittings from Rear Inverter Enclosure Assembly
     dims: null,
   },
@@ -33,7 +33,7 @@ export const GENERATIONS = [
     tech: 'SiC · 2 motors',
     years: 'Feb – Jun 2026',
     car: 'NFR26',
-    color: '#d8d8d8',
+    color: '#555555',
     model: 'models/gen1_sic_dual.glb', // board stack (Gen1_SiC_Dual.step) on the cold plate + fittings from lance FI assem
     dims: null,
   },
@@ -43,7 +43,7 @@ export const GENERATIONS = [
     tech: 'SiC · 2 motors',
     years: 'Fall 2026 →',
     car: 'NFR27',
-    color: '#e31937',
+    color: '#111111',
     model: 'models/gen2_sic_dual.glb',
     note: '×2 on NFR27 · boards only',
     dims: null, // filled in automatically from the model's bounding box
@@ -56,7 +56,7 @@ export const GENERATIONS = [
     tech: 'Dual SiC · same spec',
     years: '',
     car: '',
-    color: '#5c5c5c',
+    color: '#7a7a7a',
     model: 'models/ref_dual_sic.glb',
     note: 'packaged unit',
     dims: null,
