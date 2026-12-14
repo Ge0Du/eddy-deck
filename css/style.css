@@ -633,3 +633,4 @@ img[src*="loop_gen1"], img[src*="loop_gen2"] { mix-blend-mode: normal; border-ra
 .dive .blk { opacity: 1 !important; border-color: rgba(0,0,0,0.3); background: rgba(255,255,255,0.7); }
 .dive .blk::before { color: var(--accent); }
 .dive .blk span { max-height: 160px; opacity: 1; margin-top: 6px; }
+.g2big .fig { max-height: 690px; } .g2big { margin-top: 30px; }
