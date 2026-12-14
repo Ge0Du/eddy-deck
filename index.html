@@ -6,8 +6,8 @@
 <title>Tesla Optimus Panel Presentation · Du</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Roboto+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="css/style.css?v=20261213222132">
-<script type="importmap">{"imports": {"three": "./vendor/three.module.min.js?v=20261213222132", "./js/boards.js": "./js/boards.js?v=20261213222132", "./js/config.js": "./js/config.js?v=20261213222132", "./js/main.js": "./js/main.js?v=20261213222132", "./js/scene.js": "./js/scene.js?v=20261213222132", "./js/viz.js": "./js/viz.js?v=20261213222132", "./vendor/addons/BufferGeometryUtils.js": "./vendor/addons/BufferGeometryUtils.js?v=20261213222132", "./vendor/addons/GLTFLoader.js": "./vendor/addons/GLTFLoader.js?v=20261213222132", "./vendor/addons/OrbitControls.js": "./vendor/addons/OrbitControls.js?v=20261213222132", "./vendor/addons/RoomEnvironment.js": "./vendor/addons/RoomEnvironment.js?v=20261213222132", "./vendor/addons/meshopt_decoder.module.js": "./vendor/addons/meshopt_decoder.module.js?v=20261213222132"}}</script>
+<link rel="stylesheet" href="css/style.css?v=20261213223146">
+<script type="importmap">{"imports": {"three": "./vendor/three.module.min.js?v=20261213223146", "./js/boards.js": "./js/boards.js?v=20261213223146", "./js/config.js": "./js/config.js?v=20261213223146", "./js/main.js": "./js/main.js?v=20261213223146", "./js/scene.js": "./js/scene.js?v=20261213223146", "./js/viz.js": "./js/viz.js?v=20261213223146", "./vendor/addons/BufferGeometryUtils.js": "./vendor/addons/BufferGeometryUtils.js?v=20261213223146", "./vendor/addons/GLTFLoader.js": "./vendor/addons/GLTFLoader.js?v=20261213223146", "./vendor/addons/OrbitControls.js": "./vendor/addons/OrbitControls.js?v=20261213223146", "./vendor/addons/RoomEnvironment.js": "./vendor/addons/RoomEnvironment.js?v=20261213223146", "./vendor/addons/meshopt_decoder.module.js": "./vendor/addons/meshopt_decoder.module.js?v=20261213223146"}}</script>
 </head>
 <body>
 
@@ -152,7 +152,6 @@
   <section class="slide dive" data-scene="power-board" data-title="Power board">
     <div class="eyebrow in">03a · Power board</div>
     <h2 class="in">Two SiC bridges, one DC link</h2>
-    <p class="sub in">215 × 113 mm · both motor channels · drag to rotate</p>
     <ol class="blks in">
       <li class="blk"><b>SiC half-bridges</b><span>12 SiC MOSFETs, six per motor. Separate Kelvin source pin keeps load current out of the gate loop. Mounted on the underside.</span></li>
       <li class="blk"><b>Phase current shunts</b><span>4-terminal Kelvin shunt in each phase output (U, V, W), read by an isolated AMC1302 on the driver board.</span></li>
@@ -166,7 +165,6 @@
   <section class="slide dive" data-scene="driver-board" data-title="Driver board">
     <div class="eyebrow in">03b · Gate driver board</div>
     <h2 class="in">Where the isolation barrier lives</h2>
-    <p class="sub in">70 × 92 mm · one per motor · drag to rotate</p>
     <ol class="blks in">
       <li class="blk"><b>High-side gate drivers</b><span>3 × Infineon 1ED3491 with DESAT and an external Miller-clamp FET. Each has its own isolated Murata MGJ2 supply: 12 V → +15 / −5 V, floating on its phase node.</span></li>
       <li class="blk"><b>Low-side gate drivers</b><span>3 × 1ED3491 sharing one MGJ2 supply, since all three low-side sources sit at TS−.</span></li>
@@ -180,7 +178,6 @@
   <section class="slide dive" data-scene="control-board" data-title="Control board">
     <div class="eyebrow in">03c · Control board</div>
     <h2 class="in">Motor control on a Cortex-M4</h2>
-    <p class="sub in">70 × 64 mm · one per motor · drag to rotate</p>
     <ol class="blks in">
       <li class="blk"><b>MCU</b><span>STM32F405RGT6: six PWM outputs to the drivers, ADC for the sensed currents and voltages, 8 MHz crystal, SWD for debug.</span></li>
       <li class="blk"><b>Resolver interface</b><span>AD2S1205 resolver-to-digital converter for rotor angle and speed, with an AD8397 driving the excitation from 12 V.</span></li>
@@ -601,6 +598,6 @@
 </nav>
 <div id="loader"><div class="ring"></div><span>loading CAD…</span></div>
 
-<script type="module" src="js/main.js?v=20261213222132"></script>
+<script type="module" src="js/main.js?v=20261213223146"></script>
 </body>
 </html>
