@@ -6,8 +6,8 @@
 <title>Tesla Optimus Panel Presentation · Du</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Roboto+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="css/style.css?v=20261213221748">
-<script type="importmap">{"imports": {"three": "./vendor/three.module.min.js?v=20261213221748", "./js/boards.js": "./js/boards.js?v=20261213221748", "./js/config.js": "./js/config.js?v=20261213221748", "./js/main.js": "./js/main.js?v=20261213221748", "./js/scene.js": "./js/scene.js?v=20261213221748", "./js/viz.js": "./js/viz.js?v=20261213221748", "./vendor/addons/BufferGeometryUtils.js": "./vendor/addons/BufferGeometryUtils.js?v=20261213221748", "./vendor/addons/GLTFLoader.js": "./vendor/addons/GLTFLoader.js?v=20261213221748", "./vendor/addons/OrbitControls.js": "./vendor/addons/OrbitControls.js?v=20261213221748", "./vendor/addons/RoomEnvironment.js": "./vendor/addons/RoomEnvironment.js?v=20261213221748", "./vendor/addons/meshopt_decoder.module.js": "./vendor/addons/meshopt_decoder.module.js?v=20261213221748"}}</script>
+<link rel="stylesheet" href="css/style.css?v=20261213222132">
+<script type="importmap">{"imports": {"three": "./vendor/three.module.min.js?v=20261213222132", "./js/boards.js": "./js/boards.js?v=20261213222132", "./js/config.js": "./js/config.js?v=20261213222132", "./js/main.js": "./js/main.js?v=20261213222132", "./js/scene.js": "./js/scene.js?v=20261213222132", "./js/viz.js": "./js/viz.js?v=20261213222132", "./vendor/addons/BufferGeometryUtils.js": "./vendor/addons/BufferGeometryUtils.js?v=20261213222132", "./vendor/addons/GLTFLoader.js": "./vendor/addons/GLTFLoader.js?v=20261213222132", "./vendor/addons/OrbitControls.js": "./vendor/addons/OrbitControls.js?v=20261213222132", "./vendor/addons/RoomEnvironment.js": "./vendor/addons/RoomEnvironment.js?v=20261213222132", "./vendor/addons/meshopt_decoder.module.js": "./vendor/addons/meshopt_decoder.module.js?v=20261213222132"}}</script>
 </head>
 <body>
 
@@ -116,7 +116,6 @@
   <section class="slide arch" data-scene="stack" data-title="Architecture">
     <div class="eyebrow in">03 · Gen 1 SiC Dual</div>
     <h2 class="in">System architecture</h2>
-    <p class="sub in">Two independent motor channels on one power board.</p>
 
     <div class="flow in">
       <div class="lane-h"><span>GLV · 12 V</span><span>Tractive system · HV</span></div>
@@ -126,7 +125,7 @@
         <div class="chips"><span>STM32F405</span><span>AD2S1205 resolver</span><span>CAN · USB</span><span>7-ch analog front end</span><span>12 V boost for drivers</span></div>
       </div>
 
-      <div class="link"><i></i><span>3 × Samtec 20-pin · 6 PWM, fault / shutdown, differential analog</span></div>
+      <div class="link"><i></i></div>
 
       <div class="card drv">
         <header><b>Gate driver board</b><em>×2</em></header>
@@ -137,7 +136,7 @@
         </div>
       </div>
 
-      <div class="link hv"><i></i><span>gate, Kelvin source, DESAT, shunt and divider taps</span></div>
+      <div class="link hv"><i></i></div>
 
       <div class="card pwr">
         <header><b>Power board</b><em>shared</em></header>
@@ -602,6 +601,6 @@
 </nav>
 <div id="loader"><div class="ring"></div><span>loading CAD…</span></div>
 
-<script type="module" src="js/main.js?v=20261213221748"></script>
+<script type="module" src="js/main.js?v=20261213222132"></script>
 </body>
 </html>
