@@ -629,3 +629,7 @@ html, body { background:#e6e6e4; }
 .chips span, .chips.hv span { background: rgba(255,255,255,0.6); }
 img[src*="loop_gen1"], img[src*="loop_gen2"] { mix-blend-mode: normal; border-radius: 10px; }
 .blk b { font-size: 19px; } .blk span { font-size: 16px; } .blk.current span { max-height: 160px; }
+/* board breakdowns: every block open on arrival, no steps */
+.dive .blk { opacity: 1 !important; border-color: rgba(0,0,0,0.3); background: rgba(255,255,255,0.7); }
+.dive .blk::before { color: var(--accent); }
+.dive .blk span { max-height: 160px; opacity: 1; margin-top: 6px; }

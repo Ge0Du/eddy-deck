@@ -6,8 +6,8 @@
 <title>Tesla Optimus Panel Presentation · Du</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Roboto+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="css/style.css?v=20261213170434">
-<script type="importmap">{"imports": {"three": "./vendor/three.module.min.js?v=20261213170434", "./js/boards.js": "./js/boards.js?v=20261213170434", "./js/config.js": "./js/config.js?v=20261213170434", "./js/main.js": "./js/main.js?v=20261213170434", "./js/scene.js": "./js/scene.js?v=20261213170434", "./js/viz.js": "./js/viz.js?v=20261213170434", "./vendor/addons/BufferGeometryUtils.js": "./vendor/addons/BufferGeometryUtils.js?v=20261213170434", "./vendor/addons/GLTFLoader.js": "./vendor/addons/GLTFLoader.js?v=20261213170434", "./vendor/addons/OrbitControls.js": "./vendor/addons/OrbitControls.js?v=20261213170434", "./vendor/addons/RoomEnvironment.js": "./vendor/addons/RoomEnvironment.js?v=20261213170434", "./vendor/addons/meshopt_decoder.module.js": "./vendor/addons/meshopt_decoder.module.js?v=20261213170434"}}</script>
+<link rel="stylesheet" href="css/style.css?v=20261213170628">
+<script type="importmap">{"imports": {"three": "./vendor/three.module.min.js?v=20261213170628", "./js/boards.js": "./js/boards.js?v=20261213170628", "./js/config.js": "./js/config.js?v=20261213170628", "./js/main.js": "./js/main.js?v=20261213170628", "./js/scene.js": "./js/scene.js?v=20261213170628", "./js/viz.js": "./js/viz.js?v=20261213170628", "./vendor/addons/BufferGeometryUtils.js": "./vendor/addons/BufferGeometryUtils.js?v=20261213170628", "./vendor/addons/GLTFLoader.js": "./vendor/addons/GLTFLoader.js?v=20261213170628", "./vendor/addons/OrbitControls.js": "./vendor/addons/OrbitControls.js?v=20261213170628", "./vendor/addons/RoomEnvironment.js": "./vendor/addons/RoomEnvironment.js?v=20261213170628", "./vendor/addons/meshopt_decoder.module.js": "./vendor/addons/meshopt_decoder.module.js?v=20261213170628"}}</script>
 </head>
 <body>
 
@@ -160,11 +160,11 @@
     <h2 class="in">Two SiC bridges, one DC link</h2>
     <p class="sub in">215 × 113 mm · both motor channels · drag to rotate</p>
     <ol class="blks in">
-      <li class="blk" data-step="1"><b>SiC half-bridges</b><span>12 SiC MOSFETs, six per motor. Separate Kelvin source pin keeps load current out of the gate loop. Mounted on the underside.</span></li>
-      <li class="blk" data-step="1"><b>Phase current shunts</b><span>4-terminal Kelvin shunt in each phase output (U, V, W), read by an isolated AMC1302 on the driver board.</span></li>
-      <li class="blk" data-step="1"><b>Voltage sense dividers</b><span>3 × 1 MΩ + 10 kΩ (≈ 301 : 1) on the DC bus and each phase, into an isolated AMC1311.</span></li>
-      <li class="blk" data-step="1"><b>Desaturation and gate pull-downs</b><span>S1M diode + 11 kΩ from each drain to the driver’s DESAT pin for short-circuit detection; 10 kΩ gate pull-down holds each FET off unpowered.</span></li>
-      <li class="blk" data-step="1"><b>DC link and terminals</b><span>Film capacitors and M5 TS+ / TS− studs shared by both bridges; each motor’s U/V/W leave on M5 lugs at opposite edges.</span></li>
+      <li class="blk"><b>SiC half-bridges</b><span>12 SiC MOSFETs, six per motor. Separate Kelvin source pin keeps load current out of the gate loop. Mounted on the underside.</span></li>
+      <li class="blk"><b>Phase current shunts</b><span>4-terminal Kelvin shunt in each phase output (U, V, W), read by an isolated AMC1302 on the driver board.</span></li>
+      <li class="blk"><b>Voltage sense dividers</b><span>3 × 1 MΩ + 10 kΩ (≈ 301 : 1) on the DC bus and each phase, into an isolated AMC1311.</span></li>
+      <li class="blk"><b>Desaturation and gate pull-downs</b><span>S1M diode + 11 kΩ from each drain to the driver’s DESAT pin for short-circuit detection; 10 kΩ gate pull-down holds each FET off unpowered.</span></li>
+      <li class="blk"><b>DC link and terminals</b><span>Film capacitors and M5 TS+ / TS− studs shared by both bridges; each motor’s U/V/W leave on M5 lugs at opposite edges.</span></li>
     </ol>
   </section>
 
@@ -174,11 +174,11 @@
     <h2 class="in">Where the isolation barrier lives</h2>
     <p class="sub in">70 × 92 mm · one per motor · drag to rotate</p>
     <ol class="blks in">
-      <li class="blk" data-step="1"><b>High-side gate drivers</b><span>3 × Infineon 1ED3491 with DESAT and an external Miller-clamp FET. Each has its own isolated Murata MGJ2 supply: 12 V → +15 / −5 V, floating on its phase node.</span></li>
-      <li class="blk" data-step="1"><b>Low-side gate drivers</b><span>3 × 1ED3491 sharing one MGJ2 supply, since all three low-side sources sit at TS−.</span></li>
-      <li class="blk" data-step="1"><b>Isolated current sense</b><span>3 × AMC1302 across the phase shunts, powered from each high-side driver’s floating supply through a 5 V LDO. Bottom side.</span></li>
-      <li class="blk" data-step="1"><b>Isolated voltage and temperature</b><span>4 × AMC1311 for the DC bus and U/V/W, plus one for the power-stage NTC. Differential outputs run to the control board.</span></li>
-      <li class="blk" data-step="1"><b>Fault combining</b><span>SN74HCS11 ANDs the six driver fault lines into one FLT to the MCU; one shared SD line shuts all six drivers down.</span></li>
+      <li class="blk"><b>High-side gate drivers</b><span>3 × Infineon 1ED3491 with DESAT and an external Miller-clamp FET. Each has its own isolated Murata MGJ2 supply: 12 V → +15 / −5 V, floating on its phase node.</span></li>
+      <li class="blk"><b>Low-side gate drivers</b><span>3 × 1ED3491 sharing one MGJ2 supply, since all three low-side sources sit at TS−.</span></li>
+      <li class="blk"><b>Isolated current sense</b><span>3 × AMC1302 across the phase shunts, powered from each high-side driver’s floating supply through a 5 V LDO. Bottom side.</span></li>
+      <li class="blk"><b>Isolated voltage and temperature</b><span>4 × AMC1311 for the DC bus and U/V/W, plus one for the power-stage NTC. Differential outputs run to the control board.</span></li>
+      <li class="blk"><b>Fault combining</b><span>SN74HCS11 ANDs the six driver fault lines into one FLT to the MCU; one shared SD line shuts all six drivers down.</span></li>
     </ol>
   </section>
 
@@ -188,11 +188,11 @@
     <h2 class="in">Motor control on a Cortex-M4</h2>
     <p class="sub in">70 × 64 mm · one per motor · drag to rotate</p>
     <ol class="blks in">
-      <li class="blk" data-step="1"><b>MCU</b><span>STM32F405RGT6: six PWM outputs to the drivers, ADC for the sensed currents and voltages, 8 MHz crystal, SWD for debug.</span></li>
-      <li class="blk" data-step="1"><b>Resolver interface</b><span>AD2S1205 resolver-to-digital converter for rotor angle and speed, with an AD8397 driving the excitation from 12 V.</span></li>
-      <li class="blk" data-step="1"><b>Analog front end</b><span>7 × OPA320 differential amps (3 phase currents, 3 phase voltages, DC bus), biased to a 1.65 V REF2033 mid-rail. ADG701 switches add or remove RC filtering.</span></li>
-      <li class="blk" data-step="1"><b>Power</b><span>LM74700 ideal-diode reverse protection and an SMBJ18A TVS on GLV in; LM3488 boost to 12 V for the gate drivers; TSR 1-2450 buck module to 5 V and a 3.3 V LDO.</span></li>
-      <li class="blk" data-step="1"><b>Comms</b><span>TJA1051 CAN with ESD and common-mode choke; USB with ESD protection.</span></li>
+      <li class="blk"><b>MCU</b><span>STM32F405RGT6: six PWM outputs to the drivers, ADC for the sensed currents and voltages, 8 MHz crystal, SWD for debug.</span></li>
+      <li class="blk"><b>Resolver interface</b><span>AD2S1205 resolver-to-digital converter for rotor angle and speed, with an AD8397 driving the excitation from 12 V.</span></li>
+      <li class="blk"><b>Analog front end</b><span>7 × OPA320 differential amps (3 phase currents, 3 phase voltages, DC bus), biased to a 1.65 V REF2033 mid-rail. ADG701 switches add or remove RC filtering.</span></li>
+      <li class="blk"><b>Power</b><span>LM74700 ideal-diode reverse protection and an SMBJ18A TVS on GLV in; LM3488 boost to 12 V for the gate drivers; TSR 1-2450 buck module to 5 V and a 3.3 V LDO.</span></li>
+      <li class="blk"><b>Comms</b><span>TJA1051 CAN with ESD and common-mode choke; USB with ESD protection.</span></li>
     </ol>
   </section>
 
@@ -614,6 +614,6 @@
 </nav>
 <div id="loader"><div class="ring"></div><span>loading CAD…</span></div>
 
-<script type="module" src="js/main.js?v=20261213170434"></script>
+<script type="module" src="js/main.js?v=20261213170628"></script>
 </body>
 </html>
