@@ -6,8 +6,8 @@
 <title>Tesla Optimus Panel Presentation · Du</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Roboto+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="css/style.css?v=20261213171449">
-<script type="importmap">{"imports": {"three": "./vendor/three.module.min.js?v=20261213171449", "./js/boards.js": "./js/boards.js?v=20261213171449", "./js/config.js": "./js/config.js?v=20261213171449", "./js/main.js": "./js/main.js?v=20261213171449", "./js/scene.js": "./js/scene.js?v=20261213171449", "./js/viz.js": "./js/viz.js?v=20261213171449", "./vendor/addons/BufferGeometryUtils.js": "./vendor/addons/BufferGeometryUtils.js?v=20261213171449", "./vendor/addons/GLTFLoader.js": "./vendor/addons/GLTFLoader.js?v=20261213171449", "./vendor/addons/OrbitControls.js": "./vendor/addons/OrbitControls.js?v=20261213171449", "./vendor/addons/RoomEnvironment.js": "./vendor/addons/RoomEnvironment.js?v=20261213171449", "./vendor/addons/meshopt_decoder.module.js": "./vendor/addons/meshopt_decoder.module.js?v=20261213171449"}}</script>
+<link rel="stylesheet" href="css/style.css?v=20261213172933">
+<script type="importmap">{"imports": {"three": "./vendor/three.module.min.js?v=20261213172933", "./js/boards.js": "./js/boards.js?v=20261213172933", "./js/config.js": "./js/config.js?v=20261213172933", "./js/main.js": "./js/main.js?v=20261213172933", "./js/scene.js": "./js/scene.js?v=20261213172933", "./js/viz.js": "./js/viz.js?v=20261213172933", "./vendor/addons/BufferGeometryUtils.js": "./vendor/addons/BufferGeometryUtils.js?v=20261213172933", "./vendor/addons/GLTFLoader.js": "./vendor/addons/GLTFLoader.js?v=20261213172933", "./vendor/addons/OrbitControls.js": "./vendor/addons/OrbitControls.js?v=20261213172933", "./vendor/addons/RoomEnvironment.js": "./vendor/addons/RoomEnvironment.js?v=20261213172933", "./vendor/addons/meshopt_decoder.module.js": "./vendor/addons/meshopt_decoder.module.js?v=20261213172933"}}</script>
 </head>
 <body>
 
@@ -368,23 +368,23 @@
       <figure><img class="fig" src="img/loop_gen2.png" alt="Gen 2 plane-pair switching current density"><figcaption>Gen 2: the switching current stays between the half-bridge and its nearest CeraLinks</figcaption></figure>
       <figure><img class="fig" src="img/loop_compare.png" alt="Loop inductance Gen 1 vs Gen 2"><figcaption>Best Gen 1 half-bridge vs Gen 2</figcaption></figure>
     </div>
-    <div class="result in"><b>Result</b><span>Loop ~69 nH → ~5 nH. Gen 2 runs at its 20 kHz design point. Simulated with the same FET: the small loop allows a faster 2.2 Ω gate with a 496 V peak instead of 773 V, and 25 W switching loss per motor at 20 kHz vs Gen 1's 28 W at 12 kHz.</span></div>
+    <div class="result in"><b>Result</b><span>Loop ~69 nH → ~5 nH. Gen 2 runs at its 20 kHz design point. Simulated with Gen 2's own FETs, CeraLinks and gate drive: a 479 V peak instead of 773 V, and about 21 W switching loss per motor at 20 kHz vs Gen 1's 28 W at 12 kHz.</span></div>
     <p class="fine in">Gen 2: FastHenry on all 6 layers with vias, the shunt and 16 CeraLinks (~2 nH ESL each): 2.5 nH. The FET package isn't in the datasheet, so it's a 2–4 nH estimate.</p>
   </section>
 
   <!-- ═════════════ 9a · GEN 2 DPT ═════════════ -->
   <section class="slide sl" data-scene="none" data-title="Gen 2 DPT">
-    <div class="eyebrow in">09a · Same test, Gen 2 loop</div>
-    <h2 class="in">Overshoot drops from +79% to +15%</h2>
+    <div class="eyebrow in">09a · Same test, Gen 2 hardware</div>
+    <h2 class="in">Overshoot drops from +79% to +11%</h2>
     <div class="two wide in">
-      <img class="fig" src="img/dpt_gen2.png" alt="Simulated turn-off with the Gen 2 loop at 432 V and 504 V, 85 A, with Gen 1 at 504 V overlaid">
+      <img class="fig" src="img/dpt_gen2.png" alt="Simulated turn-off of the Gen 2 hardware at 432 V and 504 V, 85 A, with Gen 1 at 504 V overlaid">
       <div>
         <table class="cmp">
           <tr><th>Bus, 85 A switched</th><th>Gen 1 · 69 nH</th><th>Gen 2 · ~5 nH</th></tr>
-          <tr><td>432 V nominal</td><td>773 V · +79%</td><td>496 V · +15%</td></tr>
-          <tr><td>504 V full charge</td><td class="hot">849 V · +68%</td><td>569 V · +13%</td></tr>
+          <tr><td>432 V nominal</td><td>773 V · +79%</td><td>479 V · +11%</td></tr>
+          <tr><td>504 V full charge</td><td class="hot">849 V · +68%</td><td>552 V · +10%</td></tr>
         </table>
-        <p class="fine">SIMULATION (ngspice double-pulse test). Same FET model, DC-link capacitance and test as Gen 1; only the loop (2.5 nH extracted + 2–4 nH package estimate) and gate resistor change. At Gen 1's 6.8 Ω gate the Gen 2 peaks are 469 V and 542 V.</p>
+        <p class="fine">SIMULATION (ngspice double-pulse test, 85 A). Gen 2 uses its own parts: Infineon IMSQ120R012M2H half-bridge (model fitted to its datasheet, Eoff within ~6%), 16 TDK CeraLinks, 2ED1324S12P driver with 4.02 Ω gate. Loop 2.5 nH extracted + 2–4 nH package estimate; across that range the 504 V peak is 547–566 V.</p>
       </div>
     </div>
   </section>
@@ -609,6 +609,6 @@
 </nav>
 <div id="loader"><div class="ring"></div><span>loading CAD…</span></div>
 
-<script type="module" src="js/main.js?v=20261213171449"></script>
+<script type="module" src="js/main.js?v=20261213172933"></script>
 </body>
 </html>
